@@ -1,0 +1,40 @@
+name: Daily update
+on:
+  schedule:            # UTC. 04:07 = 9:37 AM IST, 04:47 = 10:17 AM IST (second try)
+    - cron: "7 4 * * *"
+    - cron: "47 4 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency: daily-update
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - name: Read RBI's new releases
+        run: python update.py
+      - name: Save the new figures
+        run: |
+          git config user.name "tracker-bot"
+          git config user.email "tracker-bot@users.noreply.github.com"
+          git add site/data.json
+          git diff --cached --quiet || git commit -m "Update $(date -u +%F)"
+          git push
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+      - name: Put the page online
+        id: deploy
+        uses: actions/deploy-pages@v4
+      - name: Fail, so GitHub notifies me, if a release could not be read
+        run: if [ -f problems.txt ]; then cat problems.txt; exit 1; fi
