@@ -63,7 +63,7 @@ header{border-top:1px solid #34343a}
 #tab-fpi header .c-sec{--c:#338ced}#tab-fpi header .c-pri{--c:#e76624}#tab-fpi header .c-debt{--c:#00a888}
 #tab-fpi svg .s{fill:var(--ink);font-weight:700}#tab-fpi svg{touch-action:pan-y}
 #tab-fpi .tip{z-index:2;min-width:190px}#tab-fpi .tip span{display:flex;align-items:center;gap:8px}#tab-fpi .tip em{font-style:normal;font-weight:700;margin-left:auto;padding-left:16px;font-variant-numeric:tabular-nums}#tab-fpi .tip .n{border-top:1px solid currentColor;margin-top:4px;padding-top:4px}
-.wr{display:grid;grid-template-columns:minmax(0,168px) minmax(0,1fr) 74px;gap:12px;align-items:center;min-height:46px;border-bottom:1px solid var(--line)}.wr span i{margin-right:8px}#fw{margin-top:12px}@media(max-width:600px){.wr{font-size:15px;gap:8px;grid-template-columns:148px minmax(0,1fr) 66px}}#tab-fpi footer a{color:inherit}.wr div{position:relative;height:18px;background:linear-gradient(var(--mute),var(--mute)) 50% 0/1px 100% no-repeat}#tab-fpi .wr div i{position:absolute;top:0;height:18px}.wr b{text-align:right;font-variant-numeric:tabular-nums}.wr b.neg{color:var(--red)}.wr.sum{border-top:2px solid var(--ink);border-bottom:0;font-weight:800;font-size:18px}.wr.sum div{background:none}
+.wr{display:grid;grid-template-columns:minmax(0,168px) minmax(0,1fr) 74px;gap:12px;align-items:center;min-height:46px;border-bottom:1px solid var(--line)}.wr span i{margin-right:8px}#fw{margin-top:12px}@media(max-width:600px){.wr{font-size:15px;gap:8px;grid-template-columns:148px minmax(0,1fr) 66px}}#f3{border:2px solid var(--red);padding:10px 14px;color:var(--ink)}.wr div{position:relative;height:18px;background:linear-gradient(var(--mute),var(--mute)) 50% 0/1px 100% no-repeat}#tab-fpi .wr div i{position:absolute;top:0;height:18px}.wr b{text-align:right;font-variant-numeric:tabular-nums}.wr b.neg{color:var(--red)}.wr.sum{border-top:2px solid var(--ink);border-bottom:0;font-weight:800;font-size:18px}.wr.sum div{background:none}
 #fd .b,#fe .tt td,#fd .tt td{font-weight:700}#fd .tt td,#fe .tt td{border-top:2px solid var(--ink)}#fe td i{margin-right:8px}#fd .name,#fe .name{white-space:nowrap}
 .ln{min-height:0;padding:4px 0;font:inherit;background:none;color:inherit;border:0;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--red)}
 </style></head><body>
@@ -102,7 +102,8 @@ header{border-top:1px solid #34343a}
 </div>
 <div id="tab-fpi" hidden>
 <header>
-<p class="stamp"><span>FPI flows tracker</span><span id="f1">Loading FPI data</span></p>
+<p class="stamp"><span>FPI flows tracker</span><span id="f1">Loading FPI data</span><span id="f2"></span></p>
+<p class="note" id="f3" role="status" hidden></p>
 <div class="pick"><label>Year<select id="fy"></select></label><label>Month<select id="fm"></select></label><button type="button" id="fb" hidden>Back to the full year</button></div>
 <h1 id="fh">What foreign investors bought and sold in India</h1><p class="lede" id="fl" aria-live="polite"></p>
 <div class="kpi" id="fk"></div>
@@ -111,7 +112,7 @@ header{border-top:1px solid #34343a}
 <p class="note" id="fn"></p>
 </header>
 <section class="two"><div><h2>Where the money went</h2><div id="fw"></div><p class="note">US$ billion, net. Bars to the right are money coming in, bars to the left are money going out.</p></div>
-<div><h2>The three years side by side</h2><div class="pick"><label>Flow<select id="fq"></select></label></div><div class="chart"><svg id="fz" height="300" role="img" aria-label="Running total by year"></svg><div class="tip" id="fu"></div></div><p class="note">US$ billion, running total from January.</p></div></section>
+<div><h2>How the years compare</h2><div class="pick"><label>Flow<select id="fq"></select></label></div><div class="chart"><svg id="fz" height="300" role="img" aria-label="Running total by year"></svg><div class="tip" id="fu"></div></div><p class="note">US$ billion, running total from January.</p></div></section>
 <section><h2 id="fth"></h2><div class="pick"><button type="button" id="fp">Copy table for Excel</button><small id="fo" role="status"></small></div><div class="scroll"><table id="fd"><thead></thead><tbody></tbody></table></div><p class="note" id="fdn"></p></section>
 <section><h2 id="fch"></h2><div class="scroll"><table id="fe"><thead></thead><tbody></tbody></table></div><p class="note">US$ billion, net.</p></section>
 <section><h2>What each flow covers</h2><div class="two"><div>
@@ -119,7 +120,7 @@ header{border-top:1px solid #34343a}
 </div><div>
 <p><b>Debt:</b> all foreign investment in Indian bonds and other debt, across every route NSDL reports (FAR, General and VRR), added together.</p></div></div></section>
 <footer style="padding-bottom:48px"><h2>Source and use</h2>
-<p>Source: NSDL FPI Monitor. For January 2024 to October 2026, the split of equity into primary and secondary market comes from <a href="https://finbiznet.com/data/fii-flows-by-month">FinBizNet</a>, except February, April and October 2026, which are from NSDL. Its rupee figures match NSDL’s own pages for 2026 and are converted here at the month’s average rate (RBI, or NSDL’s own rate for July to September 2026).</p>
+<p>Source: NSDL FPI Monitor daily reports. NSDL adds a report after each trading day, and this page picks it up the next morning, at about 10 AM India time. The figures for each day are checked against NSDL’s own totals before they appear.</p>
 <p>Cash market only. Futures and options, hybrid instruments, mutual funds and AIFs are left out. NSDL dates each day by its report, which covers trades up to the previous trading day.</p>
 <p>For education only. This is an independent page, not published or endorsed by NSDL, and not investment advice.</p></footer>
 </div>
@@ -194,10 +195,11 @@ function run(T){
  const M=T.months,years=[...new Set(M.map(r=>r.m.slice(0,4)))],last=M[M.length-1].m,on=new Set(K);let Y=last.slice(0,4),mo='',view='bar',P=[],hot=-1,geo=null;
  const part=y=>y===last.slice(0,4),long=m=>ML[+m.slice(5)-1]+' '+m.slice(0,4),days=m=>T.days.filter(d=>d.d.startsWith(m));
  $('f1').innerHTML=`Latest NSDL report <b>${WK[dt(T.asof).getDay()]} ${dl(T.asof)} ${esc(T.asof.slice(0,4))}</b>`;
+ if(T.updated){const u=new Date(T.updated),h=(Date.now()-u)/36e5;$('f2').innerHTML=`Last checked <b>${esc(new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}).format(u))} IST</b>`;$('f3').textContent=h>30?'This page has not been refreshed for more than a day. NSDL may have published newer figures.':T.issues?'The last update could not read every NSDL page. The figures shown are the last ones that passed the checks.':'';$('f3').hidden=!$('f3').textContent}
  $('fy').innerHTML=years.slice().reverse().map(y=>`<option>${esc(y)}</option>`).join('');
  $('fq').innerHTML='<option value="">Total</option>'+F.map(f=>`<option value="${f[0]}">${f[1]}</option>`).join('');
  $('fc').innerHTML=F.map(f=>`<button type="button" data-k="${f[0]}" aria-pressed="true"><i class="c-${f[0]}"></i>${f[1]}</button>`).join('');
- const months=()=>{$('fm').innerHTML='<option value="">All months</option>'+M.filter(r=>r.m.startsWith(Y)).map(r=>`<option value="${esc(r.m)}">${ML[+r.m.slice(5)-1]}${days(r.m).length?' (by date)':''}</option>`).join('');$('fm').value=mo};
+ const months=()=>{$('fm').innerHTML='<option value="">All months</option>'+M.filter(r=>r.m.startsWith(Y)).map(r=>`<option value="${esc(r.m)}">${ML[+r.m.slice(5)-1]}</option>`).join('');$('fm').value=mo};
  const open=m=>{mo=m;$('fm').value=m;all()};
  const big=(a,name)=>a.reduce((b,r)=>Math.abs(tot(r))>Math.abs(tot(b))?r:b);
  function all(){
@@ -210,7 +212,7 @@ function run(T){
   $('fk').innerHTML=[['Secondary market',kp(S.sec),'Shares, on the exchanges'],['Primary market',kp(S.pri),'Shares, IPOs and similar'],['Debt',kp(DB),'Bonds and other debt'],k4].map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b><span>${x[2]}</span></div>`).join('');
   P=mo?(ds.length?ds.map(d=>({...d,l:dl(d.d),s:String(dt(d.d).getDate()),t:`${WK[dt(d.d).getDay()]} ${dl(d.d)}`})):[]):yr.map(r=>({...r,l:MS[+r.m.slice(5)-1],s:MS[+r.m.slice(5)-1][0],t:long(r.m)}));
   $('fv').hidden=!P.length;$('fc').hidden=!P.length;
-  $('fn').textContent='US$ billion, net. '+(P.length?(view==='bar'?`White line: net of the flows shown. `:'Running total of the flows shown. ')+'Tap a flow to hide it or bring it back.'+(mo?'':' Click a month to open it.'):'Only the month total is loaded for this month. Day-by-day figures are loaded for November and December 2026.');
+  $('fn').textContent='US$ billion, net. '+(P.length?(view==='bar'?`White line: net of the flows shown. `:'Running total of the flows shown. ')+'Tap a flow to hide it or bring it back.'+(mo?'':' Click a month to see it date by date.'):'Only the month total is available for this month.');
   draw();ways(S);cmp();table(yr,ds);versus(row,prev);
  }
  function draw(){
@@ -252,9 +254,9 @@ function run(T){
   $('fd').tBodies[0].innerHTML=rows.map(r=>`<tr><td class="name">${!mo?`<button type="button" class="ln" data-m="${esc(r.m)}">${esc(lab(r))}</button>`:esc(lab(r))}</td>${td(cells(r,d))}${byd?`<td>${r.rate.toFixed(4)}</td>`:''}</tr>`).join('')+(rows.length>1?`<tr class="tt"><td class="name">${byd?'Month total':'Year total'}</td>${td(cells(add(rows),d))}${byd?'<td></td>':''}</tr>`:'');
   copy=[[byd?'Report date':'Month',...HD,...(byd?['INR per USD']:[])],...rows.map(r=>[byd?r.d:r.m,...cells(r).map(c=>c[0]==null?'':+(c[0]/1e3).toFixed(5)),...(byd?[r.rate]:[])])];
   if(rows.length>1)copy.push(['Total',...cells(add(rows)).map(c=>c[0]==null?'':+(c[0]/1e3).toFixed(5))]);$('fo').textContent='';
-  $('fdn').textContent='US$ billion, net. Minus means money going out. Equity is secondary plus primary. Total is equity plus debt.'+((mo?M.filter(r=>r.m===mo):yr).some(r=>r.est)?' The primary and secondary split is converted from rupees at the month’s average rate, so it can differ slightly from NSDL’s dollar figure. Total equity is NSDL’s own.':'')}
+  $('fdn').textContent='US$ billion, net. Minus means money going out. Equity is secondary plus primary. Total is equity plus debt.'}
  function versus(row,prev){const t=$('fe');let H,C;
-  if(!mo){$('fch').textContent='Year by year';H=[...years.map(y=>y+(part(y)?` to ${dl(T.asof)}`:'')),'All three'];C=[...years.map(y=>add(M.filter(r=>r.m.startsWith(y)))),add(M)]}
+  if(!mo){$('fch').textContent='Year by year';H=[...years.map(y=>y+(part(y)?` to ${dl(T.asof)}`:'')),'All years'];C=[...years.map(y=>add(M.filter(r=>r.m.startsWith(y)))),add(M)]}
   else{$('fch').textContent=`${long(mo)} against other periods`;const ly=M.find(r=>r.m===(Y-1)+mo.slice(4));H=[long(mo)];C=[row];if(prev){H.push(long(prev.m));C.push(prev)}if(ly){H.push(long(ly.m));C.push(ly)}H.push(`${Y} up to then`);C.push(add(M.filter(r=>r.m.startsWith(Y)&&r.m<=mo)))}
   t.tHead.innerHTML=`<tr><th class="name">Flow</th>${H.map(h=>`<th>${esc(h)}</th>`).join('')}</tr>`;
   t.tBodies[0].innerHTML=F.map(([k,l])=>`<tr><td class="name"><i class="c-${k}"></i>${l}</td>${C.map(c=>`<td class="${neg(c[k])}">${n(c[k])}</td>`).join('')}</tr>`).join('')+`<tr class="tt"><td class="name">Total</td>${C.map(c=>`<td class="${neg(tot(c))}">${n(tot(c))}</td>`).join('')}</tr>`}
