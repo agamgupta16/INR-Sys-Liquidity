@@ -1,6 +1,7 @@
 # INR liquidity tracker
 
 Shows where India's banking system liquidity stands, from official RBI pages only: daily liquidity and operations, core liquidity, government cash, repos falling due, bond, T-bill and state loan auctions, OMOs, dollar swaps, buybacks, notes in circulation and liquidity announcements. Actual figures only. For education.
+A second tab shows FPI flows into Indian shares and debt (source: NSDL FPI Monitor; the primary and secondary split before November 2026 comes from FinBizNet, credited on the page). Its figures are in `site/fpi.json` and are not updated automatically.
 It runs without Claude and without a laptop: GitHub runs `update.py` each morning, and the `site` folder is the website.
 
 ## Set it up (once)
