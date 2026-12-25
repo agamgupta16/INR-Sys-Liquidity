@@ -59,8 +59,8 @@ header{border-top:1px solid #34343a}
 @media(max-width:760px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi div{padding:12px 0 12px 14px}.kpi div:nth-child(odd){padding-left:0;border:0}.kpi div:nth-child(n+3){border-top:1px solid var(--line)}}
 .bar{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;margin-bottom:12px}.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;font-size:14px;background:none;color:var(--mute);border:1px solid var(--line)}.chips button[aria-pressed=true]{color:var(--ink);border-color:var(--mute)}.chips button[aria-pressed=false] i{opacity:.25}#fc button[aria-pressed=false]{text-decoration:line-through}#fv button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 #tab-fpi i{--c:var(--mute);display:inline-block;flex:none;width:11px;height:11px;background:var(--c)}#tab-fpi svg rect{fill:var(--c)}#fg{fill:#ffffff14!important}
-#tab-fpi .c-sec{--c:light-dark(#257de0,#338ced)}#tab-fpi .c-pri{--c:light-dark(#f47230,#e76624)}#tab-fpi .c-far{--c:light-dark(#00b894,#00a888)}#tab-fpi .c-gl{--c:light-dark(#f2a600,#d28e05)}#tab-fpi .c-vrr{--c:light-dark(#ee7fac,#e24d8b)}
-#tab-fpi header .c-sec{--c:#338ced}#tab-fpi header .c-pri{--c:#e76624}#tab-fpi header .c-far{--c:#00a888}#tab-fpi header .c-gl{--c:#d28e05}#tab-fpi header .c-vrr{--c:#e24d8b}
+#tab-fpi .c-sec{--c:light-dark(#257de0,#338ced)}#tab-fpi .c-pri{--c:light-dark(#f47230,#e76624)}#tab-fpi .c-debt{--c:light-dark(#00b894,#00a888)}
+#tab-fpi header .c-sec{--c:#338ced}#tab-fpi header .c-pri{--c:#e76624}#tab-fpi header .c-debt{--c:#00a888}
 #tab-fpi svg .s{fill:var(--ink);font-weight:700}#tab-fpi svg{touch-action:pan-y}
 #tab-fpi .tip{z-index:2;min-width:190px}#tab-fpi .tip span{display:flex;align-items:center;gap:8px}#tab-fpi .tip em{font-style:normal;font-weight:700;margin-left:auto;padding-left:16px;font-variant-numeric:tabular-nums}#tab-fpi .tip .n{border-top:1px solid currentColor;margin-top:4px;padding-top:4px}
 .wr{display:grid;grid-template-columns:minmax(0,168px) minmax(0,1fr) 74px;gap:12px;align-items:center;min-height:46px;border-bottom:1px solid var(--line)}.wr span i{margin-right:8px}#fw{margin-top:12px}@media(max-width:600px){.wr{font-size:15px;gap:8px;grid-template-columns:148px minmax(0,1fr) 66px}}#tab-fpi footer a{color:inherit}.wr div{position:relative;height:18px;background:linear-gradient(var(--mute),var(--mute)) 50% 0/1px 100% no-repeat}#tab-fpi .wr div i{position:absolute;top:0;height:18px}.wr b{text-align:right;font-variant-numeric:tabular-nums}.wr b.neg{color:var(--red)}.wr.sum{border-top:2px solid var(--ink);border-bottom:0;font-weight:800;font-size:18px}.wr.sum div{background:none}
@@ -116,9 +116,8 @@ header{border-top:1px solid #34343a}
 <section><h2 id="fch"></h2><div class="scroll"><table id="fe"><thead></thead><tbody></tbody></table></div><p class="note">US$ billion, net.</p></section>
 <section><h2>What each flow covers</h2><div class="two"><div>
 <p><b>Secondary market:</b> shares bought and sold on the stock exchanges. <b>Primary market:</b> IPOs, rights and preferential issues, open offers and similar deals off the exchange.</p>
-<p><b>FAR:</b> the fully accessible route, government bonds that foreigners can buy without limits.</p></div><div>
-<p><b>General:</b> debt bought within the overall foreign investment limits. NSDL shows FAR separately only from September 2024; before that it appears to sit inside General.</p>
-<p><b>VRR:</b> the voluntary retention route. It closed to new money on 4 December 2026, so only existing commitments run on.</p></div></div></section>
+</div><div>
+<p><b>Debt:</b> all foreign investment in Indian bonds and other debt, across every route NSDL reports (FAR, General and VRR), added together.</p></div></div></section>
 <footer style="padding-bottom:48px"><h2>Source and use</h2>
 <p>Source: NSDL FPI Monitor. For January 2024 to October 2026, the split of equity into primary and secondary market comes from <a href="https://finbiznet.com/data/fii-flows-by-month">FinBizNet</a>, except February, April and October 2026, which are from NSDL. Its rupee figures match NSDL’s own pages for 2026 and are converted here at the month’s average rate (RBI, or NSDL’s own rate for July to September 2026).</p>
 <p>Cash market only. Futures and options, hybrid instruments, mutual funds and AIFs are left out. NSDL dates each day by its report, which covers trades up to the previous trading day.</p>
@@ -184,7 +183,7 @@ fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}
 </script><script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const F=[['sec','Secondary market'],['pri','Primary market'],['far','FAR'],['gl','General'],['vrr','VRR']],K=F.map(f=>f[0]),ML='January February March April May June July August September October November December'.split(' '),MS=ML.map(m=>m.slice(0,3)),WK='Sun Mon Tue Wed Thu Fri Sat'.split(' ');
+const F=[['sec','Secondary market'],['pri','Primary market'],['debt','Debt']],K=F.map(f=>f[0]),ML='January February March April May June July August September October November December'.split(' '),MS=ML.map(m=>m.slice(0,3)),WK='Sun Mon Tue Wed Thu Fri Sat'.split(' ');
 const sum=(a,k)=>a.reduce((t,r)=>t+(r[k]||0),0),tot=(r,ks=K)=>ks.reduce((t,k)=>t+(r[k]||0),0),add=a=>Object.fromEntries(K.map(k=>[k,a.some(r=>r[k]!=null)?sum(a,k):null]));
 const n=(v,d=2)=>{if(v==null)return'–';const s=(Math.abs(v)/1e3).toFixed(d);return(v<0&&+s?'−':'')+s},sg=(v,d=2)=>{const s=n(v,d);return v>0&&+s?'+'+s:s},usd=v=>`$${(Math.abs(v)/1e3).toFixed(1)}\u00a0bn`,kp=(v,d=1)=>{const s=sg(v,d);return /^[+−]/.test(s)?s[0]+'$'+s.slice(1)+'\u00a0bn':'$'+s+'\u00a0bn'},neg=(v,d=2)=>v<0&&+(Math.abs(v)/1e3).toFixed(d)?'neg':'';
 const dt=s=>new Date(s+'T00:00:00'),dl=s=>`${dt(s).getDate()} ${MS[dt(s).getMonth()]}`;
@@ -196,7 +195,7 @@ function run(T){
  const part=y=>y===last.slice(0,4),long=m=>ML[+m.slice(5)-1]+' '+m.slice(0,4),days=m=>T.days.filter(d=>d.d.startsWith(m));
  $('f1').innerHTML=`Latest NSDL report <b>${WK[dt(T.asof).getDay()]} ${dl(T.asof)} ${esc(T.asof.slice(0,4))}</b>`;
  $('fy').innerHTML=years.slice().reverse().map(y=>`<option>${esc(y)}</option>`).join('');
- $('fq').innerHTML='<option value="">All five flows</option>'+F.map(f=>`<option value="${f[0]}">${f[1]}</option>`).join('');
+ $('fq').innerHTML='<option value="">Total</option>'+F.map(f=>`<option value="${f[0]}">${f[1]}</option>`).join('');
  $('fc').innerHTML=F.map(f=>`<button type="button" data-k="${f[0]}" aria-pressed="true"><i class="c-${f[0]}"></i>${f[1]}</button>`).join('');
  const months=()=>{$('fm').innerHTML='<option value="">All months</option>'+M.filter(r=>r.m.startsWith(Y)).map(r=>`<option value="${esc(r.m)}">${ML[+r.m.slice(5)-1]}${days(r.m).length?' (by date)':''}</option>`).join('');$('fm').value=mo};
  const open=m=>{mo=m;$('fm').value=m;all()};
@@ -208,7 +207,7 @@ function run(T){
   const E=(S.sec||0)+(S.pri||0),DB=N-E,vb=v=>v<0?`${usd(v)} out of`:`${usd(v)} into`;
   $('fl').textContent=`They moved ${vb(E)} shares and ${vb(DB)} debt.`+((mo?mo===last:part(Y))?` Figures run to ${dl(T.asof)}.`:'');
   const b=mo?(ds.length?big(ds):null):big(yr),k4=b?[mo?'Biggest day':'Biggest month',kp(tot(b),mo?2:1),mo?dl(b.d):ML[+b.m.slice(5)-1]]:['Change from the month before',prev?kp(N-tot(prev)):'–',prev?long(prev.m)+' was '+kp(tot(prev)):'No earlier month here'];
-  $('fk').innerHTML=[['Secondary market',kp(S.sec),'Shares, on the exchanges'],['Primary market',kp(S.pri),'Shares, IPOs and similar'],['Debt',kp(DB),'FAR, General and VRR'],k4].map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b><span>${x[2]}</span></div>`).join('');
+  $('fk').innerHTML=[['Secondary market',kp(S.sec),'Shares, on the exchanges'],['Primary market',kp(S.pri),'Shares, IPOs and similar'],['Debt',kp(DB),'Bonds and other debt'],k4].map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b><span>${x[2]}</span></div>`).join('');
   P=mo?(ds.length?ds.map(d=>({...d,l:dl(d.d),s:String(dt(d.d).getDate()),t:`${WK[dt(d.d).getDay()]} ${dl(d.d)}`})):[]):yr.map(r=>({...r,l:MS[+r.m.slice(5)-1],s:MS[+r.m.slice(5)-1][0],t:long(r.m)}));
   $('fv').hidden=!P.length;$('fc').hidden=!P.length;
   $('fn').textContent='US$ billion, net. '+(P.length?(view==='bar'?`White line: net of the flows shown. `:'Running total of the flows shown. ')+'Tap a flow to hide it or bring it back.'+(mo?'':' Click a month to open it.'):'Only the month total is loaded for this month. Day-by-day figures are loaded for November and December 2026.');
@@ -229,13 +228,13 @@ function run(T){
   g.setAttribute('aria-label',$('fh').textContent+'. The table below has every figure. Use the arrow keys to read each bar.');
  }
  function tip(i){if(!geo)return;hot=Math.max(0,Math.min(P.length-1,i));const r=P[hot],t=$('ft'),x=geo.x(hot),g=$('fg');g.setAttribute('x',x-geo.cw/2);g.setAttribute('visibility','visible');
-  t.innerHTML=`<b>${esc(r.t)}</b>`+geo.ks.map(k=>`<span><i class="c-${k}"></i>${F.find(f=>f[0]===k)[1]}<em>${r[k]==null?'in General':sg(r[k],mo?3:2)}</em></span>`).join('')+`<span class="n">Net<em>${sg(geo.q[hot].n*1e3,mo?3:2)}</em></span><span>Running total<em>${sg(geo.q[hot].c*1e3)}</em></span>`;
+  t.innerHTML=`<b>${esc(r.t)}</b>`+geo.ks.map(k=>`<span><i class="c-${k}"></i>${F.find(f=>f[0]===k)[1]}<em>${sg(r[k],mo?3:2)}</em></span>`).join('')+`<span class="n">Net<em>${sg(geo.q[hot].n*1e3,mo?3:2)}</em></span><span>Running total<em>${sg(geo.q[hot].c*1e3)}</em></span>`;
   t.style.display='block';t.style.left=Math.max(0,Math.min(geo.W-t.offsetWidth,x+(x>geo.W/2?-t.offsetWidth-geo.cw/2-6:geo.cw/2+6)))+'px';t.style.top='20px'}
  const off=()=>{hot=-1;$('ft').style.display='none';$('fg')?.setAttribute('visibility','hidden')},at=e=>geo?Math.floor((e.clientX-$('fs').getBoundingClientRect().left-geo.L)/geo.cw):-1;
  let touch=false;$('fs').addEventListener('pointermove',e=>tip(at(e)));$('fs').addEventListener('pointerdown',e=>{touch=e.pointerType!=='mouse';tip(at(e))});$('fs').addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')off()});$('fs').addEventListener('blur',off);
  $('fs').addEventListener('click',e=>{if(!mo&&!touch&&P[at(e)])open(P[at(e)].m)});
  $('fs').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();tip(hot+(e.key==='ArrowRight'?1:-1))}else if(e.key==='Enter'&&!mo&&hot>=0)open(P[hot].m)});
- function ways(S){const mx=Math.max(1,...K.map(k=>Math.abs(S[k]||0)));$('fw').innerHTML=F.map(([k,l])=>`<div class="wr"><span><i class="c-${k}"></i>${l}</span><div><i class="c-${k}" style="width:${(Math.abs(S[k]||0)/mx*50).toFixed(2)}%;${(S[k]||0)<0?'right':'left'}:50%"></i></div><b class="${neg(S[k])}">${S[k]==null?'in General':sg(S[k])}</b></div>`).join('')+`<div class="wr sum"><span>All five</span><div></div><b class="${neg(tot(S))}">${sg(tot(S))}</b></div>`}
+ function ways(S){const mx=Math.max(1,...K.map(k=>Math.abs(S[k]||0)));$('fw').innerHTML=F.map(([k,l])=>`<div class="wr"><span><i class="c-${k}"></i>${l}</span><div><i class="c-${k}" style="width:${(Math.abs(S[k]||0)/mx*50).toFixed(2)}%;${(S[k]||0)<0?'right':'left'}:50%"></i></div><b class="${neg(S[k])}">${sg(S[k])}</b></div>`).join('')+`<div class="wr sum"><span>Total</span><div></div><b class="${neg(tot(S))}">${sg(tot(S))}</b></div>`}
  let cg=null;function cmp(){const g=$('fz'),W=g.clientWidth;if(!W)return;const H=300,L=34,R=48,TT=12,B=26,k=$('fq').value,D=years.map(y=>{let c=0;return{y,v:M.filter(r=>r.m.startsWith(y)).map(r=>c+=(k?(r[k]||0):tot(r))/1e3)}}),A=D.flatMap(d=>d.v),h0=Math.max(0,...A),l0=Math.min(0,...A),rg=h0-l0||1,p=10**Math.floor(Math.log10(rg/5)),st=[1,2,5,10].map(x=>x*p).find(x=>rg/x<=6),hi=Math.ceil(h0/st)*st,lo=Math.floor(l0/st)*st,y=v=>TT+(hi-v)/(hi-lo)*(H-TT-B),x=i=>L+i/11*(W-L-R);let s='';
   for(let i=Math.round(lo/st);i<=Math.round(hi/st);i++)s+=`<line x1="${L}" x2="${W-R}" y1="${y(i*st)}" y2="${y(i*st)}" stroke="${i?'var(--line)':'var(--ink)'}"/><text x="0" y="${y(i*st)+4}">${i<0?'−':''}${+Math.abs(i*st).toFixed(1)}</text>`;
   MS.forEach((m,i)=>{if(W>520||i%2===0)s+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${W>520?m:m[0]}</text>`});
@@ -244,8 +243,8 @@ function run(T){
   s+=`<line id="fx" y1="${TT}" y2="${H-B}" stroke="var(--mute)" visibility="hidden"/>`;g.setAttribute('viewBox',`0 0 ${W} ${H}`);g.innerHTML=s;cg={W,L,R,x,D}}
  const cm=e=>{if(!cg)return;const g=$('fz').getBoundingClientRect(),i=Math.max(0,Math.min(11,Math.round((e.clientX-g.left-cg.L)/(cg.W-cg.L-cg.R)*11))),t=$('fu'),l=$('fx');l.setAttribute('x1',cg.x(i));l.setAttribute('x2',cg.x(i));l.setAttribute('visibility','visible');t.innerHTML=`<b>January to ${ML[i]}</b>`+cg.D.slice().reverse().filter(d=>d.v[i]!=null).map(d=>`<span>${esc(d.y)}<em>${sg(d.v[i]*1e3)}</em></span>`).join('');t.style.display='block';t.style.left=Math.max(0,Math.min(cg.W-t.offsetWidth,cg.x(i)+(i>5?-t.offsetWidth-10:10)))+'px';t.style.top='10px'};
  $('fz').addEventListener('pointermove',cm);$('fz').addEventListener('pointerdown',cm);$('fz').addEventListener('pointerleave',()=>{$('fu').style.display='none';$('fx')?.setAttribute('visibility','hidden')});
- let copy=[];const cells=(r,d)=>{const e=(r.sec||0)+(r.pri||0),t=tot(r);return[r.sec,r.pri,e,r.far,r.gl,r.vrr,t-e,t].map(v=>[v,d])},HD=['Secondary','Primary','Equity','FAR','General','VRR','Debt','All five'];
- const td=a=>a.map(([v,d],i)=>`<td class="${neg(v,d)}${i===2||i>5?' b':''}">${n(v,d)}</td>`).join('');
+ let copy=[];const cells=(r,d)=>{const e=(r.sec||0)+(r.pri||0),t=tot(r);return[r.sec,r.pri,e,r.debt,t].map(v=>[v,d])},HD=['Secondary','Primary','Equity','Debt','Total'];
+ const td=a=>a.map(([v,d],i)=>`<td class="${neg(v,d)}${i===2||i===4?' b':''}">${n(v,d)}</td>`).join('');
  function table(yr,ds){const m=mo?M.filter(r=>r.m===mo):yr,byd=ds.length>0,rows=byd?ds:m,d=byd?3:2;
   $('fth').textContent=byd?`${long(mo)}, date by date`:mo?`${long(mo)} in figures`:`${Y}, month by month`;
   $('fd').tHead.innerHTML=`<tr><th class="name">${byd?'Report date':'Month'}</th>${HD.map(h=>`<th>${h}</th>`).join('')}${byd?'<th>₹ per $</th>':''}</tr>`;
@@ -253,12 +252,12 @@ function run(T){
   $('fd').tBodies[0].innerHTML=rows.map(r=>`<tr><td class="name">${!mo?`<button type="button" class="ln" data-m="${esc(r.m)}">${esc(lab(r))}</button>`:esc(lab(r))}</td>${td(cells(r,d))}${byd?`<td>${r.rate.toFixed(4)}</td>`:''}</tr>`).join('')+(rows.length>1?`<tr class="tt"><td class="name">${byd?'Month total':'Year total'}</td>${td(cells(add(rows),d))}${byd?'<td></td>':''}</tr>`:'');
   copy=[[byd?'Report date':'Month',...HD,...(byd?['INR per USD']:[])],...rows.map(r=>[byd?r.d:r.m,...cells(r).map(c=>c[0]==null?'':+(c[0]/1e3).toFixed(5)),...(byd?[r.rate]:[])])];
   if(rows.length>1)copy.push(['Total',...cells(add(rows)).map(c=>c[0]==null?'':+(c[0]/1e3).toFixed(5))]);$('fo').textContent='';
-  $('fdn').textContent='US$ billion, net. Minus means money going out. Equity is secondary plus primary. Debt is FAR, General and VRR.'+(Y==='2024'?' A dash under FAR means NSDL did not show it separately yet.':'')+((mo?M.filter(r=>r.m===mo):yr).some(r=>r.est)?' The primary and secondary split is converted from rupees at the month’s average rate, so it can differ slightly from NSDL’s dollar figure. Total equity is NSDL’s own.':'')}
+  $('fdn').textContent='US$ billion, net. Minus means money going out. Equity is secondary plus primary. Total is equity plus debt.'+((mo?M.filter(r=>r.m===mo):yr).some(r=>r.est)?' The primary and secondary split is converted from rupees at the month’s average rate, so it can differ slightly from NSDL’s dollar figure. Total equity is NSDL’s own.':'')}
  function versus(row,prev){const t=$('fe');let H,C;
   if(!mo){$('fch').textContent='Year by year';H=[...years.map(y=>y+(part(y)?` to ${dl(T.asof)}`:'')),'All three'];C=[...years.map(y=>add(M.filter(r=>r.m.startsWith(y)))),add(M)]}
   else{$('fch').textContent=`${long(mo)} against other periods`;const ly=M.find(r=>r.m===(Y-1)+mo.slice(4));H=[long(mo)];C=[row];if(prev){H.push(long(prev.m));C.push(prev)}if(ly){H.push(long(ly.m));C.push(ly)}H.push(`${Y} up to then`);C.push(add(M.filter(r=>r.m.startsWith(Y)&&r.m<=mo)))}
   t.tHead.innerHTML=`<tr><th class="name">Flow</th>${H.map(h=>`<th>${esc(h)}</th>`).join('')}</tr>`;
-  t.tBodies[0].innerHTML=F.map(([k,l])=>`<tr><td class="name"><i class="c-${k}"></i>${l}</td>${C.map(c=>`<td class="${neg(c[k])}">${n(c[k])}</td>`).join('')}</tr>`).join('')+`<tr class="tt"><td class="name">All five</td>${C.map(c=>`<td class="${neg(tot(c))}">${n(tot(c))}</td>`).join('')}</tr>`}
+  t.tBodies[0].innerHTML=F.map(([k,l])=>`<tr><td class="name"><i class="c-${k}"></i>${l}</td>${C.map(c=>`<td class="${neg(c[k])}">${n(c[k])}</td>`).join('')}</tr>`).join('')+`<tr class="tt"><td class="name">Total</td>${C.map(c=>`<td class="${neg(tot(c))}">${n(tot(c))}</td>`).join('')}</tr>`}
  $('fy').addEventListener('change',()=>{Y=$('fy').value;const m=mo&&Y+mo.slice(4);mo=M.some(r=>r.m===m)?m:'';months();all()});$('fm').addEventListener('change',()=>open($('fm').value));$('fb').addEventListener('click',()=>open(''));$('fq').addEventListener('change',cmp);
  $('fd').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){open(b.dataset.m);$('fm').focus({preventScroll:true});scrollTo({top:0})}});
  $('fc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;on.has(k)?on.size>1&&on.delete(k):on.add(k);b.setAttribute('aria-pressed',on.has(k));draw()});
