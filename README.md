@@ -1,7 +1,7 @@
 # INR liquidity tracker
 
-Shows where India's banking system liquidity stands, from RBI's daily "Money Market Operations" press release. Actual figures only. For education.
-It runs without Claude and without your laptop: GitHub runs `update.py` each morning, and the `site` folder is the website.
+Shows where India's banking system liquidity stands, from official RBI pages only: daily liquidity and operations, core liquidity, government cash, repos falling due, bond, T-bill and state loan auctions, OMOs, dollar swaps, buybacks, notes in circulation and liquidity announcements. Actual figures only. For education.
+It runs without Claude and without a laptop: GitHub runs `update.py` each morning, and the `site` folder is the website.
 
 ## Set it up (once)
 1. Upload everything in this folder to the repository, including the hidden `.github` folder.
@@ -13,6 +13,7 @@ GitHub Pages is free for a public repository and is not meant for paid or busine
 
 ## After that
 - It starts at 9:37 AM IST, with a second try at 10:17 AM. GitHub can start late.
-- On weekends and holidays RBI often publishes nothing. The missing days are added when RBI releases them.
-- Every new day must add up to RBI's own total before it is saved. If one does not, or RBI changes its page, the run fails, the last good figures stay, and GitHub notifies you.
-- If runs are missed, the next one fills in the gap.
+- Daily figures must add up to RBI's own total before they are saved. State loan and OMO results are checked against RBI's total where the page gives one. The last 15 days are re-read once a day to catch corrections.
+- RBI sometimes refuses pages when asked too often. The updater then stops and the next run carries on.
+- If a page cannot be read, the last good figures stay, the page says so, the item is retried on every run, and the run is marked failed so GitHub notifies you. RBI changing a page layout is the likeliest cause, and `update.py` then needs a fix.
+- `state.json` remembers which releases were read. Do not delete it.

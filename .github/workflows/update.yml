@@ -12,7 +12,7 @@ concurrency: daily-update
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -28,14 +28,21 @@ jobs:
         run: |
           git config user.name "tracker-bot"
           git config user.email "tracker-bot@users.noreply.github.com"
-          git add site/data.json
+          git add site/data.json state.json
           git diff --cached --quiet || git commit -m "Update $(date -u +%F)"
-          git push
+          git pull --rebase -q origin main && git push
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }
       - name: Put the page online
         id: deploy
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - name: Wait before a second try
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 90
+      - name: Put the page online, second try
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
       - name: Fail, so GitHub notifies me, if a release could not be read
         run: if [ -f problems.txt ]; then cat problems.txt; exit 1; fi

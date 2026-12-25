@@ -1,2 +1,2 @@
-beautifulsoup4
-lxml
+beautifulsoup4==4.15.0
+lxml==6.1.3
