@@ -57,7 +57,7 @@ def pick(b,name):
     return dict(sec=e[0][1],pri=e[1][1],debt=round(sum(x[1] for x in debts),2)),e[2]
 def month(m,today):
     """all daily reports of month m that NSDL has published"""
-    y,k=map(int,m.split('-')); d=min(today,dt.date(y,k,calendar.monthrange(y,k)[1]))
+    y,mn=map(int,m.split('-')); d=min(today,dt.date(y,mn,calendar.monthrange(y,mn)[1]))
     for _ in range(8):          # weekends and holidays may give an empty page: step back
         b=parse(report(d)); days=sorted(x for x in b if x.startswith(m))
         if days: break
@@ -70,7 +70,7 @@ def month(m,today):
         if not r or not 50<r<200: raise ValueError(f'{x}: exchange rate missing')
         if abs(e[0]*10/r-e[1])>.05: raise ValueError(f'{x}: rupees and dollars do not match')
         out.append(dict(d=x,rate=r,**v))
-    t=[k for k in b if re.match(r'Total for '+calendar.month_name[k],k)]
+    t=[k for k in b if re.match(r'Total for '+calendar.month_name[mn],k)]
     if not t: raise ValueError(f'{m}: NSDL\'s month total not found')
     v,_=pick(b[t[0]],m+' total')
     for c in v:
