@@ -39,6 +39,7 @@ def parse(h):
         if not c: continue
         if re.fullmatch(r'\d{2}-[A-Z][a-z]{2}-\d{4}',c[0]): cur=str(dt.datetime.strptime(c[0],'%d-%b-%Y').date()); out[cur]={}; cat=None; c=c[1:]
         elif re.match(r'Total for',c[0]): cur=c[0].strip(' *'); out[cur]={}; cat=None; c=c[1:]
+        while c and not c[-1]: c=c[:-1]          # blank last cell on some rows
         if cur is None or not c: continue
         m=re.search(r'Rs\.? ?(\d+\.\d+)',c[-1])
         if m: out[cur]['rate']=float(m[1]); c=c[:-1]
@@ -47,7 +48,7 @@ def parse(h):
         if len(v)==4 and None not in v: out[cur][('all','Total') if c[0]=='Total' else (cat,c[0])]=(v[2],v[3])
     return out
 def pick(b,name):
-    g=lambda cat,route: next((v for (k) ,v in b.items() if isinstance(k,tuple) and k==(cat,route)),None)
+    g=lambda cat,route: b.get((cat,route))
     e=[g('Equity',r) for r in('Stock Exchange','Primary market & others','Sub-total')]; debts=[v for k,v in b.items() if isinstance(k,tuple) and (k[0] or '').startswith('Debt') and k[1]=='Sub-total']; t=b.get(('all','Total'))
     if None in e or not debts or t is None: raise ValueError(f'{name}: some lines are missing on NSDL\'s page')
     subs=[v for k,v in b.items() if isinstance(k,tuple) and k[1]=='Sub-total']
@@ -69,13 +70,12 @@ def month(m,today):
         if not r or not 50<r<200: raise ValueError(f'{x}: exchange rate missing')
         if abs(e[0]*10/r-e[1])>.05: raise ValueError(f'{x}: rupees and dollars do not match')
         out.append(dict(d=x,rate=r,**v))
-    t=[k for k in b if re.match(r'Total for '+calendar.month_name[k_(m)],k)]
+    t=[k for k in b if re.match(r'Total for '+calendar.month_name[k],k)]
     if not t: raise ValueError(f'{m}: NSDL\'s month total not found')
     v,_=pick(b[t[0]],m+' total')
     for c in v:
         if abs(sum(x[c] for x in out)-v[c])>.02*len(out)+.05: raise ValueError(f'{m}: days do not add up to NSDL\'s month total ({c})')
     return out
-def k_(m): return int(m[5:])
 def main():
     T=json.load(open(FILE)); now=dt.datetime.now(IST); today=now.date(); problems=[]; D={r['d']:r for r in T['days']}; M={r['m']:r for r in T['months']}
     this=str(today)[:7]; last=str(today.replace(day=1)-dt.timedelta(1))[:7]; allm=[f'{y}-{k:02d}' for y in range(2024,today.year+1) for k in range(1,13) if FIRST<=f'{y}-{k:02d}'<=this]
