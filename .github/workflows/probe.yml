@@ -1,0 +1,10 @@
+name: NSDL reachability test
+on: { push: { branches: [fpi-probe] } }
+permissions: { contents: read }
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests beautifulsoup4 lxml && python probe.py
