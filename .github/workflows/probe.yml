@@ -1,10 +1,13 @@
-name: NSDL reachability test
-on: { push: { branches: [fpi-probe] } }
-permissions: { contents: read }
+name: Load FPI history
+on: { push: { branches: [fpi-probe], paths: [update_fpi.py, .github/workflows/probe.yml] } }
+permissions: { contents: write }
 jobs:
-  probe:
+  load:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q requests beautifulsoup4 lxml && python probe.py
+      - run: pip install -q -r requirements.txt && python -u update_fpi.py
+      - run: |
+          git config user.name "tracker-bot"; git config user.email "tracker-bot@users.noreply.github.com"
+          git add site/fpi.json; git diff --cached --quiet || git commit -qm "Load FPI history"; git push
