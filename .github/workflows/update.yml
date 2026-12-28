@@ -1,13 +1,15 @@
 name: Daily update
 on:
-  schedule:            # UTC. 04:07 = 9:37 AM IST, 04:47 = 10:17 AM IST (second try)
-    - cron: "7 4 * * *"
-    - cron: "47 4 * * *"
+  schedule:            # UTC. GitHub usually starts 40 to 60 minutes late, so these are set early
+    - cron: "37 3 * * *"      # 9:07 AM IST
+    - cron: "37 4 * * *"      # 10:07 AM IST, second try
+    - cron: "37 12 * * *"     # 6:07 PM IST, catches anything RBI publishes during the day
   workflow_dispatch:
 permissions:
   contents: write
   pages: write
   id-token: write
+  actions: write
 concurrency: daily-update
 jobs:
   update:
@@ -17,9 +19,9 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with: { ref: main }      # always start from the newest saved figures, also on a re-run
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with: { python-version: "3.12" }
       - run: pip install -r requirements.txt
       - name: Read RBI's new releases
@@ -41,18 +43,23 @@ jobs:
           git add site/data.json site/fpi.json site/book.json state.json
           git diff --cached --quiet || git commit -m "Update $(date -u +%F)"
           git pull --rebase -q origin main && git push
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with: { path: site }
       - name: Put the page online
         id: deploy
         continue-on-error: true
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
       - name: Wait before a second try
         if: steps.deploy.outcome == 'failure'
         run: sleep 90
       - name: Put the page online, second try
         if: steps.deploy.outcome == 'failure'
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
+      - name: Keep the daily schedule switched on
+        if: always()
+        continue-on-error: true      # GitHub pauses schedules in quiet repositories after 60 days
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh api -X PUT repos/${{ github.repository }}/actions/workflows/update.yml/enable
       - name: Fail, so GitHub notifies me, if a release could not be read
         run: if ls problems*.txt >/dev/null 2>&1; then cat problems*.txt; exit 1; fi

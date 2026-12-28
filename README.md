@@ -14,7 +14,8 @@ It runs without Claude and without a laptop: GitHub runs `update.py`, `update_fp
 GitHub Pages is free for a public repository and is not meant for paid or business sites. Move to other hosting before charging for this.
 
 ## After that
-- It starts at 9:37 AM IST, with a second try at 10:17 AM. GitHub can start late.
+- It runs three times a day: set for 9:07 AM, 10:07 AM and 6:07 PM IST. GitHub usually starts 40 to 60 minutes late.
+- When RBI publishes a core liquidity figure (for the 15th or month-end, about two weeks later), it replaces the estimate and later days are worked out again. FERR is worked out again when a fortnight ends.
 - Daily figures must add up to RBI's own total before they are saved. State loan and OMO results are checked against RBI's total where the page gives one. The last 15 days are re-read once a day to catch corrections.
 - RBI sometimes refuses pages when asked too often. The updater then stops and the next run carries on.
 - If a page cannot be read, the last good figures stay, the page says so, the item is retried on every run, and the run is marked failed so GitHub notifies you. RBI changing a page layout is the likeliest cause, and `update.py` then needs a fix.
