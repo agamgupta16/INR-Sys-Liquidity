@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
 """RBI's net short forward book: updater. Reads official pages on rbi.org.in only:
   1. reserves template, monthly: the forward book by maturity (actual figures), and RBI's release calendar
-  2. foreign exchange turnover, one page a week: what banks' customers bought and sold
+  2. foreign exchange turnover, one page a week: the forwards banks' customers bought, sold and cancelled
   3. Weekly Statistical Supplement: foreign currency assets, and the euro against the dollar
 Actual figures are shown as RBI prints them. Weeks after RBI's last month-end are estimated:
-    change in the short book = customers' net dollar buying (spot + forward, less cancelled) + change in reserves
+    change in the short book = - FPI net inflow + customers' net forward buying (less cancelled) + change in reserves
+FPI flows are NSDL's, read from site/fpi.json, which update_fpi.py refreshes first. They stand in for spot dollar demand.
 Reserves leave out gold and the currency effect (SHARE of assets assumed to move with the euro).
 Weeks whose turnover RBI has not published yet use the average of the last FILL published weeks.
 Saved in site/book.json. US$ billion unless said. Run: python3 update_book.py"""
 import os,re,sys,json,time,subprocess,calendar,datetime as dt
 from bs4 import BeautifulSoup
-FILE='site/book.json'; R='https://www.rbi.org.in/Scripts/'; SHARE=.40; FILL=8; D7=dt.timedelta(7); D=dt.date
+FILE='site/book.json'; FPI='site/fpi.json'; R='https://www.rbi.org.in/Scripts/'; SHARE=.40; FILL=8; D7=dt.timedelta(7); D=dt.date
 CAL=R+'SDDS_ViewDetails.aspx?'; TPL='https://rbi.org.in/scripts/Bs_sddsviewhtmldetails.aspx?pg='; FXL=R+'BS_ForeignExchangeDisplay.aspx'; WSL=R+'WSSViewDetail.aspx?TYPE=Section&PARAM1=2'; WSS=R+'WSSView.aspx?Id='
 UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/126 Safari/537.36"; IST=dt.timezone(dt.timedelta(hours=5,minutes=30)); iso=D.fromisoformat
 class Refused(RuntimeError): pass
@@ -91,8 +92,14 @@ def read_euro(h,last):
     return out
 # ------------------------------------------------------------------ estimate
 def nearest_friday(d): return d+dt.timedelta(3)-dt.timedelta((d+dt.timedelta(3)-D(2024,1,5)).days%7)
-def net(x): b,s=x['bought'],x['sold']; return round(sum(b)-sum(s),3)
-def steps(T,a,b,fill=True):
+def net(x): b,s=x['bought'],x['sold']; return round(sum(b[1:])-sum(s[1:]),3)      # forwards only: new, less cancelled
+def flows():
+    """{week ending: FPI net inflow, US$ bn} and the latest NSDL report date"""
+    F=json.load(open(FPI)); o={}
+    for x in F['days']:
+        d=iso(x['d']); w=str(d+dt.timedelta((4-d.weekday())%7)); o[w]=o.get(w,0)+(x['sec']+x['pri']+x['debt'])/1e3
+    return o,iso(F['asof'])
+def steps(T,P,a,b,fill=True):
     """week by week between two Fridays (a excluded, b included)"""
     W=T['weeks']; done=[net(W[k]) for k in sorted(W) if 'bought' in W[k]]; av=round(sum(done[-FILL:])/len(done[-FILL:]),3); out=[]; w=a+D7
     while w<=b:
@@ -100,15 +107,18 @@ def steps(T,a,b,fill=True):
         if not x or not p or 'fca' not in x or 'fca' not in p or 'eu' not in x: raise ValueError(f'reserves or euro rate missing for the week to {w}')
         known='bought' in x
         if not known and not fill: raise ValueError(f'turnover missing for {w}')
-        c=net(x) if known else av; ch=round(x['fca']-p['fca'],3); fx=round(SHARE*p['fca']*x['eu'],3)
-        out.append(dict(w=str(w),cust=c,known=known,res=ch,fx=fx,chg=round(c+ch-fx,3))); w+=D7
+        if str(w) not in P: raise ValueError(f'FPI flows missing for the week to {w}')
+        f=round(P[str(w)],3); c=net(x) if known else av; ch=round(x['fca']-p['fca'],3); fx=round(SHARE*p['fca']*x['eu'],3)
+        out.append(dict(w=str(w),fpi=f,fwd=c,known=known,res=ch,fx=fx,chg=round(c-f+ch-fx,3))); w+=D7
     return out
 def estimate(T):
-    B=T['book']; last=B[-1]; hi=max(iso(k) for k in T['weeks'] if 'fca' in T['weeks'][k]); run=last['net']; T['est']=steps(T,nearest_friday(iso(last['d'])),hi)
+    B=T['book']; last=B[-1]; hi=max(iso(k) for k in T['weeks'] if 'fca' in T['weeks'][k]); P,asof=flows()
+    while hi>asof: hi-=D7          # wait for NSDL if its reports stop before the week ends
+    run=last['net']; T['est']=steps(T,P,nearest_friday(iso(last['d'])),hi)
     for x in T['est']: run=round(run+x['chg'],3); x['net']=run
     miss=[]
     for p,q in zip(B,B[1:]):          # the same sum on months RBI has published
-        try: miss.append(round(sum(x['chg'] for x in steps(T,nearest_friday(iso(p['d'])),nearest_friday(iso(q['d'])),False))-(q['net']-p['net']),3))
+        try: miss.append(round(sum(x['chg'] for x in steps(T,P,nearest_friday(iso(p['d'])),nearest_friday(iso(q['d'])),False))-(q['net']-p['net']),3))
         except ValueError: pass
     miss=miss[-12:]; T['past']=dict(n=len(miss),size=round(sum(map(abs,miss))/len(miss),2),lean=round(sum(miss)/len(miss),2),high=sum(x>0 for x in miss)) if miss else None
     for p,q in zip([None]+B,B):
@@ -141,7 +151,7 @@ def new_turnover(T,today,problems):
         try:
             w,x=read_turnover(get(f'{FXL}?prid={p}')); old=T['weeks'].get(w,{})
             if old.get('pg') and old['pg']>p: continue
-            print('corrected' if 'bought' in old else 'added',f'turnover for the week to {w}: customers net {net(x):+.2f}'); T['weeks'].setdefault(w,{}).update(x,pg=p,rev=rev)
+            print('corrected' if 'bought' in old else 'added',f'turnover for the week to {w}: net forward buying {net(x):+.2f}'); T['weeks'].setdefault(w,{}).update(x,pg=p,rev=rev)
         except Refused: raise
         except Exception as x: problems.append(f'turnover page {p}, "{t}": {x}')
     if not n: raise ValueError("RBI's list of turnover pages could not be read")
