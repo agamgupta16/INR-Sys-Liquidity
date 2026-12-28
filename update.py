@@ -287,6 +287,57 @@ def releases(T,S,today,problems):
         if d>=START and re.search(r'Cash Reserve|\bCRR\b|Risk Reserve|Liquidity Adjustment|Standing Deposit|Standing Liquidity|Marginal Standing|Repo Rate|Bank Rate',t): A[(str(d),t)]=dict(d=str(d),t=t)
     T['events']=sorted((x for x in B.e.values() if x['on']>=str(START)),key=lambda x:(x['on'],x['k'])); T['news']=sorted(A.values(),key=lambda a:(a['d'],a['t'])); S['seen']=sorted(seen,key=lambda x:int(x.strip('n')))[-4000:]; S['retry']={i:v for i,v in P.items() if i not in seen}
     if held: raise held
+# ------------------------------------------------------------------ daily estimate of core liquidity and government cash
+def estimate(T,rate=None,upto=None):
+    """RBI gives core (durable) liquidity for the 15th and month-end only, about two weeks late. Every other day is estimated:
+    core today = core yesterday - rise in CRR requirement - rise in notes in circulation + OMOs and dollar swaps + other flows.
+    "Other flows" (mostly RBI's dollar sales) is not published. Between two RBI figures it is what makes the path meet both;
+    after the latest RBI figure it is assumed to run at the average weekday pace of the last two gaps.
+    Government cash = core liquidity - system liquidity. A new RBI figure replaces the estimates before it on the next run."""
+    day=dt.date.fromisoformat; days={day(r['d']):r for r in T['days']}; crr={**{day(b['d']):b['crr'] for b in T['base']},**{d:r['crr'] for d,r in days.items()}}
+    known={**{day(b['d']):b['core'] for b in T['base']},**{day(k):v for k,v in T['core'].items() if day(k) in days}}
+    if upto: known={k:v for k,v in known.items() if k<=upto}
+    K=sorted(known); last=max(days); wd=lambda a,b:[a+D1*i for i in range(1,(b-a).days+1) if (a+D1*i).weekday()<5]
+    N=sorted((day(n['d']),n['v']) for n in T['notes'])
+    if upto: N=[n for n in N if n[0]<=upto+D1*3]
+    cur=defaultdict(float)
+    for (a,x),(b,y) in zip(N,N[1:]):
+        for d in wd(a,b): cur[d]=(y-x)/len(wd(a,b))
+    a,b=N[max(0,len(N)-5)],N[-1]; pace=(b[1]-a[1])/len(wd(a[0],b[0]))
+    for d in wd(b[0],last): cur[d]=pace
+    ops=defaultdict(float); missing=[]
+    for e in T['events']:
+        if not e.get('acc') or not e.get('settle') or not re.match('OMO|Dollar swap',e['k']): continue
+        v=e['acc']
+        if e.get('u'):
+            if not rate: missing.append(e['k']); continue
+            v=v*rate*100                    # US$ billion to rupees crore
+        ops[day(e['settle'])]+=v*(-1 if re.search('sale|sell/buy',e['k']) else 1)
+    def crr_on(d):
+        while d not in crr: d-=D1
+        return crr[d]
+    tot=lambda f,a,b: sum(f[a+D1*i] for i in range(1,(b-a).days+1)); gaps=[]; other={}
+    for p,q in zip(K,K[1:]):
+        o=known[q]-known[p]+crr_on(q)-crr_on(p)+tot(cur,p,q)-tot(ops,p,q); gaps.append((o,len(wd(p,q))))
+        for d in wd(p,q): other[d]=o/len(wd(p,q))
+    g=gaps[-2:]; run=sum(x for x,_ in g)/sum(n for _,n in g)
+    for d in wd(K[-1],last): other[d]=run
+    core={K[0]:known[K[0]]}; d=K[0]
+    while d<last:
+        d+=D1; core[d]=known[d] if d in known else core[d-D1]-(crr_on(d)-crr_on(d-D1))-cur[d]+ops[d]+other.get(d,0)
+    rows=[dict(d=str(d),core=round(core[d]),gov=round(core[d]-days[d]['sys']),k='rbi' if d in known else 'mid' if d<K[-1] else 'est') for d in sorted(days)]
+    p=K[-1]; return dict(rows=rows,last=str(p),steps=dict(start=known[p],crr=-(crr_on(last)-crr_on(p)),notes=-tot(cur,p,last),ops=tot(ops,p,last),other=run*len(wd(p,last)),end=core[last]),pace=round(run),notes_to=str(N[-1][0]),known=[str(k) for k in K],missing=missing)
+def update_estimate(T):
+    old=T.get('est'); rate=None
+    try: rate=[x['rate'] for x in json.load(open('site/fpi.json'))['days'] if x.get('rate')][-1]
+    except Exception: pass
+    new=estimate(T,rate); T.setdefault('score',[])
+    for k in new['known']:                  # RBI has published a figure that was an estimate until now: keep score
+        o=[r for r in (old or {}).get('rows',[]) if r['d']==k and r['k']=='est']
+        if o and k not in [x['d'] for x in T['score']]: T['score'].append(dict(d=k,est=o[0]['core'],act=T['core'][k],how='live')); print(f"estimate for {k} was {o[0]['core']:,.0f}, RBI says {T['core'][k]:,.0f}: replaced")
+    T['est']=new
+    if new['missing']: raise ValueError('dollar rate not available, so a swap is not in the core estimate')
+    if (dt.date.fromisoformat(T['days'][-1]['d'])-dt.date.fromisoformat(new['last'])).days>50: raise ValueError(f"no new core figure from RBI since {new['last']}")
 def main():
     T=json.load(open(FILE)); S=json.load(open('state.json')) if os.path.exists('state.json') else dict(seen=[]); now=dt.datetime.now(IST); today=now.date(); problems=[]; refused=False
     for k,v in dict(days=[],core={},due=[],events=[],news=[],notes=[]).items(): T.setdefault(k,v)
@@ -294,6 +345,8 @@ def main():
         try: f()
         except Refused as x: refused=True; print(f'{name}: {x}')
         except Exception as x: problems.append(f'{name}: {x}')
+    try: update_estimate(T)
+    except Exception as x: problems.append(f'core estimate: {x}')
     S['refused']=S.get('refused',0)+1 if refused else 0
     if S['refused']>=6: problems.append('RBI has refused some pages in the last six runs')
     if not T['days']: print('STOP:',problems); sys.exit(1)
