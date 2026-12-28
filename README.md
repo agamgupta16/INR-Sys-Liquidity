@@ -2,7 +2,8 @@
 
 Shows where India's banking system liquidity stands, from official RBI pages only: daily liquidity and operations, core liquidity, government cash, repos falling due, bond, T-bill and state loan auctions, OMOs, dollar swaps, buybacks, notes in circulation and liquidity announcements. Actual figures only. For education.
 A second tab shows FPI flows into Indian shares and debt, day by day since January 2024, from NSDL's FPI Monitor. `update_fpi.py` reads it in the same morning run and saves `site/fpi.json`; each day must add up to NSDL's own totals first.
-It runs without Claude and without a laptop: GitHub runs `update.py` and `update_fpi.py` each morning, and the `site` folder is the website.
+A third tab shows RBI's net short forward book: RBI's published month-ends, and an estimate for the weeks after the last one. `update_book.py` reads RBI's reserves template, turnover pages and weekly supplement in the same run and saves `site/book.json`. When RBI publishes a new month-end, the estimate restarts from it.
+It runs without Claude and without a laptop: GitHub runs `update.py`, `update_fpi.py` and `update_book.py` each morning, and the `site` folder is the website.
 
 ## Set it up (once)
 1. Upload everything in this folder to the repository, including the hidden `.github` folder.

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-IN"><head><meta charset="utf-8">
 <title>INR liquidity tracker</title>
-<meta name="claude:search" content="Daily tracker of Indian banking system liquidity from Reserve Bank of India releases, with a second tab for FPI flows. The liquidity tab shows the latest surplus or deficit, RBI's operations, core liquidity, auctions and a daily table. The FPI tab shows foreign money into Indian shares and debt by year, month and day, with pickers, charts and tables. Black opening panels, white sections and one red accent. Also a money market dashboard or FII flows tracker.">
+<meta name="claude:search" content="Daily tracker of Indian banking system liquidity from Reserve Bank of India releases, with further tabs for FPI flows and the RBI forward book. The liquidity tab shows the latest surplus or deficit, RBI's operations, core liquidity, auctions and a daily table. The FPI tab shows foreign money into Indian shares and debt by year, month and day, with pickers, charts and tables. The forward book tab shows RBI's net short dollar forwards and a weekly estimate. Black opening panels, white sections and one red accent. Also a money market dashboard or FII flows tracker.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Where India's banking system liquidity stands, every day, from official RBI figures."><meta property="og:title" content="INR liquidity tracker"><meta property="og:description" content="Where India's banking system liquidity stands, every day, from official RBI figures.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111114'/%3E%3Cpath d='M5 11h7l5 12 4-5h6' fill='none' stroke='%23ff4d63' stroke-width='3.5'/%3E%3C/svg%3E">
@@ -66,8 +66,13 @@ header{border-top:1px solid #34343a}
 .wr{display:grid;grid-template-columns:minmax(0,168px) minmax(0,1fr) 74px;gap:12px;align-items:center;min-height:46px;border-bottom:1px solid var(--line)}.wr span i{margin-right:8px}#fw{margin-top:12px}@media(max-width:600px){.wr{font-size:15px;gap:8px;grid-template-columns:148px minmax(0,1fr) 66px}}#f3{border:2px solid var(--red);padding:10px 14px;color:var(--ink)}.wr div{position:relative;height:18px;background:linear-gradient(var(--mute),var(--mute)) 50% 0/1px 100% no-repeat}#tab-fpi .wr div i{position:absolute;top:0;height:18px}.wr b{text-align:right;font-variant-numeric:tabular-nums}.wr b.neg{color:var(--red)}.wr.sum{border-top:2px solid var(--ink);border-bottom:0;font-weight:800;font-size:18px}.wr.sum div{background:none}
 #fd .b,#fe .tt td,#fd .tt td{font-weight:700}#fd .tt td,#fe .tt td{border-top:2px solid var(--ink)}#fe td i{margin-right:8px}#fd .name,#fe .name{white-space:nowrap}
 .ln{min-height:0;padding:4px 0;font:inherit;background:none;color:inherit;border:0;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--red)}
+
+/* RBI forward book */
+#tabs{overflow-x:auto}#tabs a{flex:none;white-space:nowrap}@media(max-width:600px){#tabs a{padding:0 13px;font-size:15px}}
+#tab-book h1{max-width:20ch}#tab-book .est td{color:var(--mute)}#tab-book td.b{font-weight:700}.key{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:14px;color:var(--mute);margin:0 0 8px}.key span::before{content:"";display:inline-block;width:22px;margin-right:8px;vertical-align:middle;border-top:3px solid #fff}.key .e::before{border-top:3px dashed var(--red)}
+#tab-book ol,#tab-book ul{padding-left:20px;max-width:70ch;margin:10px 0}#tab-book li{margin:7px 0}#tab-book dl.sign div{padding:11px 0;border-bottom:1px solid var(--line)!important}#tab-book dl.sign .sum{border-bottom:0!important}#b3{border:2px solid var(--red);padding:10px 14px;color:var(--ink)}#bd .name,#bw .name{white-space:nowrap}
 </style></head><body>
-<nav id="tabs" aria-label="Trackers"><a href="#inr">INR liquidity</a><a href="#fpi">FPI flows</a></nav>
+<nav id="tabs" aria-label="Trackers"><a href="#inr">INR liquidity</a><a href="#fpi">FPI flows</a><a href="#book">RBI forward book</a></nav>
 <div id="tab-inr">
 <header>
 <p id="stamp"><span>INR liquidity tracker</span><span id="s1">Loading RBI data</span><span id="s2"></span></p>
@@ -123,6 +128,38 @@ header{border-top:1px solid #34343a}
 <p>Source: NSDL FPI Monitor daily reports. NSDL adds a report after each trading day, and this page picks it up the next morning, at about 10 AM India time. The figures for each day are checked against NSDL’s own totals before they appear.</p>
 <p>Cash market only. Futures and options, hybrid instruments, mutual funds and AIFs are left out. NSDL dates each day by its report, which covers trades up to the previous trading day.</p>
 <p>For education only. This is an independent page, not published or endorsed by NSDL, and not investment advice.</p></footer>
+</div>
+<div id="tab-book" hidden>
+<header>
+<p class="stamp"><span>RBI forward book tracker</span><span id="b1">Loading RBI data</span><span id="b2"></span></p>
+<p class="note" id="b3" role="status" hidden></p>
+<h1 id="bh">RBI's net short forward book</h1><p class="lede" id="bl"></p>
+<div class="kpi" id="bk"></div>
+<p class="key"><span>RBI's published figure</span><span class="e">Our estimate</span></p>
+<div class="chart"><svg id="bs" height="360" role="img" tabindex="0" aria-label="RBI net short forward book by month"></svg><div class="tip" id="bt"></div></div>
+<p class="note">US$ billion, net short. A bigger number means RBI has promised to deliver more dollars in future. Estimates cover only the weeks after RBI's last published month.</p>
+</header>
+<section class="two"><div><h2>How the estimate is worked out</h2><dl class="sign" id="bc"></dl><p class="note" id="bn"></p></div>
+<div><h2>When RBI has to deliver</h2><p id="bm"></p><dl id="bb"></dl><p class="note">US$ billion, net, as published by RBI.</p></div></section>
+<section><h2>The estimate, week by week</h2><div class="scroll"><table id="bw"><thead><tr><th class="name">Week ending</th><th>Customers' net dollar buying</th><th>Change in reserves</th><th>Currency effect taken out</th><th>Change in short book</th><th>Estimated short book</th></tr></thead><tbody></tbody></table></div><p class="note" id="bwn"></p></section>
+<section><h2>RBI's published figures, month by month</h2><div class="pick"><button type="button" id="bp">Copy table for Excel</button><small id="bo" role="status"></small></div><div class="scroll"><table id="bd"><thead><tr><th class="name">Month-end</th><th>Up to 1 month</th><th>1 to 3 months</th><th>3 to 12 months</th><th>Over 1 year</th><th>Net short book</th><th>Change in month</th><th>Matured in month</th><th>New forwards</th></tr></thead><tbody></tbody></table></div><p class="note">US$ billion. Plus means RBI has to deliver dollars, minus means it will receive them. "Matured" is what RBI showed as due within one month a month earlier. "New forwards" is the change in the month plus what matured. Each month links to RBI's page.</p></section>
+<section><h2>What the estimate assumes</h2><div class="two"><div><ol>
+<li>RBI meets all of its bank customers' net demand for dollars, spot and forward. What it does not pay from reserves, it covers with forwards or swaps.</li>
+<li>Banks' own dollar holdings do not change.</li>
+<li>Foreign portfolio flows are already inside customers' spot buying, so they are not added again.</li>
+<li>Oil companies' purchases through RBI's special window are in both customers' buying and the fall in reserves, so they cancel out.</li>
+<li>RBI's swaps bring dollars into reserves, so announced swap auctions are not added again.</li></ol></div><div><ol start="6">
+<li>Forwards that mature lower reserves and the short book by the same amount, so they need no separate line.</li>
+<li>Reserves leave out gold. <span id="ba1"></span></li>
+<li>RBI's interest income and changes in bond prices are ignored.</li>
+<li id="ba2"></li>
+<li>Months start and end on the Friday nearest the month-end.</li></ol></div></div>
+<p class="sub">How close it has been</p><p id="bx"></p></section>
+<section><h2>Terms</h2><div class="two"><div><p><b>Net short forward book:</b> dollars RBI has agreed to deliver on future dates, minus dollars it has agreed to receive.</p><p><b>Customers' net dollar buying:</b> dollars that companies and investors bought from banks, minus what they sold to them. It adds spot deals and forwards, less cancelled forwards.</p></div><div><p><b>Forward:</b> a deal today to exchange dollars and rupees on a later date. <b>Buy/sell swap:</b> RBI takes dollars now and agrees to give them back later, which adds to the short book.</p></div></div></section>
+<footer style="padding-bottom:48px"><h2>Source and use</h2>
+<p>Source: Reserve Bank of India: reserves template (forward book), foreign exchange turnover data and Weekly Statistical Supplement. The published figures are RBI's. The estimates are this page's own and will differ from what RBI publishes.</p>
+<p>The page checks RBI every morning. RBI publishes the forward book at the end of the following month, turnover once a month and reserves every Friday. When a new month-end figure is out, it replaces the estimate, and the later weeks are worked out again from it.</p>
+<p>For education only. This is an independent page, not published or endorsed by RBI, and not investment advice.</p></footer>
 </div>
 <script>
 {
@@ -189,7 +226,7 @@ const sum=(a,k)=>a.reduce((t,r)=>t+(r[k]||0),0),tot=(r,ks=K)=>ks.reduce((t,k)=>t
 const n=(v,d=2)=>{if(v==null)return'–';const s=(Math.abs(v)/1e3).toFixed(d);return(v<0&&+s?'−':'')+s},sg=(v,d=2)=>{const s=n(v,d);return v>0&&+s?'+'+s:s},usd=v=>`$${(Math.abs(v)/1e3).toFixed(1)}\u00a0bn`,kp=(v,d=1)=>{const s=sg(v,d);return /^[+−]/.test(s)?s[0]+'$'+s.slice(1)+'\u00a0bn':'$'+s+'\u00a0bn'},neg=(v,d=2)=>v<0&&+(Math.abs(v)/1e3).toFixed(d)?'neg':'';
 const dt=s=>new Date(s+'T00:00:00'),dl=s=>`${dt(s).getDate()} ${MS[dt(s).getMonth()]}`;
 /* tabs */
-const show=()=>{const f=location.hash==='#fpi',was=!$('tab-fpi').hidden;$('tab-fpi').hidden=!f;$('tab-inr').hidden=f;document.querySelectorAll('#tabs a').forEach(a=>a.hash===(f?'#fpi':'#inr')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));document.title=f?'FPI flows tracker':'INR liquidity tracker';if(f!==was)scrollTo({top:0,behavior:'instant'})};
+const show=()=>{const TB={'#inr':['tab-inr','INR liquidity tracker'],'#fpi':['tab-fpi','FPI flows tracker'],'#book':['tab-book','RBI forward book tracker']},h=TB[location.hash]?location.hash:'#inr',was=$(TB[h][0]).hidden;Object.keys(TB).forEach(k=>$(TB[k][0]).hidden=k!==h);document.querySelectorAll('#tabs a').forEach(a=>a.hash===h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));document.title=TB[h][1];if(was)scrollTo({top:0,behavior:'instant'})};
 addEventListener('hashchange',show);show();
 function run(T){
  const M=T.months,years=[...new Set(M.map(r=>r.m.slice(0,4)))],last=M[M.length-1].m,on=new Set(K);let Y=last.slice(0,4),mo='',view='bar',P=[],hot=-1,geo=null;
@@ -268,6 +305,51 @@ function run(T){
  months();all();const ro=new ResizeObserver(()=>{draw();cmp()});ro.observe($('fs'));ro.observe($('fz'));
 }
 fetch('fpi.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(run).catch(e=>{console.error(e);$('f1').textContent='The FPI data did not load. Reload the page to try again.'});
+}
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ML='January February March April May June July August September October November December'.split(' '),MS=ML.map(m=>m.slice(0,3)),WK='Sun Mon Tue Wed Thu Fri Sat'.split(' ');
+const dt=s=>new Date(s+'T00:00:00'),dl=s=>`${dt(s).getDate()} ${MS[dt(s).getMonth()]}`,mon=s=>ML[dt(s).getMonth()]+' '+s.slice(0,4),n=(v,d=1)=>{if(v==null)return'–';const s=Math.abs(v).toFixed(d);return(v<0&&+s?'−':'')+s},sg=(v,d=1)=>{const s=n(v,d);return v>0&&+s?'+'+s:s},bn=v=>`$${Math.abs(v).toFixed(1)}\u00a0bn`,sb=v=>{const s=sg(v);return /^[+−]/.test(s)?s[0]+'$'+s.slice(1)+'\u00a0bn':'$'+s+'\u00a0bn'},neg=(v,d=1)=>v<0&&+Math.abs(v).toFixed(d)?'neg':'';
+function run(T){
+ const B=T.book,z=B[B.length-1],y=B[B.length-2],E=T.est||[],e=E[E.length-1],sum=k=>E.reduce((a,x)=>a+x[k],0),wait=E.filter(x=>!x.known),tpl='https://rbi.org.in/scripts/Bs_sddsviewhtmldetails.aspx?pg=';
+ $('b1').innerHTML=`Latest RBI figure <b>${dl(z.d)} ${esc(z.d.slice(0,4))}</b>`;
+ const u=new Date(T.updated);$('b2').innerHTML=`Last checked <b>${esc(new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}).format(u))} IST</b>`;
+ $('b3').textContent=(Date.now()-u)/36e5>30?'This page has not been refreshed for more than a day. RBI may have published newer figures.':T.issues?'The last update could not read every RBI page. The figures shown are the last ones that passed the checks.':'';$('b3').hidden=!$('b3').textContent;
+ $('bh').textContent=`RBI's net short forward book was ${bn(z.net)} at the end of ${ML[dt(z.d).getMonth()]}`;
+ $('bl').textContent=(e?`That is RBI's latest published figure. Our estimate for ${dl(e.w)} is about $${Math.round(e.net)} bn.${T.past&&Math.abs(T.past.lean)>=3?` This method has run about $${Math.round(Math.abs(T.past.lean))} bn a month too ${T.past.lean<0?'low':'high'} over the past year.`:''}`:`That is RBI's latest published figure.`)+(T.next?` RBI is due to publish ${mon(T.next.d)} on ${dl(T.next.on)}.`:'');
+ $('bk').innerHTML=[["RBI's figure",bn(z.net),`${dl(z.d)}, ${sb(z.net-y.net)} in the month`],['Our estimate',e?bn(e.net):'–',e?`${dl(e.w)}, not an RBI figure`:'Nothing to estimate yet'],['Estimated change',e?sb(e.net-z.net):'–',`Since ${dl(z.d)}`],['Due within 1 month',bn(-(z.s[0]+z.l[0])/1e3),`Net, as of ${dl(z.d)}`]].map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b><span>${x[2]}</span></div>`).join('');
+ /* working */
+ const L=[[`RBI's figure, ${dl(z.d)}`,n(z.net)],["Customers' net dollar buying",sg(sum('cust'))],['Change in reserves, without gold',sg(sum('res'))],['Currency effect taken out',sg(-sum('fx'))]];
+ $('bc').innerHTML=e?L.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')+`<div class="sum"><dt>Estimate, ${dl(e.w)}</dt><dd>${n(e.net)}</dd></div>`:'<div><dt>No weeks after the last RBI figure yet</dt><dd></dd></div>';
+ $('bn').textContent=e?'US$ billion. Customers buying dollars adds to the short book. A fall in reserves takes away from it, because RBI has then paid from its own dollars.'+(wait.length?` RBI has not published customers' buying for ${wait.length===1?'the week':'the '+wait.length+' weeks'} from ${dl(wait[0].w)}, so an average is used there.`:''):'';
+ /* maturity */
+ const m=[0,1,2].map(i=>-(z.s[i]+z.l[i])/1e3).concat(-z.y/1e3),mx=Math.max(...m.map(Math.abs));
+ $('bm').textContent=`On ${dl(z.d)}, ${Math.round(m[3]/z.net*100)}% of the book was due after more than one year.`;
+ $('bb').innerHTML=['Up to 1 month','1 to 3 months','3 to 12 months','Over 1 year'].map((l,i)=>`<div class="${m[i]<0?'minus':''}"><dt>${l}</dt><dd>${n(m[i])}</dd><i style="--w:${(Math.abs(m[i])/mx*100).toFixed(1)}%"></i></div>`).join('')+`<div class="sum"><dt>Net short book</dt><dd>${n(z.net)}</dd></div>`;
+ /* tables */
+ $('bw').tBodies[0].innerHTML=`<tr><td class="name">RBI's figure, ${dl(z.d)}</td><td></td><td></td><td></td><td></td><td class="b">${n(z.net)}</td></tr>`+E.map(x=>`<tr><td class="name">${dl(x.w)} ${x.w.slice(0,4)}</td><td>${sg(x.cust)}${x.known?'':' *'}</td><td>${sg(x.res)}</td><td>${sg(-x.fx)}</td><td>${sg(x.chg)}</td><td class="b">${n(x.net)}</td></tr>`).join('');
+ $('bwn').textContent='US$ billion.'+(wait.length?` * RBI has not published this week's turnover yet. The average of the last ${T.fill} published weeks is used, and the actual figure will replace it.`:'');
+ $('bd').tBodies[0].innerHTML=B.map((b,i)=>{const v=[0,1,2].map(j=>-(b.s[j]+b.l[j])/1e3).concat(-b.y/1e3);return`<tr><td class="name"><a href="${tpl+encodeURIComponent(b.pg)}" style="color:inherit">${dl(b.d)} ${b.d.slice(0,4)}</a></td>${v.map(x=>`<td class="${neg(x)}">${n(x)}</td>`).join('')}<td class="b">${n(b.net)}</td><td>${i?sg(b.net-B[i-1].net):'–'}</td><td>${n(b.matured)}</td><td>${n(b.new)}</td></tr>`}).reverse().join('');
+ $('bp').addEventListener('click',async()=>{const c=[['Month-end','Up to 1 month','1 to 3 months','3 to 12 months','Over 1 year','Net short book','Matured in month','New forwards'],...B.map(b=>[b.d,...[0,1,2].map(j=>-(b.s[j]+b.l[j])/1e3),-b.y/1e3,b.net,b.matured??'',b.new??''])];try{await navigator.clipboard.writeText(c.map(r=>r.join('\t')).join('\n'));$('bo').textContent='Copied. Paste into Excel.'}catch{$('bo').textContent='Copying is blocked here. Select the table and copy it.'}});
+ $('ba1').textContent=`About ${Math.round(T.share*100)}% of them is assumed to move with the euro against the dollar. RBI does not publish its currency mix.`;
+ $('ba2').textContent=`For weeks whose turnover RBI has not published yet, customers' buying is the average of the last ${T.fill} published weeks.`;
+ const q=T.past;$('bx').textContent=q?`The same method was run on the last ${q.n} months RBI has published, using full data for each. It missed the actual change by $${q.size.toFixed(1)} bn a month on average, and was too ${q.lean<0?'low':'high'} in ${q.lean<0?q.n-q.high:q.high} of the ${q.n} months. Over all ${q.n} it ran about $${Math.abs(q.lean).toFixed(1)} bn a month too ${q.lean<0?'low':'high'}, so ${q.lean<0?'RBI’s actual figure may well be higher':'RBI’s actual figure may well be lower'} than the estimate. Read it as a direction, not an exact number.`:'';
+ /* chart */
+ const V=B.map(b=>({t:+dt(b.d),v:b.net,l:`${dl(b.d)} ${b.d.slice(0,4)}`,k:"RBI's figure"})).concat(E.map(x=>({t:+dt(x.w),v:x.net,l:`Week to ${dl(x.w)}`,k:'Our estimate',e:1}))),g=$('bs'),tip=$('bt');let x,yy,W,hot=-1;
+ const draw=()=>{W=g.clientWidth;if(!W)return;const H=360,Lf=38,Rt=62,Tp=24,Bt=28,a=V[0].t,b=V[V.length-1].t,mxv=Math.max(...V.map(p=>p.v)),st=mxv>400?100:50,hi=Math.ceil(mxv*1.04/st)*st,lo=Math.min(0,Math.floor(Math.min(...V.map(p=>p.v))/st)*st);x=t=>Lf+(t-a)/(b-a)*(W-Lf-Rt);yy=v=>Tp+(hi-v)/(hi-lo)*(H-Tp-Bt);let s='';
+  for(let v=lo;v<=hi;v+=st)s+=`<line x1="${Lf}" x2="${W-Rt}" y1="${yy(v)}" y2="${yy(v)}" stroke="${v?'var(--line)':'var(--mute)'}"/><text x="0" y="${yy(v)+4}">${v<0?'−':''}${Math.abs(v)}</text>`;
+  const gap=W<600?50:58;let px=-99;B.forEach(q=>{const c=x(+dt(q.d));if(c-px>=gap){s+=`<text x="${c}" y="${H-6}" text-anchor="middle">${MS[dt(q.d).getMonth()]} ${q.d.slice(2,4)}</text>`;px=c}});if(e&&x(+dt(e.w))-px>=gap)s+=`<text x="${x(+dt(e.w))}" y="${H-6}" text-anchor="middle">${dl(e.w)}</text>`;
+  const A=V.filter(p=>!p.e),Q=[A[A.length-1],...V.filter(p=>p.e)],path=a=>a.map((p,i)=>(i?'L':'M')+x(p.t).toFixed(1)+' '+yy(p.v).toFixed(1)).join('');
+  s+=`<path d="${path(A)}L${x(A[A.length-1].t)} ${yy(Math.max(lo,0))}L${x(A[0].t)} ${yy(Math.max(lo,0))}Z" fill="#ffffff1c"/><path d="${path(A)}" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>`+A.map(p=>`<circle cx="${x(p.t)}" cy="${yy(p.v)}" r="4" fill="#fff"/>`).join('');
+  if(Q.length>1)s+=`<path d="${path(Q)}" fill="none" stroke="var(--red)" stroke-width="3" stroke-dasharray="7 5"/><circle cx="${x(b)}" cy="${yy(V[V.length-1].v)}" r="6" fill="var(--red)" stroke="var(--bg)" stroke-width="2"/><text x="${x(b)+11}" y="${yy(V[V.length-1].v)+5}" style="fill:var(--ink);font-weight:700">${n(V[V.length-1].v)}</text>`;
+  const l=A[A.length-1];s+=`<text x="${x(l.t)}" y="${yy(l.v)+26}" text-anchor="middle" style="fill:var(--ink);font-weight:700">${n(l.v)}</text><line id="bg" y1="${Tp}" y2="${H-Bt}" stroke="var(--mute)" visibility="hidden"/>`;
+  g.setAttribute('viewBox',`0 0 ${W} ${H}`);g.innerHTML=s;g.setAttribute('aria-label',$('bh').textContent+'. '+$('bl').textContent+' The tables below have every figure.')};
+ const at=i=>{hot=Math.max(0,Math.min(V.length-1,i));const p=V[hot],c=x(p.t),h=$('bg');h.setAttribute('x1',c);h.setAttribute('x2',c);h.setAttribute('visibility','visible');tip.innerHTML=`<b>${esc(p.l)}</b><br>${p.k}: $${n(p.v)} bn`;tip.style.display='block';tip.style.left=Math.max(0,Math.min(W-tip.offsetWidth,c+(c>W/2?-tip.offsetWidth-12:12)))+'px';tip.style.top='24px'},off=()=>{hot=-1;tip.style.display='none';$('bg')?.setAttribute('visibility','hidden')};
+ const mv=ev=>{if(!x)return;const c=ev.clientX-g.getBoundingClientRect().left;at(V.reduce((b,p,i)=>Math.abs(x(p.t)-c)<Math.abs(x(V[b].t)-c)?i:b,0))};
+ g.addEventListener('pointermove',mv);g.addEventListener('pointerdown',mv);g.addEventListener('pointerleave',ev=>{if(ev.pointerType==='mouse')off()});g.addEventListener('blur',off);g.addEventListener('keydown',ev=>{if(ev.key==='ArrowRight'||ev.key==='ArrowLeft'){ev.preventDefault();at(hot<0?V.length-1:hot+(ev.key==='ArrowRight'?1:-1))}});
+ new ResizeObserver(()=>{off();draw()}).observe(g);
+}
+fetch('book.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(run).catch(e=>{console.error(e);$('b1').textContent='The forward book data did not load. Reload the page to try again.'});
 }
 </script>
 </body></html>
