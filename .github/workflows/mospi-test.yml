@@ -4,8 +4,8 @@ permissions: { contents: write }
 jobs:
   t:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
-      - run: python3 t/probe.py
-      - run: git config user.name bot; git config user.email bot@users.noreply.github.com; git add t/data.json; git commit -qm "test data [skip ci]"; git push -q
+      - run: python3 update_cpi.py
+      - run: git config user.name bot; git config user.email bot@users.noreply.github.com; git add -A; git commit -qm "test data [skip ci]"; git push -q
