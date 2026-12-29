@@ -5,8 +5,9 @@
   3. the same report, table 10: certificates of deposit
   4. the monthly release on lending and deposit rates
   5. RBI's release calendar, for the next due date
-All figures are RBI's. RBI revises its last figure in most reports, so the date before the newest one is always
-taken as the new total less the change RBI prints. A report is saved only if it passes every check in check().
+All figures are RBI's, and always the latest RBI has given for a date. RBI revises its last figure in most reports, so the
+date before the newest one is taken as the new total less the change RBI prints. A report also repeats the figures of one and
+two years ago; past() takes them where RBI has corrected them. A report is saved only if it passes every check in check().
 Saved in site/banks.json. Rupees crore. Run: python3 update_banks.py"""
 import os,re,sys,json,time,copy,subprocess,calendar,datetime as dt
 from bs4 import BeautifulSoup
@@ -39,7 +40,7 @@ def issue(r,title):
 KEY={'1.1':'l1','1.2':'l2','1.3':'l3','2.1':'dep','2.1.1':'demand','2.1.2':'time','2.2':'bor','2.3':'oth','3':'rbi','4':'cash','4.1':'hand','4.2':'crr','5.1':'a1','5.2':'a2','5.3':'a3','5.4':'a4','6':'inv','6.1':'gsec','6.2':'oas','7':'cr','7a.1':'food','7a.2':'nonfood'}
 def read_business(h):
     """table 4. Every line: [total, fortnight, year so far a year ago, year so far, 12 months a year ago, 12 months]"""
-    r=rows(h); o=dict(pub=issue(r,'Scheduled Commercial Banks - Business in India'),g={}); j=' '.join(' '.join(x) for x in r[:12]); m=re.search(r'Outstanding as on (.{6,18}?\d{4})',j); o['d']=longdate(m[1]) if m else None
+    r=rows(h); o=dict(pub=issue(r,'Scheduled Commercial Banks - Business in India'),g={},ga={}); j=' '.join(' '.join(x) for x in r[:12]); m=re.search(r'Outstanding as on (.{6,18}?\d{4})',j); o['d']=longdate(m[1]) if m else None
     if not o['d']: raise ValueError('the date of the figures was not found')
     for c in r:
         if len(c)!=7: continue
@@ -49,7 +50,7 @@ def read_business(h):
             v=[num(x) for x in c[1:]]
             if None in(v[0],v[1],v[4],v[5]): raise ValueError(f'a figure on the line "{c[0]}" could not be read')
             o[KEY[m[1]]]=[None if x is None else int(x) for x in v]
-        elif m[1] in('2.1a','6.1a','7.1a') and 'Growth' in c[0]: o['g'].setdefault({'2':'dep','6':'inv','7':'cr'}[m[1][0]],num(c[6]))
+        elif m[1] in('2.1a','6.1a','7.1a') and 'Growth' in c[0]: k={'2':'dep','6':'inv','7':'cr'}[m[1][0]]; o['g'].setdefault(k,num(c[6])); o['ga'].setdefault(k,num(c[5]))      # 12-month growth now, and a year ago
     miss=[k for k in KEY.values() if k not in o]+[k for k in('dep','inv','cr') if o['g'].get(k) is None]
     if miss: raise ValueError(f'lines missing from the table: {miss}')
     return o
@@ -128,21 +129,33 @@ def flow(o,j):
     g=lambda *k:sum(o[x][j] for x in k); r=dict(dep=g('dep'),rbi=g('rbi'),bor=g('bor'),oth=g('oth'),cr=g('cr'),inv=g('inv'),cash=g('cash')); r['els']=r['cr']+r['inv']+r['cash']-r['dep']-r['rbi']-r['bor']-r['oth']; return r
 def nearest(wk,k,d):
     c=[(abs((iso(w)-d).days),w) for w in wk if k in wk[w]]; return wk[min(c)[1]][k] if c and min(c)[0]<=11 else None
+def past(X,o):
+    """RBI's corrections to the same date one and two years ago, which its report repeats: total less the 12-month changes"""
+    d=o['d']; KD=('dep','cr','inv')
+    for n in(1,2):
+        a=str(D(d.year-n,d.month,15 if d.day==15 else calendar.monthrange(d.year-n,d.month)[1])); r=next((x for x in X if x[0]==a),None)
+        if not r: continue
+        t=[o[k][0]-o[k][5]-(o[k][4] if n==2 else 0) for k in KD]
+        if any(abs(u/v-1)>.03 for u,v in zip(t,r[3:6])): print(f'{a}: the totals RBI now gives are too far from the saved ones and are left out'); continue
+        if any(abs(u-v)>5 for u,v in zip(t,r[3:6])): print(f'{a}: RBI corrected deposits by {t[0]-r[3]:+,}, loans by {t[1]-r[4]:+,}, bonds by {t[2]-r[5]:+,} crore'); r[3:6]=t      # up to 5 crore is rounding
+        if n==1:
+            for j,k in enumerate(KD):
+                g=o['ga'].get(k); c=o[k][4]
+                if g is not None and g!=r[9+j] and abs(c/(t[j]-c)*100-g)<=.11 and abs(g-r[9+j])<3: print(f'{a}: RBI corrected 12-month growth of "{k}" from {r[9+j]} to {g}'); r[9+j]=g; r[12+j]=c
 def add(T,o,own,wk,i):
     """puts one checked report into the figures"""
     d=o['d']; k=str(d); X=T['rows']; row=[k,str(o['pub']),i]+[o[x][0] for x in('dep','cr','inv')]+[o[x][1] for x in('dep','cr','inv')]+[o['g'][x] for x in('dep','cr','inv')]+[o[x][5] for x in('dep','cr','inv')]+[nearest(wk,'t364',d),nearest(wk,'repo',d)]
     if k<X[-1][0]: return
+    p=before(d); tot=[o[x][0]-o[x][1] for x in('dep','cr','inv')]           # what this report says the total was on the date before
     if k==X[-1][0]:                                         # same date again: keep the first report's link and rates, take corrected figures
         if row[3:15]!=X[-1][3:15]: print(f'RBI corrected its figures for {k}'); X[-1][3:15]=row[3:15]
     else:
-        p=before(d)
         if X[-1][0]<str(p):                                  # a report could not be read: this one still gives the total it had
-            t=[o[x][0]-o[x][1] for x in('dep','cr','inv')]; y=min(X,key=lambda x:abs((iso(x[0])-(p-day(365))).days)); c=[a-b for a,b in zip(t,y[3:6])]
-            X.append([str(p),str(o['pub']),i]+t+[a-b for a,b in zip(t,X[-1][3:6])]+[round(a/b*100,1) for a,b in zip(c,y[3:6])]+c+[nearest(wk,'t364',p),nearest(wk,'repo',p)]); print(f'filled in {p} from the report for {k}')
-        if iso(X[-1][0])==p:
-            was=[o[x][0]-o[x][1] for x in('dep','cr','inv')]
-            if was!=X[-1][3:6]: print(f'{X[-1][0]}: RBI revised deposits by {was[0]-X[-1][3]:+,}, loans by {was[1]-X[-1][4]:+,}, bonds by {was[2]-X[-1][5]:+,} crore'); X[-1][3:6]=was
+            y=min(X,key=lambda x:abs((iso(x[0])-(p-day(365))).days)); c=[a-b for a,b in zip(tot,y[3:6])]
+            X.append([str(p),str(o['pub']),i]+tot+[a-b for a,b in zip(tot,X[-1][3:6])]+[round(a/b*100,1) for a,b in zip(c,y[3:6])]+c+[nearest(wk,'t364',p),nearest(wk,'repo',p)]); print(f'filled in {p} from the report for {k}')
         X.append(row); print(f"added {k}: credit-deposit ratio {o['cr'][0]/o['dep'][0]*100:.2f}")
+    past(X,o); q=X[-2]
+    if iso(q[0])==p and q[3:6]!=tot: print(f'{q[0]}: RBI revised deposits by {tot[0]-q[3]:+,}, loans by {tot[1]-q[4]:+,}, bonds by {tot[2]-q[5]:+,} crore'); q[3:6]=tot
     T['fort'][k]=flow(o,1); T['fort']={x:v for x,v in T['fort'].items() if iso(x)>=d-day(420)}
     p=min(T['fort'],key=lambda x:abs((iso(x)-(d-day(365))).days)); y=lambda n:o[n][0]-o[n][5]
     T['now']=dict(d=k,pd=p,f=T['fort'][k],fp=T['fort'][p] if abs((iso(p)-(d-day(365))).days)<=10 else None,y=flow(o,5),yp=flow(o,4),ya=round(y('cr')/y('dep')*100,2))
