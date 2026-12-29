@@ -4,7 +4,9 @@ Shows where India's banking system liquidity stands, from official RBI pages onl
 A second tab shows FPI flows into Indian shares and debt, day by day since January 2024, from NSDL's FPI Monitor. `update_fpi.py` reads it in the same morning run and saves `site/fpi.json`; each day must add up to NSDL's own totals first.
 A third tab shows RBI's net short forward book: RBI's published month-ends, and an estimate for the weeks after the last one. `update_book.py` reads RBI's reserves template, turnover pages and weekly supplement, and the FPI figures already saved, in the same run and saves `site/book.json`. When RBI publishes a new month-end, the estimate restarts from it.
 A fourth tab shows banks' credit-deposit ratio and funding since January 2021: deposits, loans, government bonds, certificates of deposit, and rates on new loans and deposits. All figures are RBI's. `update_banks.py` reads RBI's weekly report (tables 4, 5 and 10), the monthly release on lending and deposit rates and RBI's release calendar, and saves `site/banks.json`. It opens RBI's pages only when something new is due.
-It runs without Claude and without a laptop: GitHub runs `update.py`, `update_fpi.py`, `update_book.py` and `update_banks.py` on the schedule below, and the `site` folder is the website.
+A fifth tab shows CPI inflation (base 2024): headline, food, core and other categories built from MoSPI's 358 item indices with its weights, what moved it, the real repo rate, and RBI's inflation projections with the date of the policy they come from. `update_cpi.py` reads MoSPI's open data service (api.mospi.gov.in) once a day at 4:30 PM from the 10th until the month's data is in (`cpi.yml`). `cpi_items.json` holds the weights and categories, `cpi_index.json` every index read so far. Do not delete them.
+
+It runs without Claude and without a laptop: GitHub runs `update.py`, `update_fpi.py`, `update_book.py`, `update_banks.py` and `update_cpi.py` on the schedule below, and the `site` folder is the website.
 
 ## Set it up (once)
 1. Upload everything in this folder to the repository, including the hidden `.github` folder.

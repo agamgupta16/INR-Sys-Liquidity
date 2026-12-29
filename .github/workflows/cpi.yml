@@ -1,0 +1,52 @@
+name: CPI release
+# MoSPI releases CPI at 4 PM on the 12th, or on the next working day. This looks once a day at 4:30 PM IST from the 10th
+# until the month's data is in. After that it stops within seconds and changes nothing until next month.
+on:
+  schedule:
+    - cron: "33 9 10-31 * *"   # 3:03 PM IST. GitHub usually starts 40 to 60 minutes late; the script then waits for 4:30 PM
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency: daily-update
+jobs:
+  cpi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: main }
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - name: Look for the new CPI
+        run: python update_cpi.py --wait || echo 'Inflation update stopped early, see the log' >> problems_cpi.txt
+      - name: Save the new figures
+        id: new
+        run: |
+          git config user.name "tracker-bot"
+          git config user.email "tracker-bot@users.noreply.github.com"
+          git add site/cpi.json cpi_index.json
+          if ! git diff --cached --quiet; then git commit -m "CPI $(date -u +%F)"; git pull --rebase -q origin main && git push; echo "yes=1" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/configure-pages@v6
+        if: steps.new.outputs.yes == '1'
+      - uses: actions/upload-pages-artifact@v5
+        if: steps.new.outputs.yes == '1'
+        with: { path: site }
+      - name: Put the page online
+        id: deploy
+        if: steps.new.outputs.yes == '1'
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+      - name: Wait before a second try
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 90
+      - name: Put the page online, second try
+        if: steps.deploy.outcome == 'failure'
+        uses: actions/deploy-pages@v5
+      - name: Fail, so GitHub notifies me, if the data could not be read
+        run: if ls problems*.txt >/dev/null 2>&1; then cat problems*.txt; exit 1; fi

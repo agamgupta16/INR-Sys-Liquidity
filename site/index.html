@@ -78,16 +78,24 @@ header{border-top:1px solid #34343a}
 #tab-book ol,#tab-book ul{padding-left:20px;max-width:70ch;margin:10px 0}#tab-book li{margin:7px 0}#tab-book dl.sign div{padding:11px 0;border-bottom:1px solid var(--line)!important}#tab-book dl.sign .sum{border-bottom:0!important}#tab-book dl.sign dt{flex:1 1 0;max-width:46ch}#tab-book dl.sign dt small{display:block;font-size:14px;line-height:1.4;color:var(--mute);margin-top:2px}#tab-book dl.sign .grp{border-top:2px solid var(--ink)!important;border-bottom:0!important;margin-top:16px;padding-bottom:2px;font-weight:700}#tab-book dl.sign .grp dd{font-weight:800}#tab-book dl.sign .in{padding-left:18px}#bw .gh th{text-align:center;color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:4px}#bw .gh th:first-child{border:0}#bw .g{border-left:1px solid var(--line)}#b3{border:2px solid var(--red);padding:10px 14px;color:var(--ink)}#bd .name,#bw .name{white-space:nowrap}
 
 /* Bank funding */
-#tab-banks{--soft:light-dark(#0b0b0b12,#ffffff1c)}#tab-banks header{--soft:#ffffff16}
-#tab-banks .chart{margin-top:8px}#tab-banks svg{touch-action:pan-y}#tab-banks .bar{align-items:center;margin:22px 0 4px}#tab-banks .key{margin:0}#tab-banks header .key .e::before{border-top-style:dashed}
-#tab-banks .seg{display:flex;gap:6px}#tab-banks .seg button{min-height:44px;padding:0 14px;font-size:14px;background:none;color:var(--mute);border:1px solid var(--line)}#tab-banks .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-#tab-banks section .key span::before{border-top-color:var(--ink)}#tab-banks section .key .r::before{border-top-color:var(--red)}#tab-banks section .key .m::before{border-top-color:var(--mute)}
-#tab-banks .tip{z-index:2}#tab-banks .tip span{display:flex;gap:16px}#tab-banks .tip em{font-style:normal;font-weight:700;margin-left:auto;font-variant-numeric:tabular-nums}
+:is(#tab-banks,#tab-cpi){--soft:light-dark(#0b0b0b12,#ffffff1c)}:is(#tab-banks,#tab-cpi) header{--soft:#ffffff16}
+:is(#tab-banks,#tab-cpi) .chart{margin-top:8px}:is(#tab-banks,#tab-cpi) svg{touch-action:pan-y}:is(#tab-banks,#tab-cpi) .bar{align-items:center;margin:22px 0 4px}:is(#tab-banks,#tab-cpi) .key{margin:0}:is(#tab-banks,#tab-cpi) header .key .e::before{border-top-style:dashed}
+:is(#tab-banks,#tab-cpi) .seg{display:flex;gap:6px}:is(#tab-banks,#tab-cpi) .seg button{min-height:44px;padding:0 14px;font-size:14px;background:none;color:var(--mute);border:1px solid var(--line)}:is(#tab-banks,#tab-cpi) .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:is(#tab-banks,#tab-cpi) section .key span::before{border-top-color:var(--ink)}:is(#tab-banks,#tab-cpi) section .key .r::before{border-top-color:var(--red)}:is(#tab-banks,#tab-cpi) section .key .m::before{border-top-color:var(--mute)}
+:is(#tab-banks,#tab-cpi) .tip{z-index:2}:is(#tab-banks,#tab-cpi) .tip span{display:flex;gap:16px}:is(#tab-banks,#tab-cpi) .tip em{font-style:normal;font-weight:700;margin-left:auto;font-variant-numeric:tabular-nums}
 .fl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) 66px 66px;gap:12px;align-items:center;min-height:46px;border-bottom:1px solid var(--line)}.fl b,.fl u{text-align:right;text-decoration:none;font-variant-numeric:tabular-nums}.fl u,.fl.h{color:var(--mute)}.fl.h{font-size:14px;min-height:34px;border-bottom:2px solid var(--ink)}.fl.h b{font-weight:600}.fl div{position:relative;height:16px}.fl div i{position:absolute;top:0;height:16px;background:var(--ink)}.fl div i.n{background:var(--red)}.fl div::before{content:"";position:absolute;left:var(--z);top:-6px;bottom:-6px;width:1px;background:var(--mute)}.fl b.neg,.fl u.neg{color:var(--red)}.fl.sum{border-top:2px solid var(--ink);border-bottom:0;font-weight:800}.fl.sum div,.fl.h div{visibility:hidden}.fl small{display:block;color:var(--mute);font-size:13px;line-height:1.35;font-weight:400}
-@media(max-width:600px){.fl{grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr) 52px 52px;gap:8px;font-size:15px}#tab-banks .seg button{padding:0 11px}}
+@media(max-width:600px){.fl{grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr) 52px 52px;gap:8px;font-size:15px}:is(#tab-banks,#tab-cpi) .seg button{padding:0 11px}}
 #bf-t .name,#bf-ct .name{white-space:nowrap}#bf-t a{color:inherit}
+/* Inflation */
+#tab-cpi #cp-ht td.a,#tab-cpi .hk i{background:var(--h,none)}
+#tab-cpi{--h1:light-dark(#e9f1ee,#16302a);--h3:light-dark(#fbe3e0,#3d1c1f);--h4:light-dark(#f3aea7,#7a2530)}
+.hk{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin:10px 0 0;max-width:none}.hk i{display:inline-block;width:14px;height:14px;margin-right:7px;vertical-align:-2px;border:1px solid var(--line)}
+#cp-ht td{padding-block:7px}#cp-ht .sb td:first-child{padding-left:18px!important}#cp-ht .mn td{font-weight:700}#cp-ht .name{white-space:nowrap}
+#tab-cpi .key .b::before{border-top-width:12px}#tab-cpi .key .c1::before{border-top-color:var(--red)}#tab-cpi .key .c2::before{border-top-color:light-dark(#f0a13a,#f0a13a)}#tab-cpi .key .c3::before{border-top-color:light-dark(#3a3a3f,#cfcfd4)}#tab-cpi .key .c4::before{border-top-color:light-dark(#a9a9ae,#77777d)}
+#tab-cpi .it td.g{color:var(--mute);white-space:normal}#tab-cpi .it .g{text-align:left}#cp-t4 .g{text-align:right!important}#tab-cpi header .key .r::before{border-top-color:var(--red)}#tab-cpi header .key .m::before{border-top-color:var(--mute)}#tab-cpi .it td:first-child{white-space:normal}
+@media(max-width:600px){#cp-ht .name{max-width:132px;white-space:normal}#tab-cpi .it .g,#cp-dt .g{display:none}}
 </style></head><body>
-<nav id="tabs" aria-label="Trackers"><a href="#inr">INR liquidity</a><a href="#fpi">FPI flows</a><a href="#book">RBI forward book</a><a href="#banks">Bank funding</a></nav>
+<nav id="tabs" aria-label="Trackers"><a href="#inr">INR liquidity</a><a href="#fpi">FPI flows</a><a href="#book">RBI forward book</a><a href="#banks">Bank funding</a><a href="#cpi">Inflation</a></nav>
 <div id="tab-inr">
 <header>
 <p id="stamp"><span>INR liquidity tracker</span><span id="s1">Loading RBI data</span><span id="s2"></span></p>
@@ -222,6 +230,48 @@ header{border-top:1px solid #34343a}
 <p>RBI publishes bank figures twice a month on a Friday, about 8 to 18 days after the date, and loan and deposit rates at the end of each month. RBI often revises the last figure, and this page then replaces it.</p>
 <p>For education only. This is an independent page, not published or endorsed by RBI, and not investment advice.</p></footer>
 </div>
+<div id="tab-cpi" hidden>
+<header>
+<p class="stamp"><span>Inflation tracker</span><span id="cp-on">Loading CPI data</span><span id="cp-next"></span><span id="cp-upd"></span></p>
+<p class="note" id="cp-warn" role="status" hidden></p>
+<h1 id="cp-h">India's CPI inflation</h1><p class="lede" id="cp-l"></p>
+<div class="kpi" id="cp-k"></div>
+<div class="bar"><p class="key" id="cp-ky"></p><div class="seg" id="cp-r" role="group" aria-label="Period"><button type="button" data-m="1" aria-pressed="true" id="cp-r1">Last 12 months</button><button type="button" data-m="0" aria-pressed="false">Since 2014</button></div></div>
+<div class="chart"><svg id="cp-c1" height="340" role="img" tabindex="0" aria-label="Inflation by month"></svg><div class="tip"></div></div>
+<p class="note" id="cp-n1"></p>
+</header>
+<section><h2>What is driving inflation</h2><p id="cp-ds"></p>
+<div class="two"><div><p class="key"><span class="b c1">Food &amp; beverages</span><span class="b c2">Fuel &amp; light</span><span class="b c3">Core ex gold &amp; silver</span><span class="b c4">Gold &amp; silver</span></p><div class="chart"><svg id="cp-c2" height="300" role="img" aria-label="Contribution to inflation by month"></svg><div class="tip"></div></div><p class="note">Percentage points added to headline inflation. The number on top is the headline.</p></div>
+<div class="scroll"><table id="cp-dt"><thead><tr><th class="name">Part of the basket</th><th class="g">Weight, %</th><th>Inflation, %</th><th>Points added</th><th id="cp-dp"></th></tr></thead><tbody></tbody></table></div></div></section>
+<section><h2>Inflation by category</h2>
+<div class="pick"><div class="seg" id="cp-v" role="group" aria-label="Measure"><button type="button" data-v="y" aria-pressed="true">Over 12 months</button><button type="button" data-v="m" aria-pressed="false">Over the month</button></div><button type="button" id="cp-cp">Copy table for Excel</button><small id="cp-co" role="status"></small></div>
+<div class="scroll"><table id="cp-ht"><thead></thead><tbody></tbody></table></div>
+<button class="more" type="button" id="cp-mr">Show all categories</button>
+<p class="hk" id="cp-hk"><span><i style="--h:var(--h1)"></i>Below 2%</span><span><i></i>2 to 4%</span><span><i style="--h:var(--h3)"></i>4 to 6%</span><span><i style="--h:var(--h4)"></i>Above 6%</span></p></section>
+<section><h2 id="cp-ih">What moved inflation</h2>
+<div class="two"><div><p class="sub">Adding most to inflation</p><div class="scroll"><table class="it" id="cp-t1"></table></div></div>
+<div><p class="sub">Pushed inflation up in the month</p><div class="scroll"><table class="it" id="cp-t2"></table></div><p class="sub">Pulled it down</p><div class="scroll"><table class="it" id="cp-t3"></table></div></div></div>
+<p class="note">Inflation is over 12 months. Points show how much of headline inflation comes from the item.</p></section>
+<section><h2>Real repo rate</h2><p id="cp-rs"></p>
+<div class="two"><div><p class="sub">Repo rate and inflation</p><p class="key"><span>Repo rate</span><span class="r">CPI inflation</span></p><div class="chart"><svg id="cp-c3" height="280" role="img" tabindex="0" aria-label="Repo rate and CPI inflation"></svg><div class="tip"></div></div></div>
+<div><p class="sub">Repo rate less inflation</p><p class="key"><span>Percentage points</span></p><div class="chart"><svg id="cp-c4" height="280" role="img" tabindex="0" aria-label="Repo rate less inflation"></svg><div class="tip"></div></div></div></div>
+<p class="note">Repo rate at each month's end. Below zero, inflation is higher than the repo rate.</p></section>
+<section><h2>RBI's inflation projections</h2><p id="cp-ps"></p>
+<div class="scroll"><table id="cp-pt"><thead><tr><th class="name">Period</th><th id="cp-p1"></th><th id="cp-p0"></th><th>Actual average so far</th></tr></thead><tbody></tbody></table></div>
+<p class="note">CPI inflation, %. Financial years run from April to March. Core leaves out food and fuel.</p></section>
+<section class="two"><div><h2>How widespread it is</h2><p id="cp-bs"></p><p class="key"><span>Above 4%</span><span class="r">Above 6%</span></p><div class="chart"><svg id="cp-c5" height="260" role="img" tabindex="0" aria-label="Share of the basket with high inflation"></svg><div class="tip"></div></div><p class="note">Share of the basket, by weight, %.</p></div>
+<div><h2>Rural and urban</h2><p id="cp-us"></p><p class="key"><span class="r">Rural</span><span>Urban</span></p><div class="chart"><svg id="cp-c6" height="260" role="img" tabindex="0" aria-label="Rural and urban inflation"></svg><div class="tip"></div></div><p class="note">Headline inflation, %.</p></div></section>
+<section><h2>Look up an item</h2><div class="pick"><label>Category<select id="cp-g"></select></label></div>
+<div class="scroll"><table class="it" id="cp-t4"></table></div></section>
+<section><h2>Method</h2>
+<details><summary>How the categories are built</summary><p>Headline, food and the main divisions are MoSPI's own figures. MoSPI does not publish core, goods, services or the smaller food groups. Those are averages of its 358 item indices, using MoSPI's weights. Core leaves out food &amp; beverages and fuel &amp; light. Petrol and diesel stay in core.</p></details>
+<details><summary>Figures before 2026</summary><p>The new CPI, with 2024 as its base, starts in January 2025, so categories have 12-month rates from January 2026. Headline inflation for 2025 is from the old series, as MoSPI published it. Earlier years are from MoSPI's back series.</p></details>
+<details><summary>Checks before a month is saved</summary><p>All 358 items must be there and must add up to MoSPI's headline. The 12-month rate must match the one MoSPI prints. MoSPI finalises each month when it releases the next, and this page then takes the final figures. If a check fails, the page keeps the last good figures and says so.</p></details></section>
+<footer style="padding-bottom:48px"><h2>Source and use</h2>
+<p>Source: Ministry of Statistics and Programme Implementation (MoSPI), consumer price index, base 2024=100, All India. Repo rate and projections: Reserve Bank of India.</p>
+<p>MoSPI releases CPI at 4 PM on the 12th of each month for the month before, or on the next working day.</p>
+<p>For education only. This is an independent page, not published or endorsed by MoSPI or RBI, and not investment advice.</p></footer>
+</div>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -303,7 +353,7 @@ const sum=(a,k)=>a.reduce((t,r)=>t+(r[k]||0),0),tot=(r,ks=K)=>ks.reduce((t,k)=>t
 const n=(v,d=2)=>{if(v==null)return'–';const s=(Math.abs(v)/1e3).toFixed(d);return(v<0&&+s?'−':'')+s},sg=(v,d=2)=>{const s=n(v,d);return v>0&&+s?'+'+s:s},usd=v=>`$${(Math.abs(v)/1e3).toFixed(1)}\u00a0bn`,kp=(v,d=1)=>{const s=sg(v,d);return /^[+−]/.test(s)?s[0]+'$'+s.slice(1)+'\u00a0bn':'$'+s+'\u00a0bn'},neg=(v,d=2)=>v<0&&+(Math.abs(v)/1e3).toFixed(d)?'neg':'';
 const dt=s=>new Date(s+'T00:00:00'),dl=s=>`${dt(s).getDate()} ${MS[dt(s).getMonth()]}`;
 /* tabs */
-const show=()=>{const TB={'#inr':['tab-inr','INR liquidity tracker'],'#fpi':['tab-fpi','FPI flows tracker'],'#book':['tab-book','RBI forward book tracker'],'#banks':['tab-banks','Bank funding tracker']},h=TB[location.hash]?location.hash:'#inr',was=$(TB[h][0]).hidden;Object.keys(TB).forEach(k=>$(TB[k][0]).hidden=k!==h);document.querySelectorAll('#tabs a').forEach(a=>a.hash===h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));document.title=TB[h][1];const c=document.querySelector('#tabs [aria-current]'),t=c.parentNode,l=c.offsetLeft-t.offsetLeft;if(l<t.scrollLeft||l+c.offsetWidth>t.scrollLeft+t.clientWidth)t.scrollLeft=l-16;if(was)scrollTo({top:0,behavior:'instant'})};
+const show=()=>{const TB={'#inr':['tab-inr','INR liquidity tracker'],'#fpi':['tab-fpi','FPI flows tracker'],'#book':['tab-book','RBI forward book tracker'],'#banks':['tab-banks','Bank funding tracker'],'#cpi':['tab-cpi','Inflation tracker']},h=TB[location.hash]?location.hash:'#inr',was=$(TB[h][0]).hidden;Object.keys(TB).forEach(k=>$(TB[k][0]).hidden=k!==h);document.querySelectorAll('#tabs a').forEach(a=>a.hash===h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));document.title=TB[h][1];const c=document.querySelector('#tabs [aria-current]'),t=c.parentNode,l=c.offsetLeft-t.offsetLeft;if(l<t.scrollLeft||l+c.offsetWidth>t.scrollLeft+t.clientWidth)t.scrollLeft=l-16;if(was)scrollTo({top:0,behavior:'instant'})};
 addEventListener('hashchange',show);show();
 function run(T){
  const M=T.months,years=[...new Set(M.map(r=>r.m.slice(0,4)))],last=M[M.length-1].m,on=new Set(K);let Y=last.slice(0,4),mo='',view='bar',P=[],hot=-1,geo=null;
@@ -506,6 +556,85 @@ function run(Q){
  $('y').addEventListener('change',table);table();$('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(copy.map(r=>r.join('\t')).join('\n'));$('co').textContent='Copied. Paste into Excel.'}catch{$('co').textContent='Copying is blocked here. Select the table and copy it.'}});
 }
 fetch('banks.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(run).catch(e=>{console.error(e);$('on').textContent='The bank data did not load. Reload the page to try again.'});
+}
+</script><script>
+{
+/* Inflation */
+const $=i=>document.getElementById('cp-'+i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ML='January February March April May June July August September October November December'.split(' '),MS=ML.map(m=>m.slice(0,3));
+const TM=m=>+new Date(+m.slice(0,4),+m.slice(5,7)-1,1),ms=m=>`${MS[+m.slice(5,7)-1]} ${m.slice(2,4)}`,ml=m=>ML[+m.slice(5,7)-1],mL=m=>`${ml(m)} ${m.slice(0,4)}`,dl=s=>`${+s.slice(8,10)} ${MS[+s.slice(5,7)-1]}`;
+const n=(v,d=2)=>{if(v==null||Number.isNaN(v))return'–';const s=Math.abs(v).toFixed(d);return(v<0&&+s?'−':'')+s},sg=(v,d=2)=>{const s=n(v,d);return v>0&&+(+v).toFixed(d)?'+'+s:s},neg=(v,d=2)=>v<0&&+Math.abs(v).toFixed(d)?'neg':'',R2=v=>Math.round((v+Number.EPSILON)*100)/100;
+/* one line chart, used by every chart on the tab */
+function chart(id,H,opt){
+ const g=$(id),tip=g.parentNode.querySelector('.tip');let S=[],M=[],x,y,W=0,hot=-1,all=[];
+ const css=c=>`var(--${c})`;
+ function draw(){W=g.clientWidth;if(!W||!S.length)return;
+  const pts=S.flatMap(s=>s.p),Lf=opt.left||34,Rt=opt.right||52,Tp=18,Bt=26,a=Math.min(...pts.map(p=>p[0])),b=Math.max(...pts.map(p=>p[0]));
+  let hi=Math.max(...pts.map(p=>p[1])),lo=Math.min(...pts.map(p=>p[1]));if(opt.zero)lo=Math.min(0,lo);const rg=hi-lo||1,q=10**Math.floor(Math.log10(rg/4)),st=[1,2,2.5,5,10].map(k=>k*q).find(k=>rg/k<=5.2),dg=st<1&&st!==.5?2:st%1?1:0;hi=Math.ceil(hi/st-1e-9)*st;lo=Math.floor(lo/st+1e-9)*st;
+  x=t=>Lf+(t-a)/(b-a||1)*(W-Lf-Rt);y=v=>Tp+(hi-v)/(hi-lo)*(H-Tp-Bt);let s='';
+  for(let i=0;i<=Math.round((hi-lo)/st);i++){const v=lo+i*st;s+=`<line x1="${Lf}" x2="${W-Rt}" y1="${y(v)}" y2="${y(v)}" stroke="${Math.abs(v)<1e-9&&opt.zero?css('mute'):css('line')}"/><text x="0" y="${y(v)+4}">${n(v,dg)}</text>`}
+  const mo=(b-a)/2629800000,A=new Date(a),B=new Date(b),step=mo>30?12:mo>14?6:mo>7?2:1,gap=W<600?44:54;let px=-99;
+  for(let d=new Date(A.getFullYear(),step===12?0:A.getMonth(),1);d<=B;d=new Date(d.getFullYear(),d.getMonth()+(step===12?12:1),1)){if(+d<a-864e5*3||(step!==12&&d.getMonth()%step))continue;const c=x(Math.max(a,+d));if(c-px<gap||c>W-Rt+4)continue;const e=c<Lf+14;s+=`<text x="${c}" y="${H-6}" text-anchor="${e?'start':'middle'}">${step===12?d.getFullYear():MS[d.getMonth()]+' '+String(d.getFullYear()).slice(2)}</text>`;px=c+(e?16:0)}
+  M.filter(m=>m.t>a&&m.t<b).forEach((m,i)=>{const c=x(m.t),r=c>W*.6;s+=`<line x1="${c}" x2="${c}" y1="${Tp}" y2="${H-Bt}" stroke="${css('mute')}" stroke-dasharray="2 4"/><text x="${c+(r?-6:6)}" y="${H-Bt-10-i*18}" text-anchor="${r?'end':'start'}">${esc(m.l)}</text>`});
+  const ends=[];S.forEach(z=>{const P=z.p.map((p,i)=>(i?'L':'M')+x(p[0]).toFixed(1)+' '+y(p[1]).toFixed(1)).join('');if(z.area)s+=`<path d="${P}L${x(z.p[z.p.length-1][0])} ${y(lo)}L${x(z.p[0][0])} ${y(lo)}Z" fill="${z.area}"/>`;s+=`<path d="${P}" fill="none" stroke="${css(z.c)}" stroke-width="${z.quiet?1.5:3}" stroke-linejoin="round" ${z.dash?'stroke-dasharray="7 5"':''}/>`;const e=z.p[z.p.length-1];if(!z.quiet)s+=`<circle cx="${x(e[0])}" cy="${y(e[1])}" r="5" fill="${css(z.c)}" stroke="${css('bg')}" stroke-width="2"/>`,ends.push({q:y(e[1])+5,v:e[1],xx:x(e[0]),d:z.d??opt.d??1})});
+  ends.sort((p,q)=>p.q-q.q).forEach((e,i)=>{if(i&&e.q-ends[i-1].q<16)e.q=ends[i-1].q+16});ends.forEach(e=>s+=`<text x="${e.xx+10}" y="${e.q}" style="fill:var(--ink);font-weight:700">${n(e.v,e.d)}</text>`);
+  s+=`<line class="hv" y1="${Tp}" y2="${H-Bt}" stroke="${css('mute')}" visibility="hidden"/>`;g.setAttribute('viewBox',`0 0 ${W} ${H}`);g.innerHTML=s;all=[...new Set(pts.map(p=>p[0]))].sort((p,q)=>p-q)}
+ const at=i=>{if(!all.length)return;hot=Math.max(0,Math.min(all.length-1,i));const t=all[hot],c=x(t),h=g.querySelector('.hv');h.setAttribute('x1',c);h.setAttribute('x2',c);h.setAttribute('visibility','visible');tip.innerHTML=opt.tip(t,S.filter(z=>!z.quiet).map(z=>[z.l,z.p.find(p=>p[0]===t)?.[1]]).filter(p=>p[1]!=null));tip.style.display='block';tip.style.left=Math.max(0,Math.min(W-tip.offsetWidth,c+(c>W/2?-tip.offsetWidth-12:12)))+'px';tip.style.top='18px'},off=()=>{hot=-1;tip.style.display='none';g.querySelector('.hv')?.setAttribute('visibility','hidden')};
+ const mv=e=>{if(!all.length)return;const c=e.clientX-g.getBoundingClientRect().left;at(all.reduce((b,t,i)=>Math.abs(x(t)-c)<Math.abs(x(all[b])-c)?i:b,0))};
+ g.addEventListener('pointermove',mv);g.addEventListener('pointerdown',mv);g.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')off()});g.addEventListener('blur',off);g.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();at(hot<0?all.length-1:hot+(e.key==='ArrowRight'?1:-1))}});
+ const ro=new ResizeObserver(()=>{off();draw()});ro.observe(g);
+ return(s,m)=>{S=s.filter(z=>z.p.length);M=m||[];off();draw()}}
+function run(Q){
+ const M=Q.months,k=M.length-1,m=M[k],p=M[k-1],B=Object.fromEntries(Q.b.map(b=>[b.n,b])),H=B['Headline CPI'],F=B['Food & beverages'],C=B['Core (ex food & fuel)'],X=B['Core ex gold & silver'],h=H.y[k],h0=H.y[k-1],G=B['Gold & silver'],FL=B['Fuel & light'];
+ const u=new Date(Q.updated),nx=new Date(Q.next+'T16:00:00+05:30'),YK=M.map((q,i)=>i).filter(i=>H.y[i]!=null),L12=YK.slice(-12),ser=(b,I=L12)=>I.filter(i=>b.y[i]!=null).map(i=>[TM(M[i]),b.y[i]]);
+ $('on').innerHTML=`Latest CPI <b>${mL(m)}</b>`;$('next').innerHTML=`${Date.now()>+nx+864e5?'Was due':'Next due'} <b>${dl(Q.next)}, 4 pm</b>`;$('upd').innerHTML=`Last checked <b>${esc(new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}).format(u))} IST</b>`;
+ $('warn').textContent=(Date.now()-u)/36e5>30?'This page has not been refreshed for more than a day. MoSPI may have published newer figures.':Q.issues?'The last update could not read MoSPI\u2019s data. The figures shown are the last ones that passed the checks.':'';$('warn').hidden=!$('warn').textContent;
+ if(L12.length<12)$('r1').textContent=`Since ${ml(M[L12[0]])}`;
+ $('h').textContent=`Inflation was ${n(h)}% in ${ml(m)}`;
+ const dir=R2(h)===R2(h0)?`The same as in ${ml(p)}`:`${h>h0?'Up':'Down'} from ${n(h0)}% in ${ml(p)}`,band=h>6?"above RBI's 6% upper limit":h<2?"below RBI's 2% lower limit":h>4?"above RBI's 4% target":h<4?"below RBI's 4% target":"at RBI's 4% target";
+ $('l').textContent=`${dir}, and ${band}. Prices ${H.m[k]<0?'fell':'rose'} ${n(Math.abs(H.m[k]))}% during the month.`;
+ const rn=Q.reponow[1],rr=R2(rn)-R2(h);
+ $('k').innerHTML=[['Headline CPI',n(h)+'%',`${sg(R2(h)-R2(h0))} points in a month`],['Food & beverages',n(F.y[k])+'%',`${n(F.y[k-1])}% in ${ml(p)}`],['Core, without food & fuel',n(C.y[k])+'%',`${n(X.y[k])}% without gold & silver`],['Real repo rate',sg(rr)+'%',`Repo ${n(rn)}% less inflation`]].map(a=>`<div><span>${esc(a[0])}</span><b>${a[1]}</b><span>${esc(a[2])}</span></div>`).join('');
+ /* main chart */
+ const tip=(t,v)=>{const d=new Date(t);return`<b>${MS[d.getMonth()]} ${d.getFullYear()}</b>`+v.map(q=>`<span>${q[0]}<em>${n(q[1])}%</em></span>`).join('')},c1=chart('c1',340,{d:2,right:58,tip}),flat=(a,v)=>({l:'',c:'mute',dash:1,quiet:1,p:[[a[0][0],v],[a[a.length-1][0],v]]});
+ const show=s=>{const a=s?ser(H):Q.long.map(q=>[TM(q[0]),q[1]]);c1([flat(a,4),flat(a,6),...(s?[{l:'Food & beverages',c:'red',p:ser(F)},{l:'Core ex gold & silver',c:'mute',p:ser(X)}]:[]),{l:'Headline CPI',c:'ink',p:a}]);
+  $('ky').innerHTML='<span>Headline CPI</span>'+(s?'<span class="r">Food &amp; beverages</span><span class="m">Core ex gold &amp; silver</span>':'');$('n1').textContent=`Change over 12 months, %. Dotted lines: RBI's 4% target and 6% upper limit.${s?'':' Categories start in January 2026.'}`;[...$('r').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===s))};
+ $('r').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.m)});show(1);
+ /* drivers */
+ const P=[['Food & beverages',F,'var(--red)'],['Fuel & light',FL,'#f0a13a'],['Core ex gold & silver',X,'light-dark(#3a3a3f,#cfcfd4)'],['Gold & silver',G,'light-dark(#a9a9ae,#77777d)']],big=P.slice().sort((a,b)=>b[1].c[k]-a[1].c[k])[0],mv=P.slice().sort((a,b)=>Math.abs(b[1].c[k]-b[1].c[k-1])-Math.abs(a[1].c[k]-a[1].c[k-1]))[0],mD=mv[1].c[k]-mv[1].c[k-1];
+ $('ds').textContent=`${big[0]} added ${n(big[1].c[k])} of the ${n(h)} points. The biggest change from ${ml(p)} was in ${mv[0].toLowerCase()}, which ${mD<0?'took away':'added'} ${n(Math.abs(mD))} points.`;
+ $('dp').textContent=`Points in ${ml(p)}`;$('dt').tBodies[0].innerHTML=P.map(a=>[a[0],a[1]]).concat([['Headline CPI',H]]).map(a=>`<tr><td class="name">${a[1]===H?'<b>'+esc(a[0])+'</b>':esc(a[0])}</td><td class="g">${n(a[1].w,1)}</td><td class="${neg(a[1].y[k])}">${n(a[1].y[k])}</td><td class="${neg(a[1].c[k])}"><b>${n(a[1]===H?h:a[1].c[k])}</b></td><td class="${neg(a[1].c[k-1])}">${n(a[1]===H?h0:a[1].c[k-1])}</td></tr>`).join('');
+ {const g=$('c2'),tp=g.parentNode.querySelector('.tip');let geo;const draw=()=>{const W=g.clientWidth;if(!W)return;const Hh=300,L=26,T=22,Bm=24,up=L12.map(i=>P.reduce((q,a)=>q+Math.max(0,a[1].c[i]),0)),dn=L12.map(i=>P.reduce((q,a)=>q+Math.min(0,a[1].c[i]),0)),st=Math.max(...up)>8?2:1,hi=Math.ceil(Math.max(...up)/st)*st,lo=Math.floor(Math.min(...dn)/st)*st,y=v=>T+(hi-v)/((hi-lo)||1)*(Hh-T-Bm),cw=(W-L)/L12.length,bw=Math.min(40,cw*.66);let s='';
+  for(let v=lo;v<=hi;v+=st)s+=`<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--${v?'line':'mute'})"/><text x="0" y="${y(v)+4}">${n(v,0)}</text>`;
+  L12.forEach((i,j)=>{let a=0,b=0;const x=L+cw*(j+.5)-bw/2;P.forEach(q=>{const v=q[1].c[i],t=v>0?y(a+v):y(b);s+=`<rect x="${x}" y="${t}" width="${bw}" height="${Math.max(0,Math.abs(y(0)-y(Math.abs(v)))-1)}" style="fill:${q[2]}"/>`;v>0?a+=v:b+=v});s+=`<text x="${x+bw/2}" y="${y(a)-6}" text-anchor="middle" style="fill:var(--ink);font-weight:700${cw<40?';font-size:11px':''}">${n(H.y[i],1)}</text>`;if((L12.length-1-j)%(cw<34?2:1)===0)s+=`<text x="${x+bw/2}" y="${Hh-6}" text-anchor="middle">${MS[+M[i].slice(5)-1]}</text>`});g.setAttribute('viewBox',`0 0 ${W} ${Hh}`);g.innerHTML=s;geo={L,cw,W}};new ResizeObserver(draw).observe(g);
+  const at=e=>{const j=Math.max(0,Math.min(L12.length-1,Math.floor((e.clientX-g.getBoundingClientRect().left-geo.L)/geo.cw))),i=L12[j];tp.innerHTML=`<b>${mL(M[i])}</b>`+P.map(q=>`<span>${esc(q[0])}<em>${n(q[1].c[i])}</em></span>`).join('')+`<span>Headline<em>${n(H.y[i])}</em></span>`;tp.style.display='block';const c=geo.L+geo.cw*(j+.5);tp.style.left=Math.max(0,Math.min(geo.W-tp.offsetWidth,c+(c>geo.W/2?-tp.offsetWidth-14:14)))+'px';tp.style.top='14px'};g.addEventListener('pointermove',at);g.addEventListener('pointerdown',at);g.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')tp.style.display='none'})}
+ /* categories */
+ const few=new Set(['Headline CPI','Food & beverages','Cereals','Pulses','Vegetables','Fruits','Milk & products','Egg, meat & fish','Oils & fats','Fuel & light','Core (ex food & fuel)','Core goods','Core services','Core ex gold & silver','Housing rent','Transport fuel','Gold & silver','Goods','Services']);let vw='y',all=false,copy=[];
+ const heat=()=>{const I=L12.slice().reverse(),V=Q.b.filter(b=>all||few.has(b.n)),d=vw==='y'?1:2;$('ht').tHead.innerHTML='<tr><th class="name">Category</th><th>Weight, %</th>'+I.map(i=>`<th>${ms(M[i])}</th>`).join('')+'</tr>';
+  $('ht').tBodies[0].innerHTML=V.map(b=>`<tr class="${b.l?'sb':'mn'}"><td class="name">${esc(b.n)}</td><td>${n(b.w,1)}</td>`+I.map(i=>{const v=b[vw][i]==null?null:+b[vw][i].toFixed(d),c=vw==='m'||v==null?'':v<2?1:v<4?0:v<=6?3:4;return`<td class="${neg(v,d)}${c?' a" style="--h:var(--h'+c+')':''}">${n(v,d)}</td>`}).join('')+'</tr>').join('');
+  copy=[['Category','Weight %',...I.map(i=>M[i])],...Q.b.map(b=>[b.n,b.w,...I.map(i=>b[vw][i])])];$('hk').hidden=vw==='m';$('mr').textContent=all?'Show fewer':'Show all categories';$('co').textContent=''};
+ $('v').addEventListener('click',e=>{const b=e.target.closest('button');if(b){vw=b.dataset.v;[...$('v').children].forEach(z=>z.setAttribute('aria-pressed',z===b));heat()}});$('mr').addEventListener('click',()=>{all=!all;heat()});
+ $('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(copy.map(r=>r.map(c=>c??'').join('\t')).join('\n'));$('co').textContent='Copied. Paste it into Excel.'}catch{$('co').textContent='Your browser blocked copying.'}});heat();
+ /* items: name, group, weight, inflation now, a month ago, change in the month, points now, points a month ago */
+ const I=Q.items,row=(r,l)=>`<tr><td class="name">${esc(r[0])}</td><td class="g">${esc(r[1])}</td>${l.map(c=>`<td class="${neg(c[0],c[1])}">${c[2]?'<b>':''}${c[3]?sg(c[0],c[1]):n(c[0],c[1])}${c[2]?'</b>':''}</td>`).join('')}</tr>`,hd=a=>`<thead><tr><th class="name">Item</th><th class="g">Category</th>${a.map(x=>`<th>${x}</th>`).join('')}</tr></thead>`;
+ $('ih').textContent=`What moved inflation in ${ml(m)}`;$('t1').innerHTML=hd(['Inflation, %','Points added'])+'<tbody>'+I.slice().sort((a,b)=>b[6]-a[6]).slice(0,12).map(r=>row(r,[[r[3],1],[r[6],2,1]])).join('')+'</tbody>';
+ const D=I.filter(r=>r[7]!=null).sort((a,b)=>(b[6]-b[7])-(a[6]-a[7])),mvt=(id,A)=>$(id).innerHTML=hd([`${ms(p).slice(0,3)}, %`,`${ms(m).slice(0,3)}, %`,'Change in points'])+'<tbody>'+A.map(r=>row(r,[[r[4],1],[r[3],1],[r[6]-r[7],2,1,1]])).join('')+'</tbody>';mvt('t2',D.slice(0,5));mvt('t3',D.slice(-5).reverse());
+ /* real rate */
+ const RP=Object.fromEntries(Q.repo),J=Q.long.filter(q=>RP[q[0]]!=null),rm=RP[m],y1=J.slice(-13)[0];$('rs').textContent=`The repo rate is ${n(rn)}%, ${n(Math.abs(rr))} points ${rr<0?'below':'above'} ${ml(m)}'s inflation.`+(rm!=null&&rm!==rn?` At the end of ${ml(m)} it was ${n(rm)}%.`:'')+(y1&&y1[0]===`${m.slice(0,4)-1}${m.slice(4)}`?` A year earlier the repo rate was ${n(Math.abs(RP[y1[0]]-y1[1]))} points ${RP[y1[0]]<y1[1]?'below':'above'} inflation.`:'');
+ chart('c3',280,{d:2,tip})([{l:'Repo rate',c:'ink',p:J.map(q=>[TM(q[0]),RP[q[0]]])},{l:'CPI inflation',c:'red',p:J.map(q=>[TM(q[0]),q[1]])}]);
+ chart('c4',280,{d:2,zero:1,tip:(t,v)=>tip(t,v).replace(/%/g,'')})([{l:'Repo less inflation',c:'ink',p:J.map(q=>[TM(q[0]),R2(RP[q[0]]-q[1])])}]);
+ /* RBI's projections, always with the date of the policy they come from */
+ const Z=Q.policy,dY=s=>`${+s.slice(8)} ${ML[+s.slice(5,7)-1]} ${s.slice(0,4)}`,late=Z.next&&Date.now()>+new Date(Z.next+'T23:59:00+05:30'),pn=k=>{const y=k.slice(-7),a=+y.slice(0,4);return k[0]==='Q'?`${['Apr to Jun','Jul to Sep','Oct to Dec','Jan to Mar'][k[1]-1]} ${k[1]==='4'?a+1:a}`:(k[0]==='C'?'Core, year ':'Full year ')+y};
+ $('ps').innerHTML=`These are from RBI's policy of <b>${dY(Z.d)}</b>. `+(Z.next?late?`RBI's next policy was due on ${dY(Z.next)}. Its projections have not been read yet.`:`The next policy is due on ${dY(Z.next)}.`:'');
+ $('p1').textContent=`Policy of ${dl(Z.d)} ${Z.d.slice(0,4)}`;$('p0').textContent=Z.was?`Policy of ${dl(Z.was)} ${Z.was.slice(0,4)}`:'';
+ $('pt').tBodies[0].innerHTML=Z.p.map(r=>`<tr><td class="name">${esc(pn(r[0]))}</td><td><b>${n(r[1],1)}</b></td><td>${n(r[2],1)}</td><td>${r[4]?`${n(r[3],1)} (${r[4]} month${r[4]>1?'s':''})`:'–'}</td></tr>`).join('');
+ /* spread, rural and urban */
+ const br=Q.br.slice(-12),b1=br[br.length-1],b0=br[br.length-2];$('bs').textContent=`${n(b1[2],0)}% of the basket has inflation above 6%, against ${n(b0[2],0)}% in ${ml(p)}.`;chart('c5',260,{d:0,zero:1,tip:(t,v)=>tip(t,v.map(q=>q))})([{l:'Above 4%',c:'ink',p:br.map(q=>[TM(q[0]),q[1]])},{l:'Above 6%',c:'red',p:br.map(q=>[TM(q[0]),q[2]])}]);
+ const ru=Q.ru.slice(-12),z=ru[ru.length-1];$('us').textContent=`Inflation is ${n(z[1])}% in rural areas and ${n(z[2])}% in urban areas.`;chart('c6',260,{d:2,tip})([{l:'Rural',c:'red',p:ru.map(q=>[TM(q[0]),q[1]])},{l:'Urban',c:'ink',p:ru.map(q=>[TM(q[0]),q[2]])}]);
+ /* look up */
+ $('g').innerHTML=[...new Set(I.map(r=>r[1]))].map(g=>`<option>${esc(g)}</option>`).join('');$('g').value='Vegetables';const look=()=>$('t4').innerHTML=`<thead><tr><th class="name">Item</th><th class="g">Weight, %</th><th>${ms(p)}, %</th><th>${ms(m)}, %</th><th>In the month, %</th><th>Points added</th></tr></thead><tbody>`+I.filter(r=>r[1]===$('g').value).sort((a,b)=>b[2]-a[2]).map(r=>`<tr><td class="name">${esc(r[0])}</td>`+[[r[2],2,'g'],[r[4],1],[r[3],1],[r[5],1],[r[6],2]].map(c=>`<td class="${c[2]||neg(c[0],c[1])}">${n(c[0],c[1])}</td>`).join('')+'</tr>').join('')+'</tbody>';$('g').addEventListener('change',look);look();
+}
+fetch('cpi.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(run).catch(e=>{console.error(e);$('on').textContent='The CPI data did not load. Reload the page to try again.'});
 }
 </script>
 </body></html>

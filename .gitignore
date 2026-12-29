@@ -3,4 +3,6 @@ __pycache__/
 problems_fpi.txt
 problems_book.txt
 problems_banks.txt
+problems_cpi.txt
+*.new
 site/*.new
