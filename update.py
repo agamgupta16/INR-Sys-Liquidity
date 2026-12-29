@@ -84,8 +84,8 @@ def check_day(d,r,prev):
     if r['cash_dt']!=str(d): e.append(f"cash date is {r['cash_dt']}")
     if abs(r['today']+r['outst']-r['net'])>1.5: e.append('today + outstanding does not equal the total')
     if abs(t['VRR']-t['VRRR']+t['MSF']-t['SDF']+t['FR']+r['slf']-r['net'])>1.5: e.append('operations do not add up to the total')
-    if not 5e5<r['cash']<15e5 or not 6e5<r['req']<12e5: e.append('cash or CRR out of the plausible range')
-    if prev and abs((r['cash']-r['net'])-(prev['cash']-prev['net']))>4e5: e.append('system cash moved more than 4 lakh crore in a day')
+    if prev and prev.get('crr') and not (.6<r['cash']/prev['cash']<1.6 and .6<r['req']/prev['crr']<1.6) or min(r['cash'],r['req'])<1e5: e.append('cash or CRR out of the plausible range')      # against the day before, so it never goes out of date
+    if prev and abs((r['cash']-r['net'])-(prev['cash']-prev['net']))>max(4e5,.45*prev['cash']): e.append('system cash moved too much in a day')
     return e
 
 def lead(x):
@@ -229,8 +229,8 @@ def weekly(T,problems):
         s=BeautifulSoup(curl(f'{BASE}WSSView.aspx?Id={i}'),'lxml'); rel=ldate(re.search(r'Date : ([A-Z][a-z]{2} \d{2}, \d{4})',s.get_text(' ',strip=True))[1])
         rows=[[x.get_text(' ',strip=True) for x in tr.find_all(['td','th'])] for tr in s.find_all('tr') if not tr.find('table')]
         hd=[c for c in rows if len(c)>=5 and re.match(r'[A-Z][a-z]{2,4}\.? \d',c[0])][0]; n=[c for c in rows if c and c[0].startswith('1.1 Notes in Circulation')][0]
-        a=re.match(r'([A-Z][a-z]{2})[a-z]*\.? (\d+)',hd[2]); d=dt.datetime.strptime(f'{a[1]} {a[2]} {rel.year}','%b %d %Y').date(); d=d.replace(year=rel.year-1) if d>rel else d; v=num(n[3])
-        if not v or not 40e5<v<60e5 or not 0<(rel-d).days<15: raise ValueError(f'notes in circulation not read: {d} {v}')
+        a=re.match(r'([A-Z][a-z]{2})[a-z]*\.? (\d+)',hd[2]); d=dt.datetime.strptime(f'{a[1]} {a[2]} {rel.year}','%b %d %Y').date(); d=d.replace(year=rel.year-1) if d>rel else d; v=num(n[3]); was=N[max(N)]['v'] if N else v
+        if not v or not .85<v/was<1.18 or not 0<(rel-d).days<15: raise ValueError(f'notes in circulation not read: {d} {v}')
         if d>=START-D1*8: N[str(d)]=dict(d=str(d),v=v,id=i); print(f'added notes in circulation {d}: {v:,.0f}')
     T['notes']=[N[k] for k in sorted(N)]
 # ------------------------------------------------------------------ daily liquidity
@@ -247,7 +247,7 @@ def daily(T,today,problems,recheck=False):
         T['days']=[days[z] for z in sorted(days)]; k=str(d); old=days.get(k)
         if old and int(i)<=int(old['prid']) and not (recheck and (today-d).days<=RECHECK): continue
         try:
-            h=curl(f'{MM}?prid={i}'); r=parse_mmo(h); p=days.get(str(d-D1)); e=check_day(d,r,dict(cash=p['cash'],net=p['net']) if p else None)
+            h=curl(f'{MM}?prid={i}'); r=parse_mmo(h); p=days.get(str(d-D1)); e=check_day(d,r,dict(cash=p['cash'],net=p['net'],crr=p['crr']) if p else None)
             if e: raise ValueError('; '.join(e))
             o=defaultdict(float); due=defaultdict(float)
             for x in r['ops']:
@@ -258,7 +258,7 @@ def daily(T,today,problems,recheck=False):
             if old!=new: print(('corrected' if old else 'added'),f"{k}: system liquidity {new['sys']:,.0f}"+(f" (was {old['sys']:,.0f})" if old else ''))
             days[k]=new
             if r.get('ndl') and r.get('ndl_dt') and r['ndl_dt']!='None':
-                if not -10e5<r['ndl']<20e5: raise ValueError('durable liquidity not plausible')
+                if abs(r['ndl'])>2*r['cash']+20e5: raise ValueError('durable liquidity not plausible')
                 if T['core'].get(r['ndl_dt'])!=r['ndl'] and (r['ndl_dt'] not in T['core'] or k>=T.get('core_from','')): print(f"core liquidity {r['ndl_dt']}: {r['ndl']:,.0f}"); T['core'][r['ndl_dt']]=r['ndl']; T['core_from']=k
             if k==max(days): T['due']=[dict(d=a[0],k=a[1],sold=a[2],ten=a[3],amt=v) for a,v in sorted(due.items())]
         except Refused as x: raise
@@ -337,11 +337,11 @@ def locked(T):
     On one day, cash above CRR = FERR + cushion + CRR money held early or late. Over a full fortnight the last part averages out, so
     FERR = fortnight average of (cash - CRR requirement) - cushion. An unfinished fortnight keeps the last finished one's figure.
     It cannot exceed the lowest day's cash minus the daily CRR minimum (99% of the requirement, 90% since 1 December 2026)."""
-    days={dt.date.fromisoformat(x['d']):x for x in T['days']}; rows=[dict(x) for x in T['ferr_base']]; a=min(days); last=max(days)
+    days={dt.date.fromisoformat(x['d']):x for x in T['days']}; rows=[dict(x) for x in T['ferr_base']]; newmin=min((dt.date.fromisoformat(n['d']) for n in T['news'] if re.search('Daily Minimum Cash Reserve',n['t']) and n['d']>'2026-12-01'),default=None); a=min(days); last=max(days)
     while a<=last:
         a,b=half(a); D=[a+D1*i for i in range((b-a).days+1)]
         if all(d in days for d in D):
-            ex=sum(days[d]['cash']-days[d]['crr'] for d in D)/len(D); cap=min(days[d]['cash']-(.99 if d<dt.date(2026,12,1) else .90)*days[d]['crr'] for d in D)
+            ex=sum(days[d]['cash']-days[d]['crr'] for d in D)/len(D); cap=min(days[d]['cash']-(.99 if d<dt.date(2026,12,1) else .90)*days[d]['crr'] for d in D) if not newmin or b<newmin else ex      # RBI changed the daily minimum again: do without this limit
             rows.append(dict(a=str(a),b=str(b),n=len(D),ex=round(ex),cap=round(cap),ferr=round(max(0,min(ex-CUSHION,cap)))))
         a=b+D1
     out={}

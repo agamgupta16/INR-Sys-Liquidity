@@ -49,7 +49,7 @@ def read_template(h):
     for a,t in((S,o.get('st')),(G,o.get('lt'))):
         if t is not None and abs(sum(a)-t)>1.5: raise ValueError(f'maturities add to {sum(a):,.0f}, RBI total is {t:,.0f}')
     k=dt.datetime.strptime(m[1][:3]+m[2],'%b%Y'); net=round(-(sum(S)+sum(G)+y)/1e3,3)
-    if any(x>0 for x in S) or any(x<0 for x in G) or not -100<net<500: raise ValueError(f'net short {net} is not plausible')
+    if any(x>0 for x in S) or any(x<0 for x in G) or not -2000<net<2000: raise ValueError(f'net short {net} is not plausible')
     return dict(d=str(D(k.year,k.month,calendar.monthrange(k.year,k.month)[1])),s=S,l=G,y=y,net=net)
 def read_turnover(h):
     """bank customers, FCY/INR, US$ bn: bought (banks' sales) and sold (banks' purchases) as [spot, forward, cancelled]"""
@@ -68,14 +68,14 @@ def read_turnover(h):
     w={d+dt.timedelta((4-d.weekday())%7) for d in day}
     if len(w)>1: raise ValueError('the page covers more than one week')
     o={k:[round(sum(x[k][i] for x in day.values())/1e3,3) for i in range(3)] for k in('bought','sold')}
-    if any(not 0<=a<200 for k in o for a in o[k]) or o['bought'][0]<1: raise ValueError('turnover is not plausible')
+    if any(not 0<=a<2000 for k in o for a in o[k]) or o['bought'][0]<1: raise ValueError('turnover is not plausible')
     return str(w.pop()),dict(n=len(day),**o)
 def read_reserves(h):
     r,s=rows(h); m=re.search(r'As on ([A-Z][a-z]+\.? \d+, ?\d{4})',txt(s)); d=longdate(m[1]) if m else None
     c=next((x for x in r if x and 'Foreign Currency Assets' in x[0] and len(x)>4),None)
     if not d or not c: raise ValueError('reserves table not found')
     v=[num(x) for x in c[1:]]
-    if v[1] is None or v[3] is None or not 3e5<v[1]<2e6: raise ValueError('foreign currency assets not plausible')
+    if v[1] is None or v[3] is None or not 1e5<v[1]<1e7: raise ValueError('foreign currency assets not plausible')
     return d,round(v[1]/1e3,3),round(v[3]/1e3,3)
 def read_euro(h,last):
     """{week ending: euro in dollars}, from the rupee rates RBI prints. `last` is the newest week on the page"""

@@ -155,9 +155,9 @@ header{border-top:1px solid #34343a}
 <section><h2>What each flow covers</h2><div class="two"><div>
 <p><b>Secondary market:</b> shares bought and sold on the stock exchanges. <b>Primary market:</b> IPOs, rights and preferential issues, open offers and similar deals off the exchange.</p>
 </div><div>
-<p><b>Debt:</b> all foreign investment in Indian bonds and other debt, across every route NSDL reports (FAR, General and VRR), added together.</p></div></div></section>
+<p><b>Debt:</b> all foreign investment in Indian bonds and other debt, across every route NSDL reports, added together.</p></div></div></section>
 <footer style="padding-bottom:48px"><h2>Source and use</h2>
-<p>Source: NSDL FPI Monitor daily reports. NSDL adds a report after each trading day, and this page picks it up the next morning, at about 10 AM India time. The figures for each day are checked against NSDL’s own totals before they appear.</p>
+<p>Source: NSDL FPI Monitor daily reports. NSDL adds a report after each trading day, and this page picks it up at its next check. It checks every morning and evening. The figures for each day are checked against NSDL’s own totals before they appear.</p>
 <p>Cash market only. Futures and options, hybrid instruments, mutual funds and AIFs are left out. NSDL dates each day by its report, which covers trades up to the previous trading day.</p>
 <p>For education only. This is an independent page, not published or endorsed by NSDL, and not investment advice.</p></footer>
 </div>
@@ -180,7 +180,7 @@ header{border-top:1px solid #34343a}
 <li>Banks' own dollar holdings do not change.</li>
 <li>For dollars exchanged now, only foreign investors (FPI) matter. Importers' buying and exporters' selling are taken to cancel out.</li>
 <li>For dollars booked for later, we use the forwards of all bank customers, less those they cancel. Some are FPIs hedging, so a few dollars may be counted in both lines. RBI does not publish the split.</li>
-<li>Oil companies buy from RBI's special window. RBI does not publish the amount, so it is not adjusted for. It lowers reserves, which can make the estimate too low.</li>
+<li>Dollars RBI sells directly to oil companies or others through a special window are not adjusted for, because RBI does not publish the amount. Such sales lower reserves, which can make the estimate too low.</li>
 <li>RBI's swaps bring dollars into reserves, so announced swap auctions are not added again.</li></ol></div><div><ol start="7">
 <li>Forwards that mature lower reserves and the short book by the same amount, so they need no separate line.</li>
 <li>Reserves leave out gold. <span id="ba1"></span></li>
@@ -191,7 +191,7 @@ header{border-top:1px solid #34343a}
 <section><h2>Terms</h2><div class="two"><div><p><b>Net short forward book:</b> dollars RBI has agreed to deliver on future dates, minus dollars it has agreed to receive.</p><p><b>FPI flows:</b> foreign portfolio investors' money coming into Indian shares and debt, minus money going out. It changes hands now. The FPI tab has the daily figures.</p><p><b>Bank customers' forwards:</b> deals to buy or sell dollars on a future date at a rate fixed today, made by importers, exporters and others with their banks. We show buying minus selling, less cancelled deals.</p></div><div><p><b>Forward:</b> a deal today to exchange dollars and rupees on a later date. <b>Buy/sell swap:</b> RBI takes dollars now and agrees to give them back later, which adds to the short book.</p></div></div></section>
 <footer style="padding-bottom:48px"><h2>Source and use</h2>
 <p>Source: Reserve Bank of India: reserves template (forward book), foreign exchange turnover data and Weekly Statistical Supplement. FPI flows are from NSDL's FPI Monitor. The published figures are RBI's. The estimates are this page's own and will differ from what RBI publishes.</p>
-<p>The page checks RBI every morning. RBI publishes the forward book at the end of the following month, turnover once a month and reserves every Friday. When a new month-end figure is out, it replaces the estimate, and the later weeks are worked out again from it.</p>
+<p>The page checks RBI every morning and evening. RBI publishes the forward book at the end of the following month, turnover once a month and reserves every Friday. When a new month-end figure is out, it replaces the estimate, and the later weeks are worked out again from it.</p>
 <p>For education only. This is an independent page, not published or endorsed by RBI or NSDL, and not investment advice.</p></footer>
 </div>
 <div id="tab-banks" hidden>
@@ -220,14 +220,14 @@ header{border-top:1px solid #34343a}
 <div><h2>New certificates and rates paid</h2><div class="scroll"><table id="bf-ct"><thead><tr><th class="name">Fortnight to</th><th>Rates paid, %</th><th>Sold</th><th>Matured</th><th>Outstanding</th></tr></thead><tbody></tbody></table></div><p class="note">₹ crore. "Matured" is the last total plus what was sold, less the new total. RBI publishes only the lowest and highest rate.</p></div></section>
 <section><h2>Fortnight by fortnight</h2><div class="pick"><label>Year<select id="bf-y"></select></label><button type="button" id="bf-cp">Copy table for Excel</button><small id="bf-co" role="status"></small></div><div class="scroll"><table id="bf-t"><thead><tr><th class="name">Date</th><th>Ratio, %</th><th>Deposits</th><th>Loans</th><th>Bonds</th><th>Change in deposits</th><th>Change in loans</th><th>Change in bonds</th><th>Deposit growth, %</th><th>Loan growth, %</th></tr></thead><tbody></tbody></table></div><p class="note">₹ lakh crore. Changes are over the fortnight, growth over 12 months. Each date links to RBI's page. RBI has revised some of these figures since then, and the table shows the revised ones.</p></section>
 <section><h2>Method</h2>
-<details><summary>Why the ratio jumps on some dates</summary><p>Since December 2025 RBI reports on the 15th and the last day of each month. The 15th of March, June, September and December is also a tax payment date. Deposits fall as tax is paid. Banks' "other liabilities" usually jump on the same dates, which suggests the money waits there until it reaches the government. Deposits also rise at month-ends, most of all on 31 March. Comparing a date with the same date a year earlier avoids both effects.</p></details>
+<details><summary>Which dates to compare</summary><p>Since December 2025 RBI reports on the 15th and the last day of each month. The 15th of March, June, September and December is also a tax payment date, when money leaves deposits. Month-ends bring other one-off moves. Comparing a date with the same date a year earlier avoids most of this.</p></details>
 <details><summary>The HDFC merger</summary><p>HDFC Ltd's loans moved into HDFC Bank on 1 July 2023. That added about ₹7.2 lakh crore of loans but only ₹1.5 lakh crore of deposits, and lifted the ratio by about 3 points at first. Ratios from July 2023 include it.</p></details>
-<details><summary>When RBI corrects an old figure</summary><p>Each RBI report also gives the totals of one and two years ago. Where RBI has corrected them, this page uses the corrected figure. The largest case is 2021. RBI later cut its loan totals for that year by about 1%, because some banks had reported them wrongly.</p></details>
+<details><summary>When RBI corrects an old figure</summary><p>Each RBI report also gives the totals of one and two years ago. Where RBI has corrected them, this page uses the corrected figure. For example, RBI later cut its loan totals for 2021 by about 1%, because some banks had reported them wrongly.</p></details>
 <details><summary>Checks before a figure is saved</summary><p>Loans divided by deposits must match the ratio RBI prints in a separate table. The parts must add up to the totals. The change RBI prints must match the change from the last saved figure, or the older figure is updated to RBI's revised one. If a check fails, the page keeps the last good figures and says so.</p></details></section>
 <section><h2>Terms</h2><div class="two"><div><p><b>Credit-deposit ratio:</b> bank loans divided by deposits.</p><p><b>Basis point (bp):</b> one hundredth of a percentage point.</p></div><div><p><b>Certificate of deposit:</b> a tradable deposit that banks sell to large investors, usually for up to a year.</p><p><b>MCLR:</b> the lowest rate, based on their own cost of funds, at which banks lend on many loans.</p></div></div></section>
 <footer style="padding-bottom:48px"><h2>Source and use</h2>
 <p>Source: Reserve Bank of India: Weekly Statistical Supplement (bank business, certificates of deposit, policy rates) and the monthly release on lending and deposit rates.</p>
-<p>RBI publishes bank figures twice a month on a Friday, about 8 to 18 days after the date, and loan and deposit rates at the end of each month. RBI often revises the last figure, and this page then replaces it.</p>
+<p>RBI publishes bank figures twice a month, usually on a Friday one to three weeks after the date, and loan and deposit rates once a month. RBI often revises the last figure, and this page then replaces it.</p>
 <p>For education only. This is an independent page, not published or endorsed by RBI, and not investment advice.</p></footer>
 </div>
 <div id="tab-cpi" hidden>
@@ -264,9 +264,9 @@ header{border-top:1px solid #34343a}
 <section><h2>Look up an item</h2><div class="pick"><label>Category<select id="cp-g"></select></label></div>
 <div class="scroll"><table class="it" id="cp-t4"></table></div></section>
 <section><h2>Method</h2>
-<details><summary>How the categories are built</summary><p>Headline, food and the main divisions are MoSPI's own figures. MoSPI does not publish core, goods, services or the smaller food groups. Those are averages of its 358 item indices, using MoSPI's weights. Core leaves out food &amp; beverages and fuel &amp; light. Petrol and diesel stay in core.</p></details>
+<details><summary>How the categories are built</summary><p>Headline, food and the main divisions are MoSPI's own figures. MoSPI does not publish core, goods, services or the smaller food groups. Those are averages of its item indices, using MoSPI's weights. Core leaves out food &amp; beverages and fuel &amp; light. Petrol and diesel stay in core.</p></details>
 <details><summary>Figures before 2026</summary><p>The new CPI, with 2024 as its base, starts in January 2025, so categories have 12-month rates from January 2026. Headline inflation for 2025 is from the old series, as MoSPI published it. Earlier years are from MoSPI's back series.</p></details>
-<details><summary>Checks before a month is saved</summary><p>All 358 items must be there and must add up to MoSPI's headline. The 12-month rate must match the one MoSPI prints. MoSPI finalises each month when it releases the next, and this page then takes the final figures. If a check fails, the page keeps the last good figures and says so.</p></details></section>
+<details><summary>Checks before a month is saved</summary><p>Every item must be there and the items must add up to MoSPI's headline. The 12-month rate must match the one MoSPI prints. MoSPI finalises each month when it releases the next, and this page then takes the final figures. If a check fails, the page keeps the last good figures and says so.</p></details></section>
 <footer style="padding-bottom:48px"><h2>Source and use</h2>
 <p>Source: Ministry of Statistics and Programme Implementation (MoSPI), consumer price index, base 2024=100, All India. Repo rate and projections: Reserve Bank of India.</p>
 <p>MoSPI releases CPI at 4 PM on the 12th of each month for the month before, or on the next working day.</p>
@@ -280,13 +280,14 @@ const D=s=>new Date(s+'T00:00:00'),MO='Jan Feb Mar Apr May Jun Jul Aug Sep Oct N
 const day=s=>D(s).getDate()+' '+MO[D(s).getMonth()],full=s=>WD[D(s).getDay()]+' '+day(s)+' '+D(s).getFullYear();
 function run(T){
  let ct=0,cn=0;const F=T.ferr,R=T.days.map(r=>({...r,sys:r.sys-F.days[r.d]})).map((r,i,a)=>{const g=D(r.d).getDate();if(g===1||g===16||!i){ct=0;cn=0}ct+=r.cash;cn++;const sc=r.cash-r.net,p=a[i-1];return{...r,ch:p?r.sys-p.sys:null,cum:ct,avg:ct/cn,ex:ct/cn-r.crr,sc,ds:p?sc-(p.cash-p.net):null}}),z=R[R.length-1],up=new Date(T.updated),deficit=z.sys<0;
+ const dyr=s=>day(s)+(s.slice(0,4)===z.d.slice(0,4)?'':' '+s.slice(0,4));       /* the year is shown on dates from another year */
  $('s1').innerHTML=`Latest RBI data <b>${full(z.d)}</b>`;
  $('s2').innerHTML=`Last checked <b>${esc(new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}).format(up))} IST</b>`;
  const h=(Date.now()-up)/36e5;if(h>30){$('warn').style.display='block';$('warn').textContent='This page has not been refreshed for more than a day. RBI may have published newer figures.'}
  $('h').textContent=`Optical liquidity is in a ₹${L(z.sys)} lakh crore ${deficit?'deficit':'surplus'}`;
  let k=R.length-1;while(k>0&&(R[k-1].sys<0)===deficit)k--;const w=R[Math.max(0,R.length-8)];
  const fd=F.days[z.d];
- $('lede').textContent=`As on ${day(z.d)}, after FERR*. ${z.ch<0?'Tighter':'Easier'} by ₹${N(Math.abs(z.ch))} crore on the day.`+(k>0?` In ${deficit?'deficit':'surplus'} since ${day(R[k].d)}.`:'');
+ $('lede').textContent=`As on ${day(z.d)}, after FERR*. ${z.ch==null||Math.round(z.ch)===0?'No change on the day.':`${z.ch<0?'Tighter':'Easier'} by ₹${N(Math.abs(z.ch))} crore on the day.`}`+(k>0?` In ${deficit?'deficit':'surplus'} since ${dyr(R[k].d)}.`:'');
  const y1=R[R.length-2],dn=z.net-y1.net,dc=z.cash-y1.cash,cr=z.crr-y1.crr,st=T.events.filter(e=>e.settle===z.d&&e.acc>0&&!e.u),up2=x=>x<0?'fell':'rose';
 
  const body=(id,a,n,none)=>$(id).tBodies[0].innerHTML=a.join('')||`<tr><td colspan="${n}" class="t">${none}</td></tr>`,row=a=>`<tr>${a.map(c=>Array.isArray(c)?`<td class="t">${c[1]?`<span class="k ${c[1]}">${esc(c[0])}</span>`:esc(c[0])}</td>`:`<td>${esc(c)}</td>`).join('')}</tr>`,by=Object.fromEntries(R.map(r=>[r.d,r]));
@@ -297,8 +298,8 @@ function run(T){
 
 
 
- const lf=F.rows[F.rows.length-1];$('fnn').textContent='₹ crore. The estimate is weaker if banks now keep a bigger cushion than before.'+(F.rule?` RBI issued a new FERR circular on ${day(F.rule.d)}, so this method needs a review.`:'');
- body('fr',F.rows.slice().reverse().slice(0,8).map(r=>row([`${D(r.a).getDate()} to ${day(r.b)}`,N(r.ex),N(F.cushion),N(r.ferr)+'*'])),4,'None yet.');
+ const lf=F.rows[F.rows.length-1];$('fnn').textContent='₹ crore. The estimate is weaker when banks keep a bigger or smaller cushion than that.'+(F.rule?` RBI issued a new FERR circular on ${dyr(F.rule.d)}, so this method needs a review.`:'');
+ body('fr',F.rows.slice().reverse().slice(0,8).map(r=>row([`${D(r.a).getDate()} to ${dyr(r.b)}`,N(r.ex),N(F.cushion),N(r.ferr)+'*'])),4,'None yet.');
 
  body('ct',cr3.slice(0,10).map(k=>row([day(k)+' '+D(k).getFullYear(),N(by[k].sys),N(F.days[k])+'*',N(E[k].gov)+mk(k),N(E[k].core)+mk(k)])),5,'None yet.');
  const S=T.est.steps;$('ep').textContent=`From RBI's figure for ${day(T.est.last)} to ${day(z.d)}, in ₹ crore:`;
@@ -311,14 +312,14 @@ function run(T){
  const du=T.due.filter(r=>r.d>z.d),dt=du.reduce((a,r)=>a+(r.k==='VRR'?r.amt:-r.amt),0);
  $('rp').textContent=du.length?`₹${N(Math.abs(dt))} crore ${dt<0?'returns to banks':'must be repaid to RBI or rolled over'} by ${day(du[du.length-1].d)}. Overnight operations are left out.`:'No RBI repos are running.';
  body('rt',du.map(r=>row([WD[D(r.d).getDay()]+' '+day(r.d),[`${r.ten}-day ${r.k==='VRR'?'repo':'reverse repo'}, sold ${day(r.sold)}`],N(r.amt)])),3,'None.');
- const kc={'Government bonds':'b1','Treasury bills':'b2','State loans':'b3'};const auc=T.events.filter(e=>/bonds|bills|loans/.test(e.k)),ops=T.events.filter(e=>!/bonds|bills|loans/.test(e.k)).reverse(),wd=s=>s?WD[D(s).getDay()]+' '+day(s):'',am=(e,x)=>x==null?'':e.u?`US$${Number(x).toFixed(2)} bn`:N(x);
+ const kc={'Government bonds':'b1','Treasury bills':'b2','State loans':'b3'};const auc=T.events.filter(e=>/bonds|bills|loans/.test(e.k)),ops=T.events.filter(e=>!/bonds|bills|loans/.test(e.k)).reverse(),wd=s=>s?WD[D(s).getDay()]+' '+dyr(s):'',am=(e,x)=>x==null?'':e.u?`US$${Number(x).toFixed(2)} bn`:N(x);
  body('at',auc.filter(e=>e.acc==null).map(e=>row([wd(e.on),[e.k,kc[e.k]],N(e.off),wd(e.settle)])),4,'Nothing announced and waiting.');
  const done=auc.filter(e=>e.acc!=null).reverse(),res=n=>body('ar',done.slice(0,n).map(e=>row([wd(e.on),[e.k,kc[e.k]],N(e.off),N(e.acc),e.k==='State loans'?'':N(e.nc),wd(e.settle),[e.k==='State loans'?(e.sec?.[0]?.n||''):(e.sec||[]).filter(s=>s.y!=null).map(s=>`${s.n}: ${s.y.toFixed(2)}%`).join(', ')||'All bids rejected']])),7,'No results yet.');res(8);$('mr').hidden=done.length<=8;let allR=false;$('mr').addEventListener('click',()=>{allR=!allR;res(allR?done.length:8);$('mr').textContent=allR?'Show fewer':'Show all results'});
  $('op').textContent=ops.length?'':'RBI has not held an OMO, dollar swap or buyback since 1 November 2026. Any new one appears here.';$('ot').parentNode.hidden=!ops.length;
  body('ot',ops.slice(0,20).map(e=>row([wd(e.on),[e.k],am(e,e.off),e.acc==null?'Result to come':am(e,e.acc),wd(e.settle)])),5,'');
- const nt=T.notes.map((r,i,a)=>({...r,c:i?r.v-a[i-1].v:null})).reverse();$('np').textContent=nt.length>1?`Notes in circulation ${nt[0].c<0?'fell':'rose'} by ₹${N(Math.abs(nt[0].c))} crore in the week to ${day(nt[0].d)}.`:'';
- body('nt',nt.slice(0,8).map(r=>row([day(r.d),N(r.v),N(r.c)])),3,'None yet.');
- body('nw',T.news.slice().reverse().slice(0,20).map(n=>row([day(n.d),[n.t]])),2,'None since 1 November.');
+ const nt=T.notes.map((r,i,a)=>({...r,c:i?r.v-a[i-1].v:null})).reverse();$('np').textContent=nt.length>1?`Notes in circulation ${nt[0].c<0?'fell':'rose'} by ₹${N(Math.abs(nt[0].c))} crore in the ${(D(nt[0].d)-D(nt[1].d))/864e5<9?'week':'period'} to ${day(nt[0].d)}.`:'';
+ body('nt',nt.slice(0,8).map(r=>row([dyr(r.d),N(r.v),N(r.c)])),3,'None yet.');
+ body('nw',T.news.slice().reverse().slice(0,20).map(n=>row([dyr(n.d),[n.t]])),2,'None since 1 November.');
  if(T.issues){$('warn').style.display='block';$('warn').textContent='The last update could not read every RBI page. The figures shown are the last ones that passed the checks.'}
  const pc=x=>Math.min(100,Math.max(0,x)).toFixed(2)+'%',dl=(id,a,mx)=>$(id).innerHTML=a.map(r=>`<div class="${r[2]||''}"><dt>${r[0]}</dt><dd>${N(r[1])}</dd>${/sum/.test(r[2])?'':`<i style="--w:${pc(Math.abs(r[1])/mx*100)}"></i>`}</div>`).join('');
  dl('sum',[["Banks' cash with RBI",z.cash],['Minus CRR requirement',z.crr,'minus'],['Minus FERR*',fd,'minus'],[z.net<0?'Plus cash RBI has absorbed':'Minus cash RBI has lent, net',Math.abs(z.net),z.net<0?'':'minus'],['Optical liquidity, ₹ crore',z.sys,'sum'+(deficit?' neg':'')]],Math.max(z.cash,z.crr,Math.abs(z.net)));
@@ -329,7 +330,7 @@ function run(T){
  const draw=()=>{W=svg.clientWidth;if(!W)return;const n=V.length,v=V.map(r=>r.sys),lo=Math.floor(Math.min(0,...v)/1e5)*1e5,hi=Math.ceil(Math.max(1,...v)/1e5)*1e5,st=hi-lo>8e5?2e5:1e5;
   x=i=>P.l+i/(n-1)*(W-P.l-P.r);y=a=>P.t+(hi-a)/(hi-lo)*(H-P.t-P.b);let s='';
   for(let a=Math.ceil(lo/st)*st;a<=hi;a+=st)s+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y(a)}" y2="${y(a)}" stroke="${a?'var(--line)':'var(--ink)'}" stroke-width="${a?1:1.5}"/><text x="0" y="${y(a)+4}">${a?(a<0?'−':'')+Math.abs(a)/1e5:0}</text>`;
-  let px=-99;V.forEach((r,i)=>{const d=D(r.d).getDate();if((d===1||d===15)&&x(i)-px>=64&&x(i)<W-P.r-30){s+=`<text x="${x(i)}" y="${H-6}">${day(r.d)}</text>`;px=x(i)}});
+  let px=-99;V.forEach((r,i)=>{const d=D(r.d).getDate();if((d===1||d===15&&n<=200)&&x(i)-px>=64&&x(i)<W-P.r-30){s+=`<text x="${x(i)}" y="${H-6}">${n>200?MO[D(r.d).getMonth()]+' '+r.d.slice(2,4):day(r.d)}</text>`;px=x(i)}});
   const q=V.map((r,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(r.sys).toFixed(1)).join('');
   s+=`<clipPath id="pos"><rect x="0" y="0" width="${W}" height="${y(0)}"/></clipPath><path d="${q}L${x(n-1)} ${y(0)}L${x(0)} ${y(0)}Z" fill="#ffffff1f" clip-path="url(#pos)"/><clipPath id="neg"><rect x="0" y="${y(0)}" width="${W}" height="${H}"/></clipPath><path d="${q}L${x(n-1)} ${y(0)}L${x(0)} ${y(0)}Z" fill="var(--fill)" clip-path="url(#neg)"/><path d="${q}" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/><circle cx="${x(n-1)}" cy="${y(z.sys)}" r="6" fill="var(--red)" stroke="var(--bg)" stroke-width="2"/><line id="cx" y1="${P.t}" y2="${H-P.b}" stroke="var(--mute)" visibility="hidden"/>`;
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s};
@@ -338,7 +339,7 @@ function run(T){
  document.querySelectorAll('#rng button').forEach(b=>{const n=+b.dataset.n;b.hidden=n>0&&n>=R.length;b.addEventListener('click',()=>{V=n?R.slice(-n):R;document.querySelectorAll('#rng button').forEach(o=>o.setAttribute('aria-pressed',o===b));draw()})});
  svg.addEventListener('pointermove',mv);svg.addEventListener('pointerdown',mv);svg.addEventListener('pointerleave',()=>{tip.style.display='none';$('cx')?.setAttribute('visibility','hidden')});
  const C=['sys','ch','ferr','gov','core','cash','crr','net','msf'],val=(r,c)=>c==='ferr'?F.days[r.d]:c==='gov'||c==='core'?E[r.d]?.[c]:r[c],sm=(r,c)=>c==='ferr'?'*':c==='gov'||c==='core'?mk(r.d):'',pick=()=>{const v=$('sel').value;return(v==='all'?R:R.slice(-v)).slice().reverse()};
- const tb=()=>{$('d').tBodies[0].innerHTML=pick().map(r=>`<tr><td class="name">${WD[D(r.d).getDay()]} ${day(r.d)}</td>${C.map((c,i)=>`<td class="${i<2&&r[c]<0?'neg':''}${sm(r,c)?' est':''}">${i?N(val(r,c))+sm(r,c):`<b>${N(r[c])}</b>`}</td>`).join('')}<td>${r.call==null?'':Number(r.call).toFixed(2)}</td></tr>`).join('')};
+ const tb=()=>{$('d').tBodies[0].innerHTML=pick().map(r=>`<tr><td class="name">${WD[D(r.d).getDay()]} ${dyr(r.d)}</td>${C.map((c,i)=>`<td class="${i<2&&r[c]<0?'neg':''}${sm(r,c)?' est':''}">${i?N(val(r,c))+sm(r,c):`<b>${N(r[c])}</b>`}</td>`).join('')}<td>${r.call==null?'':Number(r.call).toFixed(2)}</td></tr>`).join('')};
  $('sel').addEventListener('change',tb);tb();
  $('cp').addEventListener('click',async()=>{const t=[[...$('d').tHead.rows[0].cells].map(c=>c.textContent).concat('Core and government cash basis'),...pick().map(r=>[r.d,...C.map(c=>val(r,c)==null?'':Math.round(val(r,c)*100)/100),r.call??'',{rbi:'RBI figure',est:'Estimate',mid:'Estimate'}[E[r.d]?.k]||''])].map(a=>a.join('\t')).join('\n');try{await navigator.clipboard.writeText(t);$('cm').textContent='Copied. Paste into Excel.'}catch{$('cm').textContent='Copying is blocked here. Select the table and copy it.'}});
 }
@@ -442,8 +443,8 @@ function run(T){
  $('b1').innerHTML=`Latest RBI figure <b>${dl(z.d)} ${esc(z.d.slice(0,4))}</b>`;
  const u=new Date(T.updated);$('b2').innerHTML=`Last checked <b>${esc(new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}).format(u))} IST</b>`;
  $('b3').textContent=(Date.now()-u)/36e5>30?'This page has not been refreshed for more than a day. RBI may have published newer figures.':T.issues?'The last update could not read every RBI page. The figures shown are the last ones that passed the checks.':'';$('b3').hidden=!$('b3').textContent;
- $('bh').textContent=`RBI's net short forward book was ${bn(z.net)} at the end of ${ML[dt(z.d).getMonth()]}`;
- $('bl').textContent=(e?`That is RBI's latest published figure. Our estimate for ${dl(e.w)} is about $${Math.round(e.net)} bn.${T.past&&Math.abs(T.past.lean)>=3?` This method has run about $${Math.round(Math.abs(T.past.lean))} bn a month too ${T.past.lean<0?'low':'high'} over the past year.`:''}`:`That is RBI's latest published figure.`)+(T.next?` RBI is due to publish ${mon(T.next.d)} on ${dl(T.next.on)}.`:'');
+ const sd=z.net<0?'long':'short';$('bh').textContent=`RBI's net ${sd} forward book was ${bn(z.net)} at the end of ${ML[dt(z.d).getMonth()]}`;
+ $('bl').textContent=(e?`That is RBI's latest published figure. Our estimate for ${dl(e.w)} is about $${Math.round(Math.abs(e.net))} bn${(e.net<0)!==(z.net<0)?e.net<0?', net long':', net short':''}.${T.past&&Math.abs(T.past.lean)>=3?` This method has run about $${Math.round(Math.abs(T.past.lean))} bn a month too ${T.past.lean<0?'low':'high'} over the past year.`:''}`:`That is RBI's latest published figure.`)+(T.next?` RBI is due to publish ${mon(T.next.d)} on ${dl(T.next.on)}.`:'');
  $('bk').innerHTML=[["RBI's figure",bn(z.net),`${dl(z.d)}, ${sb(z.net-y.net)} in the month`],['Our estimate',e?bn(e.net):'–',e?`${dl(e.w)}, not an RBI figure`:'Nothing to estimate yet'],['Estimated change',e?sb(e.net-z.net):'–',`Since ${dl(z.d)}`],['Due within 1 month',bn(-(z.s[0]+z.l[0])/1e3),`Net, as of ${dl(z.d)}`]].map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b><span>${x[2]}</span></div>`).join('');
  /* working */
  const FI=sum('fpi'),FW=sum('fwd'),RV=sum('res')-sum('fx'),dv=(c,t,x,v)=>`<div class="${c}"><dt>${t}${x?`<small>${x}</small>`:''}</dt><dd>${v}</dd></div>`,ab=v=>'$'+Math.abs(v).toFixed(1)+' bn';
@@ -452,13 +453,13 @@ function run(T){
   +dv('in','Foreign investors (FPI), money moved now',FI<0?`They took ${ab(FI)} out of Indian shares and debt, so more dollars were needed.`:`They brought ${ab(FI)} into Indian shares and debt, so fewer dollars were needed from RBI.`,sg(-FI))
   +dv('in','Bank customers, dollars booked for later',`Importers, exporters and others ${FW<0?'agreed to sell':'agreed to buy'} ${ab(FW)} net from their banks on a future date (forwards)${FW<0?', so fewer dollars were needed':', so more dollars were needed'}.`,sg(FW))
   +dv('grp',"2. What happened to RBI's reserves",'',sg(RV))
-  +dv('in','Change in reserves, without gold',sum('res')<0?'A fall means RBI paid dollars from its own stock.':'A rise means RBI took dollars in, often through swaps it must return later.',sg(sum('res')))
+  +dv('in','Change in reserves, without gold',sum('res')<0?'A fall means RBI paid dollars from its own stock.':'A rise means RBI took dollars in.',sg(sum('res')))
   +dv('in','Currency moves removed','Reserves also change when the euro moves against the dollar. That is not RBI buying or selling, so we take it out.',sg(-sum('fx')))
   +dv('sum',`Our estimate, ${dl(e.w)}`,'',n(e.net)):dv('','No weeks after the last RBI figure yet','','');
  $('bn').textContent=e?'US$ billion. Plus makes the forward book bigger, minus makes it smaller.'+(wait.length?` RBI has not published bank customers' forwards for ${wait.length===1?'the week':'the '+wait.length+' weeks'} from ${dl(wait[0].w)}, so an average is used there.`:''):'';
  /* maturity */
  const m=[0,1,2].map(i=>-(z.s[i]+z.l[i])/1e3).concat(-z.y/1e3),mx=Math.max(...m.map(Math.abs));
- $('bm').textContent=`On ${dl(z.d)}, ${Math.round(m[3]/z.net*100)}% of the book was due after more than one year.`;
+ $('bm').textContent=z.net>0&&m.every(v=>v>=0)?`On ${dl(z.d)}, ${Math.round(m[3]/z.net*100)}% of the book was due after more than one year.`:'';
  $('bb').innerHTML=['Up to 1 month','1 to 3 months','3 to 12 months','Over 1 year'].map((l,i)=>`<div class="${m[i]<0?'minus':''}"><dt>${l}</dt><dd>${n(m[i])}</dd><i style="--w:${(Math.abs(m[i])/mx*100).toFixed(1)}%"></i></div>`).join('')+`<div class="sum"><dt>Net short book</dt><dd>${n(z.net)}</dd></div>`;
  /* tables */
  $('bw').tBodies[0].innerHTML=`<tr><td class="name">RBI's figure, ${dl(z.d)}</td><td class="g"></td><td></td><td class="g"></td><td></td><td class="g"></td><td class="b">${n(z.net)}</td></tr>`+E.map(x=>`<tr><td class="name">${dl(x.w)} ${x.w.slice(0,4)}</td><td class="g">${sg(-x.fpi)}</td><td>${sg(x.fwd)}${x.known?'':' *'}</td><td class="g">${sg(x.res)}</td><td>${sg(-x.fx)}</td><td class="g">${sg(x.chg)}</td><td class="b">${n(x.net)}</td></tr>`).join('');
@@ -522,7 +523,7 @@ function run(Q){
  $('l').textContent=`That is RBI's credit-deposit ratio for ${dL(z.d)} ${z.d.slice(0,4)}${top===z?', the highest in this record, which starts in January 2021.':`. The highest in this record, which starts in January 2021, was ${n(top.r,2)} on ${dL(top.d)} ${top.d.slice(0,4)}.`}`;
  const C=Q.cds,c=C[C.length-1],cp=C[C.length-2];
  $('k').innerHTML=[['Credit-deposit ratio',n(z.r,2)+'%',`${sg(r2(z.r)-pr,2)} in a fortnight, ${sg(r2(z.r)-N.ya,2)} in a year`],['Loan growth less deposit growth',`${n(z.gc-z.gd)}\u00a0points`,`${n(z.gc)}% against ${n(z.gd)}%, 12 months`],['Government bonds held',n(z.inv/z.dep*100)+'%',`Of deposits. ${lc(Math.abs(N.y.inv))} ${N.y.inv<0?'less':'added'} in 12 months`],['Certificates of deposit',`₹${n(c[1]/L,2)}\u00a0lakh\u00a0cr`,`Rates up to ${n(c[4],2)}%`]].map(k=>`<div><span>${k[0]}</span><b>${k[1]}</b><span>${k[2]}</span></div>`).join('');
- $('n1').textContent=tax?`${dL(z.d)} is a tax payment date. Money leaves deposits to pay it, so the ratio usually jumps on this date. Compare it with the same date a year ago (${n(N.ya,2)}%).`:/-03-31$/.test(z.d)?'Deposits and loans both jump at the end of March as banks close their books. Compare it with the same date a year ago.':'Deposits are usually higher at month-ends than in mid-month, so compare a date with the same date a year ago.';
+ $('n1').textContent=`On the same date a year earlier it was ${n(N.ya,2)}%.${tax?` ${dL(z.d)} is also a tax payment date, when money leaves deposits.`:''}`;
  /* ratio */
  const byT=Object.fromEntries(R.map(r=>[T0(r.d),r])),c1=chart('c1',360,{d:2,right:56,tip:(t,v)=>{const r=byT[t];return`<b>${dy(r.d)}</b>${v.map(q=>`<span>${q[0]}<em>${n(q[1],2)}%</em></span>`).join('')}<span>Loans<em>₹${n(r.cr/L)} lakh cr</em></span><span>Deposits<em>₹${n(r.dep/L)} lakh cr</em></span>`}});
  const show=m=>{const from=m?+new Date(D(z.d).getFullYear(),D(z.d).getMonth()-m,D(z.d).getDate()-3):0,V=R.filter(r=>T0(r.d)>=from);c1([{l:"RBI's ratio",c:'ink',area:'var(--soft)',p:V.map(r=>[T0(r.d),r.r])}],[{t:T0('2023-07-01'),l:'HDFC merger'}]);[...$('r').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===m))};
@@ -531,7 +532,7 @@ function run(Q){
  const IN=[['dep','Deposits'],['rbi','Borrowed from RBI'],['bor','Other borrowings'],['oth','Other liabilities','Interest due, bills, and tax money on its way to the government'],['els','Everything else']],OUT=[['cr','Loans'],['inv','Government bonds'],['cash','Cash and balances with RBI']],none={};
  const money=k=>{const a=N[k],b=N[k+'p']||none,V=[...IN,...OUT].map(i=>a[i[0]]),mx=Math.max(0,...V),mn=Math.min(0,...V),zz=-mn/(mx-mn)*100,tot=(o,s)=>o===none?null:s.reduce((q,i)=>q+o[i[0]],0),d=k==='f'?2:1,lab=k==='f'?dl(N.pd)+' '+N.pd.slice(0,4):'Year before';
   const row=i=>{const v=a[i[0]],w=Math.abs(v)/(mx-mn)*100;return`<div class="fl"><span>${i[1]}${i[2]?`<small>${i[2]}</small>`:''}</span><div style="--z:${zz}%"><i class="${v<0?'n':''}" style="width:${w}%;left:${v<0?zz-w:zz}%"></i></div><b class="${neg(v/L,d)}">${n(v/L,d)}</b><u class="${neg(b[i[0]]/L,d)}">${n(b[i[0]]/L,d)}</u></div>`},box=(id,s)=>$(id).innerHTML=`<div class="fl h"><span></span><div></div><b>Now</b><u>${lab}</u></div>`+s.map(row).join('')+`<div class="fl sum"><span>Total</span><div></div><b>${n(tot(a,s)/L,d)}</b><u>${n(tot(b,s)/L,d)}</u></div>`;box('in',IN);box('out',OUT);
-  const O=tot(a,OUT),O2=tot(b,OUT);$('fs').textContent=k==='y'?`Loans, bonds and cash took ${lc(O)} in 12 months. New deposits covered ${Math.round(a.dep/O*100)}% of that, against ${Math.round(b.dep/O2*100)}% in the year before.`:`In the fortnight to ${dL(z.d)}, deposits ${a.dep<0?'fell':'rose'} by ${lc(Math.abs(a.dep),2)} while loans ${a.cr<0?'fell':'rose'} by ${lc(Math.abs(a.cr),2)}.`;[...$('p').children].forEach(q=>q.setAttribute('aria-pressed',q.dataset.p===k))};
+  const O=tot(a,OUT),O2=tot(b,OUT);$('fs').textContent=k==='y'?`Loans, bonds and cash took ${lc(O)} in 12 months. ${O>0&&a.dep>0?`New deposits covered ${Math.round(a.dep/O*100)}% of that`:`Deposits ${a.dep<0?'fell':'rose'} by ${lc(Math.abs(a.dep))}`}${O>0&&a.dep>0&&O2>0&&b.dep>0?`, against ${Math.round(b.dep/O2*100)}% in the year before`:''}.`:`In the fortnight to ${dL(z.d)}, deposits ${a.dep<0?'fell':'rose'} by ${lc(Math.abs(a.dep),2)} while loans ${a.cr<0?'fell':'rose'} by ${lc(Math.abs(a.cr),2)}.`;[...$('p').children].forEach(q=>q.setAttribute('aria-pressed',q.dataset.p===k))};
  $('p').addEventListener('click',e=>{const b=e.target.closest('button');if(b)money(b.dataset.p)});money('y');
  /* growth and bonds */
  const gap=z.gc-z.gd;$('gs').textContent=`Loans grew ${n(z.gc)}% in 12 months and deposits ${n(z.gd)}%, ${Math.abs(gap)<.05?'the same pace':gap>0?`a gap of ${n(gap)} points`:`so deposits grew ${n(-gap)} points faster`}.`;
@@ -543,7 +544,7 @@ function run(Q){
  chart('c3',280,{zero:1,tip:(t,v)=>{const r=byT[t];return`<b>${dy(r.d)}</b><span>Added over 12 months<em>${n(v[0][1])}</em></span><span>Held<em>₹${n(r.inv/L)} lakh cr</em></span><span>Share of deposits<em>${n(r.inv/r.dep*100)}%</em></span>`}})([{l:'Added',c:'ink',area:'var(--soft)',p:R.map(r=>[T0(r.d),r.yi/L])}]);
  /* certificates of deposit */
  const mat=C.map((q,i)=>i&&(T0(q[0])-T0(C[i-1][0]))/864e5<20?C[i-1][1]+q[2]-q[1]:null),mz=mat[mat.length-1],ch=c[1]-cp[1];
- $('cs').textContent=`Banks sold ${cr(c[2])} of new certificates in the fortnight to ${dL(c[0])}, while ${cr(mz)} matured. The total ${ch<0?'fell':ch>0?'rose':'stayed'} ${ch?'to':'at'} ${lc(c[1],2)}.`;
+ $('cs').textContent=`Banks sold ${cr(c[2])} of new certificates in the fortnight to ${dL(c[0])}${mz==null?'':`, while ${cr(mz)} matured`}. The total ${ch<0?'fell':ch>0?'rose':'stayed'} ${ch?'to':'at'} ${lc(c[1],2)}.`;
  const cT=Object.fromEntries(C.map((q,i)=>[T0(q[0]),[q,mat[i]]]));chart('c4',280,{zero:1,d:2,tip:(t,v)=>{const[q,m]=cT[t];return`<b>${dy(q[0])}</b><span>Outstanding<em>${n(q[1]/L,2)}</em></span><span>Sold in the fortnight<em>${n(q[2]/L,2)}</em></span><span>Rates paid<em>${n(q[3],2)} to ${n(q[4],2)}%</em></span>`}})([{l:'Outstanding',c:'ink',area:'var(--soft)',p:C.map(q=>[T0(q[0]),q[1]/L])}]);
  const f0=v=>v==null?'–':Math.round(v).toLocaleString('en-IN');$('ct').tBodies[0].innerHTML=C.map((q,i)=>`<tr><td class="name">${dl(q[0])}</td><td>${n(q[3],2)}–${n(q[4],2)}</td><td>${f0(q[2])}</td><td>${f0(mat[i])}</td><td>${f0(q[1])}</td></tr>`).slice(-8).reverse().join('');
  /* rates */
@@ -592,17 +593,18 @@ function run(Q){
  if(L12.length<12)$('r1').textContent=`Since ${ml(M[L12[0]])}`;
  $('h').textContent=`Inflation was ${n(h)}% in ${ml(m)}`;
  const dir=R2(h)===R2(h0)?`The same as in ${ml(p)}`:`${h>h0?'Up':'Down'} from ${n(h0)}% in ${ml(p)}`,band=h>6?"above RBI's 6% upper limit":h<2?"below RBI's 2% lower limit":h>4?"above RBI's 4% target":h<4?"below RBI's 4% target":"at RBI's 4% target";
- $('l').textContent=`${dir}, and ${band}. Prices ${H.m[k]<0?'fell':'rose'} ${n(Math.abs(H.m[k]))}% during the month.`;
+ const tg=m<='2031-03';       /* the government has set RBI's 4% target and 2 to 6% range up to March 2031 only */
+ $('l').textContent=`${dir}${tg?`, and ${band}`:''}. Prices ${R2(H.m[k])===0?'did not change':`${H.m[k]<0?'fell':'rose'} ${n(Math.abs(H.m[k]))}%`} during the month.`;
  const rn=Q.reponow[1],rr=R2(rn)-R2(h);
  $('k').innerHTML=[['Headline CPI',n(h)+'%',`${sg(R2(h)-R2(h0))} points in a month`],['Food & beverages',n(F.y[k])+'%',`${n(F.y[k-1])}% in ${ml(p)}`],['Core, without food & fuel',n(C.y[k])+'%',`${n(X.y[k])}% without gold & silver`],['Real repo rate',sg(rr)+'%',`Repo ${n(rn)}% less inflation`]].map(a=>`<div><span>${esc(a[0])}</span><b>${a[1]}</b><span>${esc(a[2])}</span></div>`).join('');
  /* main chart */
  const tip=(t,v)=>{const d=new Date(t);return`<b>${MS[d.getMonth()]} ${d.getFullYear()}</b>`+v.map(q=>`<span>${q[0]}<em>${n(q[1])}%</em></span>`).join('')},c1=chart('c1',340,{d:2,right:58,tip}),flat=(a,v)=>({l:'',c:'mute',dash:1,quiet:1,p:[[a[0][0],v],[a[a.length-1][0],v]]});
- const show=s=>{const a=s?ser(H):Q.long.map(q=>[TM(q[0]),q[1]]);c1([flat(a,4),flat(a,6),...(s?[{l:'Food & beverages',c:'red',p:ser(F)},{l:'Core ex gold & silver',c:'mute',p:ser(X)}]:[]),{l:'Headline CPI',c:'ink',p:a}]);
-  $('ky').innerHTML='<span>Headline CPI</span>'+(s?'<span class="r">Food &amp; beverages</span><span class="m">Core ex gold &amp; silver</span>':'');$('n1').textContent=`Change over 12 months, %. Dotted lines: RBI's 4% target and 6% upper limit.${s?'':' Categories start in January 2026.'}`;[...$('r').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===s))};
+ const show=s=>{const a=s?ser(H):Q.long.map(q=>[TM(q[0]),q[1]]);c1([...(tg?[flat(a,4),flat(a,6)]:[]),...(s?[{l:'Food & beverages',c:'red',p:ser(F)},{l:'Core ex gold & silver',c:'mute',p:ser(X)}]:[]),{l:'Headline CPI',c:'ink',p:a}]);
+  $('ky').innerHTML='<span>Headline CPI</span>'+(s?'<span class="r">Food &amp; beverages</span><span class="m">Core ex gold &amp; silver</span>':'');$('n1').textContent=`Change over 12 months, %.${tg?" Dotted lines: RBI's 4% target and 6% upper limit.":''}${s?'':' Categories start in January 2026.'}`;[...$('r').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===s))};
  $('r').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.m)});show(1);
  /* drivers */
  const P=[['Food & beverages',F,'var(--red)'],['Fuel & light',FL,'#f0a13a'],['Core ex gold & silver',X,'light-dark(#3a3a3f,#cfcfd4)'],['Gold & silver',G,'light-dark(#a9a9ae,#77777d)']],big=P.slice().sort((a,b)=>b[1].c[k]-a[1].c[k])[0],mv=P.slice().sort((a,b)=>Math.abs(b[1].c[k]-b[1].c[k-1])-Math.abs(a[1].c[k]-a[1].c[k-1]))[0],mD=mv[1].c[k]-mv[1].c[k-1];
- $('ds').textContent=`${big[0]} added ${n(big[1].c[k])} of the ${n(h)} points. The biggest change from ${ml(p)} was in ${mv[0].toLowerCase()}, which ${mD<0?'took away':'added'} ${n(Math.abs(mD))} points.`;
+ $('ds').textContent=`${big[0]} added the most in ${ml(m)}, ${n(big[1].c[k])} points${h>0&&big[1].c[k]<=h?` of the ${n(h)}`:''}. The biggest change from ${ml(p)} was in ${mv[0].toLowerCase()}, which ${mD<0?'took away':'added'} ${n(Math.abs(mD))} points.`;
  $('dp').textContent=`Points in ${ml(p)}`;$('dt').tBodies[0].innerHTML=P.map(a=>[a[0],a[1]]).concat([['Headline CPI',H]]).map(a=>`<tr><td class="name">${a[1]===H?'<b>'+esc(a[0])+'</b>':esc(a[0])}</td><td class="g">${n(a[1].w,1)}</td><td class="${neg(a[1].y[k])}">${n(a[1].y[k])}</td><td class="${neg(a[1].c[k])}"><b>${n(a[1]===H?h:a[1].c[k])}</b></td><td class="${neg(a[1].c[k-1])}">${n(a[1]===H?h0:a[1].c[k-1])}</td></tr>`).join('');
  {const g=$('c2'),tp=g.parentNode.querySelector('.tip');let geo;const draw=()=>{const W=g.clientWidth;if(!W)return;const Hh=300,L=26,T=22,Bm=24,up=L12.map(i=>P.reduce((q,a)=>q+Math.max(0,a[1].c[i]),0)),dn=L12.map(i=>P.reduce((q,a)=>q+Math.min(0,a[1].c[i]),0)),st=Math.max(...up)>8?2:1,hi=Math.ceil(Math.max(...up)/st)*st,lo=Math.floor(Math.min(...dn)/st)*st,y=v=>T+(hi-v)/((hi-lo)||1)*(Hh-T-Bm),cw=(W-L)/L12.length,bw=Math.min(40,cw*.66);let s='';
   for(let v=lo;v<=hi;v+=st)s+=`<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--${v?'line':'mute'})"/><text x="0" y="${y(v)+4}">${n(v,0)}</text>`;
@@ -617,8 +619,8 @@ function run(Q){
  $('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(copy.map(r=>r.map(c=>c??'').join('\t')).join('\n'));$('co').textContent='Copied. Paste it into Excel.'}catch{$('co').textContent='Your browser blocked copying.'}});heat();
  /* items: name, group, weight, inflation now, a month ago, change in the month, points now, points a month ago */
  const I=Q.items,row=(r,l)=>`<tr><td class="name">${esc(r[0])}</td><td class="g">${esc(r[1])}</td>${l.map(c=>`<td class="${neg(c[0],c[1])}">${c[2]?'<b>':''}${c[3]?sg(c[0],c[1]):n(c[0],c[1])}${c[2]?'</b>':''}</td>`).join('')}</tr>`,hd=a=>`<thead><tr><th class="name">Item</th><th class="g">Category</th>${a.map(x=>`<th>${x}</th>`).join('')}</tr></thead>`;
- $('ih').textContent=`What moved inflation in ${ml(m)}`;$('t1').innerHTML=hd(['Inflation, %','Points added'])+'<tbody>'+I.slice().sort((a,b)=>b[6]-a[6]).slice(0,12).map(r=>row(r,[[r[3],1],[r[6],2,1]])).join('')+'</tbody>';
- const D=I.filter(r=>r[7]!=null).sort((a,b)=>(b[6]-b[7])-(a[6]-a[7])),mvt=(id,A)=>$(id).innerHTML=hd([`${ms(p).slice(0,3)}, %`,`${ms(m).slice(0,3)}, %`,'Change in points'])+'<tbody>'+A.map(r=>row(r,[[r[4],1],[r[3],1],[r[6]-r[7],2,1,1]])).join('')+'</tbody>';mvt('t2',D.slice(0,5));mvt('t3',D.slice(-5).reverse());
+ $('ih').textContent=`What moved inflation in ${ml(m)}`;$('t1').innerHTML=hd(['Inflation, %','Points added'])+'<tbody>'+I.filter(r=>r[6]>0).sort((a,b)=>b[6]-a[6]).slice(0,12).map(r=>row(r,[[r[3],1],[r[6],2,1]])).join('')+'</tbody>';
+ const D=I.filter(r=>r[7]!=null).sort((a,b)=>(b[6]-b[7])-(a[6]-a[7])),mvt=(id,A)=>$(id).innerHTML=hd([`${ms(p).slice(0,3)}, %`,`${ms(m).slice(0,3)}, %`,'Change in points'])+'<tbody>'+A.map(r=>row(r,[[r[4],1],[r[3],1],[r[6]-r[7],2,1,1]])).join('')+'</tbody>';mvt('t2',D.filter(r=>r[6]>r[7]).slice(0,5));mvt('t3',D.filter(r=>r[6]<r[7]).slice(-5).reverse());
  /* real rate */
  const RP=Object.fromEntries(Q.repo),J=Q.long.filter(q=>RP[q[0]]!=null),rm=RP[m],y1=J.slice(-13)[0];$('rs').textContent=`The repo rate is ${n(rn)}%, ${n(Math.abs(rr))} points ${rr<0?'below':'above'} ${ml(m)}'s inflation.`+(rm!=null&&rm!==rn?` At the end of ${ml(m)} it was ${n(rm)}%.`:'')+(y1&&y1[0]===`${m.slice(0,4)-1}${m.slice(4)}`?` A year earlier the repo rate was ${n(Math.abs(RP[y1[0]]-y1[1]))} points ${RP[y1[0]]<y1[1]?'below':'above'} inflation.`:'');
  chart('c3',280,{d:2,tip})([{l:'Repo rate',c:'ink',p:J.map(q=>[TM(q[0]),RP[q[0]]])},{l:'CPI inflation',c:'red',p:J.map(q=>[TM(q[0]),q[1]])}]);
