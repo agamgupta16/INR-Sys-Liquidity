@@ -3,7 +3,8 @@
 Shows where India's banking system liquidity stands, from official RBI pages only: daily liquidity and operations, core liquidity, government cash, repos falling due, bond, T-bill and state loan auctions, OMOs, dollar swaps, buybacks, notes in circulation and liquidity announcements. Actual figures, except core liquidity and government cash between RBI's own dates, which are marked estimates. For education.
 A second tab shows FPI flows into Indian shares and debt, day by day since January 2024, from NSDL's FPI Monitor. `update_fpi.py` reads it in the same morning run and saves `site/fpi.json`; each day must add up to NSDL's own totals first.
 A third tab shows RBI's net short forward book: RBI's published month-ends, and an estimate for the weeks after the last one. `update_book.py` reads RBI's reserves template, turnover pages and weekly supplement, and the FPI figures already saved, in the same run and saves `site/book.json`. When RBI publishes a new month-end, the estimate restarts from it.
-It runs without Claude and without a laptop: GitHub runs `update.py`, `update_fpi.py` and `update_book.py` each morning, and the `site` folder is the website.
+A fourth tab shows banks' credit-deposit ratio and funding since January 2021: deposits, loans, government bonds, certificates of deposit, and rates on new loans and deposits. All figures are RBI's. `update_banks.py` reads RBI's weekly report (tables 4, 5 and 10), the monthly release on lending and deposit rates and RBI's release calendar, and saves `site/banks.json`. It opens RBI's pages only when something new is due.
+It runs without Claude and without a laptop: GitHub runs `update.py`, `update_fpi.py`, `update_book.py` and `update_banks.py` on the schedule below, and the `site` folder is the website.
 
 ## Set it up (once)
 1. Upload everything in this folder to the repository, including the hidden `.github` folder.
@@ -14,9 +15,10 @@ It runs without Claude and without a laptop: GitHub runs `update.py`, `update_fp
 GitHub Pages is free for a public repository and is not meant for paid or business sites. Move to other hosting before charging for this.
 
 ## After that
-- It runs three times a day: set for 9:07 AM, 10:07 AM and 6:07 PM IST. GitHub usually starts 40 to 60 minutes late.
+- It runs three times a day: set for 9:07 AM, 10:07 AM and 6:07 PM IST, and again at 8:07 PM on Fridays for RBI's weekly report. GitHub usually starts 40 to 60 minutes late.
 - When RBI publishes a core liquidity figure (for the 15th or month-end, about two weeks later), it replaces the estimate and later days are worked out again. Optical liquidity is shown after FERR, which is estimated for each full fortnight and worked out again when the next one ends.
 - Daily figures must add up to RBI's own total before they are saved. State loan and OMO results are checked against RBI's total where the page gives one. The last 15 days are re-read once a day to catch corrections.
+- Bank figures are saved only if loans divided by deposits matches the ratio RBI prints, the parts add up to the totals, and the change fits the last saved figure. If one report cannot be read, the next one fills the gap.
 - RBI sometimes refuses pages when asked too often. The updater then stops and the next run carries on.
 - If a page cannot be read, the last good figures stay, the page says so, the item is retried on every run, and the run is marked failed so GitHub notifies you. RBI changing a page layout is the likeliest cause, and `update.py` then needs a fix.
 - `state.json` remembers which releases were read. Do not delete it.

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-IN"><head><meta charset="utf-8">
 <title>INR liquidity tracker</title>
-<meta name="claude:search" content="Daily tracker of Indian banking system liquidity from Reserve Bank of India releases, with further tabs for FPI flows and the RBI forward book. The liquidity tab shows the latest surplus or deficit, RBI's operations, the foreign exchange risk reserve (FERR), core liquidity and government cash with marked daily estimates, auctions and a daily table. The FPI tab shows foreign money into Indian shares and debt by year, month and day, with pickers, charts and tables. The forward book tab shows RBI's net short dollar forwards and a weekly estimate. Black opening panels, white sections and one red accent. Also a money market dashboard or FII flows tracker.">
+<meta name="claude:search" content="Daily tracker of Indian banking system liquidity from Reserve Bank of India releases, with further tabs for FPI flows, the RBI forward book and bank funding. The liquidity tab shows the latest surplus or deficit, RBI's operations, the foreign exchange risk reserve (FERR), core liquidity and government cash with marked daily estimates, auctions and a daily table. The FPI tab shows foreign money into Indian shares and debt by year, month and day, with pickers, charts and tables. The forward book tab shows RBI's net short dollar forwards and a weekly estimate. Black opening panels, white sections and one red accent. Also a money market dashboard or FII flows tracker.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Where India's banking system liquidity stands, every day, from official RBI figures."><meta property="og:title" content="INR liquidity tracker"><meta property="og:description" content="Where India's banking system liquidity stands, every day, from official RBI figures.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111114'/%3E%3Cpath d='M5 11h7l5 12 4-5h6' fill='none' stroke='%23ff4d63' stroke-width='3.5'/%3E%3C/svg%3E">
@@ -76,8 +76,18 @@ header{border-top:1px solid #34343a}
 #tabs{overflow-x:auto}#tabs a{flex:none;white-space:nowrap}@media(max-width:600px){#tabs a{padding:0 13px;font-size:15px}}
 #tab-book h1{max-width:20ch}#tab-book .est td{color:var(--mute)}#tab-book td.b{font-weight:700}.key{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:14px;color:var(--mute);margin:0 0 8px}.key span::before{content:"";display:inline-block;width:22px;margin-right:8px;vertical-align:middle;border-top:3px solid #fff}.key .e::before{border-top:3px dashed var(--red)}
 #tab-book ol,#tab-book ul{padding-left:20px;max-width:70ch;margin:10px 0}#tab-book li{margin:7px 0}#tab-book dl.sign div{padding:11px 0;border-bottom:1px solid var(--line)!important}#tab-book dl.sign .sum{border-bottom:0!important}#tab-book dl.sign dt{flex:1 1 0;max-width:46ch}#tab-book dl.sign dt small{display:block;font-size:14px;line-height:1.4;color:var(--mute);margin-top:2px}#tab-book dl.sign .grp{border-top:2px solid var(--ink)!important;border-bottom:0!important;margin-top:16px;padding-bottom:2px;font-weight:700}#tab-book dl.sign .grp dd{font-weight:800}#tab-book dl.sign .in{padding-left:18px}#bw .gh th{text-align:center;color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:4px}#bw .gh th:first-child{border:0}#bw .g{border-left:1px solid var(--line)}#b3{border:2px solid var(--red);padding:10px 14px;color:var(--ink)}#bd .name,#bw .name{white-space:nowrap}
+
+/* Bank funding */
+#tab-banks{--soft:light-dark(#0b0b0b12,#ffffff1c)}#tab-banks header{--soft:#ffffff16}
+#tab-banks .chart{margin-top:8px}#tab-banks svg{touch-action:pan-y}#tab-banks .bar{align-items:center;margin:22px 0 4px}#tab-banks .key{margin:0}#tab-banks header .key .e::before{border-top-style:dashed}
+#tab-banks .seg{display:flex;gap:6px}#tab-banks .seg button{min-height:44px;padding:0 14px;font-size:14px;background:none;color:var(--mute);border:1px solid var(--line)}#tab-banks .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#tab-banks section .key span::before{border-top-color:var(--ink)}#tab-banks section .key .r::before{border-top-color:var(--red)}#tab-banks section .key .m::before{border-top-color:var(--mute)}
+#tab-banks .tip{z-index:2}#tab-banks .tip span{display:flex;gap:16px}#tab-banks .tip em{font-style:normal;font-weight:700;margin-left:auto;font-variant-numeric:tabular-nums}
+.fl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) 66px 66px;gap:12px;align-items:center;min-height:46px;border-bottom:1px solid var(--line)}.fl b,.fl u{text-align:right;text-decoration:none;font-variant-numeric:tabular-nums}.fl u,.fl.h{color:var(--mute)}.fl.h{font-size:14px;min-height:34px;border-bottom:2px solid var(--ink)}.fl.h b{font-weight:600}.fl div{position:relative;height:16px}.fl div i{position:absolute;top:0;height:16px;background:var(--ink)}.fl div i.n{background:var(--red)}.fl div::before{content:"";position:absolute;left:var(--z);top:-6px;bottom:-6px;width:1px;background:var(--mute)}.fl b.neg,.fl u.neg{color:var(--red)}.fl.sum{border-top:2px solid var(--ink);border-bottom:0;font-weight:800}.fl.sum div,.fl.h div{visibility:hidden}.fl small{display:block;color:var(--mute);font-size:13px;line-height:1.35;font-weight:400}
+@media(max-width:600px){.fl{grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr) 52px 52px;gap:8px;font-size:15px}#tab-banks .seg button{padding:0 11px}}
+#bf-t .name,#bf-ct .name{white-space:nowrap}#bf-t a{color:inherit}
 </style></head><body>
-<nav id="tabs" aria-label="Trackers"><a href="#inr">INR liquidity</a><a href="#fpi">FPI flows</a><a href="#book">RBI forward book</a></nav>
+<nav id="tabs" aria-label="Trackers"><a href="#inr">INR liquidity</a><a href="#fpi">FPI flows</a><a href="#book">RBI forward book</a><a href="#banks">Bank funding</a></nav>
 <div id="tab-inr">
 <header>
 <p id="stamp"><span>INR liquidity tracker</span><span id="s1">Loading RBI data</span><span id="s2"></span></p>
@@ -176,6 +186,41 @@ header{border-top:1px solid #34343a}
 <p>The page checks RBI every morning. RBI publishes the forward book at the end of the following month, turnover once a month and reserves every Friday. When a new month-end figure is out, it replaces the estimate, and the later weeks are worked out again from it.</p>
 <p>For education only. This is an independent page, not published or endorsed by RBI or NSDL, and not investment advice.</p></footer>
 </div>
+<div id="tab-banks" hidden>
+<header>
+<p class="stamp"><span>Bank funding tracker</span><span id="bf-on">Loading RBI data</span><span id="bf-next"></span><span id="bf-upd"></span></p>
+<p class="note" id="bf-warn" role="status" hidden></p>
+<h1 id="bf-h">Banks' credit-deposit ratio</h1><p class="lede" id="bf-l"></p>
+<div class="kpi" id="bf-k"></div>
+<div class="bar"><p class="key"><span>Credit-deposit ratio, %</span></p><div class="seg" id="bf-r" role="group" aria-label="Period"><button type="button" data-m="6">6 months</button><button type="button" data-m="12">1 year</button><button type="button" data-m="36">3 years</button><button type="button" data-m="0" aria-pressed="true">All</button></div></div>
+<div class="chart"><svg id="bf-c1" height="360" role="img" tabindex="0" aria-label="Credit-deposit ratio"></svg><div class="tip"></div></div>
+<p class="note" id="bf-n1"></p>
+</header>
+<section><h2>Where banks' money came from, and where it went</h2>
+<div class="pick"><div class="seg" id="bf-p" role="group" aria-label="Period"><button type="button" data-p="y" aria-pressed="true">Last 12 months</button><button type="button" data-p="f">Last fortnight</button></div></div>
+<p id="bf-fs"></p>
+<div class="two"><div><p class="sub">Money in</p><div id="bf-in"></div></div><div><p class="sub">Money out</p><div id="bf-out"></div></div></div>
+<p class="note">₹ lakh crore. "Everything else" is what RBI's table leaves out, such as banks' own capital, money parked overnight with RBI and company bonds.</p></section>
+<section><h2>Growth gap and short-term rates</h2><p id="bf-gs"></p>
+<div class="two"><div><p class="sub">Loan and deposit growth</p><p class="key"><span class="r">Loans</span><span>Deposits</span></p><div class="chart"><svg id="bf-c2" height="280" role="img" tabindex="0" aria-label="Loan and deposit growth"></svg><div class="tip"></div></div><p class="note">Change over 12 months, %. The HDFC merger of July 2023 is left out until the year-ago figure includes it too.</p></div>
+<div><p class="sub">1-year T-bill yield above the repo rate</p><p class="key"><span class="r">Basis points</span></p><div class="chart"><svg id="bf-c6" height="280" role="img" tabindex="0" aria-label="1-year T-bill yield above repo"></svg><div class="tip"></div></div><p class="note">Yield at RBI's T-bill auction, less the repo rate. Expected rate moves also drive it.</p></div></div>
+<p id="bf-g2"></p>
+<div class="scroll"><table id="bf-gt"><thead><tr><th class="name">Loan growth less deposit growth</th><th>Average T-bill yield above repo</th><th>Reports since 2021</th></tr></thead><tbody></tbody></table></div></section>
+<section class="two"><div><h2>Government bonds held by banks</h2><p id="bf-bs"></p><p class="key"><span>Added over 12 months</span></p><div class="chart"><svg id="bf-c3" height="280" role="img" tabindex="0" aria-label="Government bonds added by banks over 12 months"></svg><div class="tip"></div></div><p class="note">₹ lakh crore. Central bonds, state loans and T-bills together, as RBI reports them.</p></div>
+<div><h2>What banks pay and charge</h2><p id="bf-rs"></p><p class="key"><span class="r">New loans</span><span>New term deposits</span><span class="m">Repo rate</span></p><div class="chart"><svg id="bf-c5" height="280" role="img" tabindex="0" aria-label="Rates on new loans and new deposits"></svg><div class="tip"></div></div><p class="note">Average rates, %, monthly. RBI's highlights give new deposit rates from February 2023.</p></div></section>
+<section class="two"><div><h2>Certificates of deposit</h2><p id="bf-cs"></p><p class="key"><span>Outstanding</span></p><div class="chart"><svg id="bf-c4" height="280" role="img" tabindex="0" aria-label="Certificates of deposit outstanding"></svg><div class="tip"></div></div><p class="note">₹ lakh crore. Short-term borrowing by banks from mutual funds, companies and other banks.</p></div>
+<div><h2>New certificates and rates paid</h2><div class="scroll"><table id="bf-ct"><thead><tr><th class="name">Fortnight to</th><th>Rates paid, %</th><th>Sold</th><th>Matured</th><th>Outstanding</th></tr></thead><tbody></tbody></table></div><p class="note">₹ crore. "Matured" is the last total plus what was sold, less the new total. RBI publishes only the lowest and highest rate.</p></div></section>
+<section><h2>Fortnight by fortnight</h2><div class="pick"><label>Year<select id="bf-y"></select></label><button type="button" id="bf-cp">Copy table for Excel</button><small id="bf-co" role="status"></small></div><div class="scroll"><table id="bf-t"><thead><tr><th class="name">Date</th><th>Ratio, %</th><th>Deposits</th><th>Loans</th><th>Bonds</th><th>Change in deposits</th><th>Change in loans</th><th>Change in bonds</th><th>Deposit growth, %</th><th>Loan growth, %</th></tr></thead><tbody></tbody></table></div><p class="note">₹ lakh crore. Changes are over the fortnight, growth over 12 months. Each date links to RBI's page.</p></section>
+<section><h2>Method</h2>
+<details><summary>Why the ratio jumps on some dates</summary><p>Since December 2025 RBI reports on the 15th and the last day of each month. The 15th of March, June, September and December is also a tax payment date. Deposits fall as tax is paid. Banks' "other liabilities" usually jump on the same dates, which suggests the money waits there until it reaches the government. Deposits also rise at month-ends, most of all on 31 March. Comparing a date with the same date a year earlier avoids both effects.</p></details>
+<details><summary>The HDFC merger</summary><p>HDFC Ltd's loans moved into HDFC Bank on 1 July 2023. That added about ₹7.2 lakh crore of loans but only ₹1.5 lakh crore of deposits, and lifted the ratio by about 3 points at first. Ratios from July 2023 include it.</p></details>
+<details><summary>Checks before a figure is saved</summary><p>Loans divided by deposits must match the ratio RBI prints in a separate table. The parts must add up to the totals. The change RBI prints must match the change from the last saved figure, or the older figure is updated to RBI's revised one. If a check fails, the page keeps the last good figures and says so.</p></details></section>
+<section><h2>Terms</h2><div class="two"><div><p><b>Credit-deposit ratio:</b> bank loans divided by deposits.</p><p><b>Basis point (bp):</b> one hundredth of a percentage point.</p></div><div><p><b>Certificate of deposit:</b> a tradable deposit that banks sell to large investors, usually for up to a year.</p><p><b>MCLR:</b> the lowest rate, based on their own cost of funds, at which banks lend on many loans.</p></div></div></section>
+<footer style="padding-bottom:48px"><h2>Source and use</h2>
+<p>Source: Reserve Bank of India: Weekly Statistical Supplement (bank business, certificates of deposit, policy rates) and the monthly release on lending and deposit rates.</p>
+<p>RBI publishes bank figures twice a month on a Friday, about 8 to 18 days after the date, and loan and deposit rates at the end of each month. RBI often revises the last figure, and this page then replaces it.</p>
+<p>For education only. This is an independent page, not published or endorsed by RBI, and not investment advice.</p></footer>
+</div>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -257,7 +302,7 @@ const sum=(a,k)=>a.reduce((t,r)=>t+(r[k]||0),0),tot=(r,ks=K)=>ks.reduce((t,k)=>t
 const n=(v,d=2)=>{if(v==null)return'–';const s=(Math.abs(v)/1e3).toFixed(d);return(v<0&&+s?'−':'')+s},sg=(v,d=2)=>{const s=n(v,d);return v>0&&+s?'+'+s:s},usd=v=>`$${(Math.abs(v)/1e3).toFixed(1)}\u00a0bn`,kp=(v,d=1)=>{const s=sg(v,d);return /^[+−]/.test(s)?s[0]+'$'+s.slice(1)+'\u00a0bn':'$'+s+'\u00a0bn'},neg=(v,d=2)=>v<0&&+(Math.abs(v)/1e3).toFixed(d)?'neg':'';
 const dt=s=>new Date(s+'T00:00:00'),dl=s=>`${dt(s).getDate()} ${MS[dt(s).getMonth()]}`;
 /* tabs */
-const show=()=>{const TB={'#inr':['tab-inr','INR liquidity tracker'],'#fpi':['tab-fpi','FPI flows tracker'],'#book':['tab-book','RBI forward book tracker']},h=TB[location.hash]?location.hash:'#inr',was=$(TB[h][0]).hidden;Object.keys(TB).forEach(k=>$(TB[k][0]).hidden=k!==h);document.querySelectorAll('#tabs a').forEach(a=>a.hash===h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));document.title=TB[h][1];if(was)scrollTo({top:0,behavior:'instant'})};
+const show=()=>{const TB={'#inr':['tab-inr','INR liquidity tracker'],'#fpi':['tab-fpi','FPI flows tracker'],'#book':['tab-book','RBI forward book tracker'],'#banks':['tab-banks','Bank funding tracker']},h=TB[location.hash]?location.hash:'#inr',was=$(TB[h][0]).hidden;Object.keys(TB).forEach(k=>$(TB[k][0]).hidden=k!==h);document.querySelectorAll('#tabs a').forEach(a=>a.hash===h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));document.title=TB[h][1];const c=document.querySelector('#tabs [aria-current]'),t=c.parentNode,l=c.offsetLeft-t.offsetLeft;if(l<t.scrollLeft||l+c.offsetWidth>t.scrollLeft+t.clientWidth)t.scrollLeft=l-16;if(was)scrollTo({top:0,behavior:'instant'})};
 addEventListener('hashchange',show);show();
 function run(T){
  const M=T.months,years=[...new Set(M.map(r=>r.m.slice(0,4)))],last=M[M.length-1].m,on=new Set(K);let Y=last.slice(0,4),mo='',view='bar',P=[],hot=-1,geo=null;
@@ -388,6 +433,78 @@ function run(T){
  new ResizeObserver(()=>{off();draw()}).observe(g);
 }
 fetch('book.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(run).catch(e=>{console.error(e);$('b1').textContent='The forward book data did not load. Reload the page to try again.'});
+}
+</script><script>
+{
+/* Bank funding */
+const $=i=>document.getElementById('bf-'+i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ML='January February March April May June July August September October November December'.split(' '),MS=ML.map(m=>m.slice(0,3));
+const T0=s=>+new Date(s+'T00:00:00'),D=s=>new Date(s+'T00:00:00'),dl=s=>`${D(s).getDate()} ${MS[D(s).getMonth()]}`,dy=s=>`${dl(s)} ${s.slice(0,4)}`,dL=s=>`${D(s).getDate()} ${ML[D(s).getMonth()]}`;
+const n=(v,d=1)=>{if(v==null||Number.isNaN(v))return'–';const s=Math.abs(v).toFixed(d);return(v<0&&+s?'−':'')+s},sg=(v,d=1)=>{const s=n(v,d);return v>0&&+s?'+'+s:s},neg=(v,d=1)=>v<0&&+Math.abs(v).toFixed(d)?'neg':'';
+const L=1e5,lc=(v,d=1)=>`₹${n(v/L,d)}\u00a0lakh crore`,cr=v=>'₹'+Math.round(Math.abs(v)).toLocaleString('en-IN')+'\u00a0crore';
+/* one line chart, used by every chart on the tab */
+function chart(id,H,opt){
+ const g=$(id),tip=g.parentNode.querySelector('.tip');let S=[],M=[],x,y,W=0,hot=-1,all=[];
+ const css=c=>`var(--${c})`;
+ function draw(){W=g.clientWidth;if(!W||!S.length)return;
+  const pts=S.flatMap(s=>s.p),Lf=opt.left||34,Rt=opt.right||52,Tp=18,Bt=26,a=Math.min(...pts.map(p=>p[0])),b=Math.max(...pts.map(p=>p[0]));
+  let hi=Math.max(...pts.map(p=>p[1])),lo=Math.min(...pts.map(p=>p[1]));if(opt.zero)lo=Math.min(0,lo);const rg=hi-lo||1,q=10**Math.floor(Math.log10(rg/4)),st=[1,2,2.5,5,10].map(k=>k*q).find(k=>rg/k<=5.2),dg=st<1&&st!==.5?2:st%1?1:0;hi=Math.ceil(hi/st-1e-9)*st;lo=Math.floor(lo/st+1e-9)*st;
+  x=t=>Lf+(t-a)/(b-a||1)*(W-Lf-Rt);y=v=>Tp+(hi-v)/(hi-lo)*(H-Tp-Bt);let s='';
+  for(let i=0;i<=Math.round((hi-lo)/st);i++){const v=lo+i*st;s+=`<line x1="${Lf}" x2="${W-Rt}" y1="${y(v)}" y2="${y(v)}" stroke="${Math.abs(v)<1e-9&&opt.zero?css('mute'):css('line')}"/><text x="0" y="${y(v)+4}">${n(v,dg)}</text>`}
+  const mo=(b-a)/2629800000,A=new Date(a),B=new Date(b),step=mo>30?12:mo>14?6:mo>7?2:1,gap=W<600?44:54;let px=-99;
+  for(let d=new Date(A.getFullYear(),step===12?0:A.getMonth(),1);d<=B;d=new Date(d.getFullYear(),d.getMonth()+(step===12?12:1),1)){if(+d<a-864e5*3||(step!==12&&d.getMonth()%step))continue;const c=x(Math.max(a,+d));if(c-px<gap||c>W-Rt+4)continue;const e=c<Lf+14;s+=`<text x="${c}" y="${H-6}" text-anchor="${e?'start':'middle'}">${step===12?d.getFullYear():MS[d.getMonth()]+' '+String(d.getFullYear()).slice(2)}</text>`;px=c+(e?16:0)}
+  M.filter(m=>m.t>a&&m.t<b).forEach((m,i)=>{const c=x(m.t),r=c>W*.6;s+=`<line x1="${c}" x2="${c}" y1="${Tp}" y2="${H-Bt}" stroke="${css('mute')}" stroke-dasharray="2 4"/><text x="${c+(r?-6:6)}" y="${H-Bt-10-i*18}" text-anchor="${r?'end':'start'}">${esc(m.l)}</text>`});
+  const ends=[];S.forEach(z=>{const P=z.p.map((p,i)=>(i?'L':'M')+x(p[0]).toFixed(1)+' '+y(p[1]).toFixed(1)).join('');if(z.area)s+=`<path d="${P}L${x(z.p[z.p.length-1][0])} ${y(lo)}L${x(z.p[0][0])} ${y(lo)}Z" fill="${z.area}"/>`;s+=`<path d="${P}" fill="none" stroke="${css(z.c)}" stroke-width="3" stroke-linejoin="round" ${z.dash?'stroke-dasharray="7 5"':''}/>`;const e=z.p[z.p.length-1];s+=`<circle cx="${x(e[0])}" cy="${y(e[1])}" r="5" fill="${css(z.c)}" stroke="${css('bg')}" stroke-width="2"/>`;if(!z.quiet)ends.push({q:y(e[1])+5,v:e[1],xx:x(e[0]),d:z.d??opt.d??1})});
+  ends.sort((p,q)=>p.q-q.q).forEach((e,i)=>{if(i&&e.q-ends[i-1].q<16)e.q=ends[i-1].q+16});ends.forEach(e=>s+=`<text x="${e.xx+10}" y="${e.q}" style="fill:var(--ink);font-weight:700">${n(e.v,e.d)}</text>`);
+  s+=`<line class="hv" y1="${Tp}" y2="${H-Bt}" stroke="${css('mute')}" visibility="hidden"/>`;g.setAttribute('viewBox',`0 0 ${W} ${H}`);g.innerHTML=s;all=[...new Set(pts.map(p=>p[0]))].sort((p,q)=>p-q)}
+ const at=i=>{if(!all.length)return;hot=Math.max(0,Math.min(all.length-1,i));const t=all[hot],c=x(t),h=g.querySelector('.hv');h.setAttribute('x1',c);h.setAttribute('x2',c);h.setAttribute('visibility','visible');tip.innerHTML=opt.tip(t,S.map(z=>[z.l,z.p.find(p=>p[0]===t)?.[1]]).filter(p=>p[1]!=null));tip.style.display='block';tip.style.left=Math.max(0,Math.min(W-tip.offsetWidth,c+(c>W/2?-tip.offsetWidth-12:12)))+'px';tip.style.top='18px'},off=()=>{hot=-1;tip.style.display='none';g.querySelector('.hv')?.setAttribute('visibility','hidden')};
+ const mv=e=>{if(!all.length)return;const c=e.clientX-g.getBoundingClientRect().left;at(all.reduce((b,t,i)=>Math.abs(x(t)-c)<Math.abs(x(all[b])-c)?i:b,0))};
+ g.addEventListener('pointermove',mv);g.addEventListener('pointerdown',mv);g.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')off()});g.addEventListener('blur',off);g.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();at(hot<0?all.length-1:hot+(e.key==='ArrowRight'?1:-1))}});
+ const ro=new ResizeObserver(()=>{off();draw()});ro.observe(g);
+ return(s,m)=>{S=s.filter(z=>z.p.length);M=m||[];off();draw()}}
+function run(Q){
+ const R=Q.rows.map(r=>({d:r[0],pub:r[1],id:r[2],dep:r[3],cr:r[4],inv:r[5],fd:r[6],fc:r[7],fi:r[8],gd:r[9],gc:r[10],gi:r[11],yd:r[12],yc:r[13],yi:r[14],tb:r[15]==null||r[16]==null?null:Math.round((r[15]-r[16])*100),r:r[4]/r[3]*100})),z=R[R.length-1],N=Q.now;
+ const u=new Date(Q.updated),top=R.reduce((q,r)=>r.r>=q.r?r:q),tax=/-(03|06|09|12)-15$/.test(z.d),r2=v=>Math.round(v*100)/100,pr=r2((z.cr-z.fc)/(z.dep-z.fd)*100);
+ $('on').innerHTML=`Latest RBI figures <b>${dy(z.d)}</b>`;$('next').innerHTML=Q.next?`${Date.now()>T0(Q.next.on)+1296e5?'Was due':Q.next.about?'Next due about':'Next due'} <b>${dl(Q.next.on)}</b>`:'';$('upd').innerHTML=`Last checked <b>${esc(new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}).format(u))} IST</b>`;
+ $('warn').textContent=(Date.now()-u)/36e5>30?'This page has not been refreshed for more than a day. RBI may have published newer figures.':Q.issues?'The last update could not read every RBI page. The figures shown are the last ones that passed the checks.':'';$('warn').hidden=!$('warn').textContent;
+ $('h').textContent=`Banks have lent ₹${z.r.toFixed(2)} for every ₹100 of deposits`;
+ $('l').textContent=`That is RBI's credit-deposit ratio for ${dL(z.d)} ${z.d.slice(0,4)}${top===z?', the highest in this record, which starts in January 2021.':`. The highest in this record, which starts in January 2021, was ${n(top.r,2)} on ${dL(top.d)} ${top.d.slice(0,4)}.`}`;
+ const C=Q.cds,c=C[C.length-1],cp=C[C.length-2];
+ $('k').innerHTML=[['Credit-deposit ratio',n(z.r,2)+'%',`${sg(r2(z.r)-pr,2)} in a fortnight, ${sg(r2(z.r)-N.ya,2)} in a year`],['Loan growth less deposit growth',`${n(z.gc-z.gd)}\u00a0points`,`${n(z.gc)}% against ${n(z.gd)}%, 12 months`],['Government bonds held',n(z.inv/z.dep*100)+'%',`Of deposits. ${lc(Math.abs(N.y.inv))} ${N.y.inv<0?'less':'added'} in 12 months`],['Certificates of deposit',`₹${n(c[1]/L,2)}\u00a0lakh\u00a0cr`,`Rates up to ${n(c[4],2)}%`]].map(k=>`<div><span>${k[0]}</span><b>${k[1]}</b><span>${k[2]}</span></div>`).join('');
+ $('n1').textContent=tax?`${dL(z.d)} is a tax payment date. Money leaves deposits to pay it, so the ratio usually jumps on this date. Compare it with the same date a year ago (${n(N.ya,2)}%).`:/-03-31$/.test(z.d)?'Deposits and loans both jump at the end of March as banks close their books. Compare it with the same date a year ago.':'Deposits are usually higher at month-ends than in mid-month, so compare a date with the same date a year ago.';
+ /* ratio */
+ const byT=Object.fromEntries(R.map(r=>[T0(r.d),r])),c1=chart('c1',360,{d:2,right:56,tip:(t,v)=>{const r=byT[t];return`<b>${dy(r.d)}</b>${v.map(q=>`<span>${q[0]}<em>${n(q[1],2)}%</em></span>`).join('')}<span>Loans<em>₹${n(r.cr/L)} lakh cr</em></span><span>Deposits<em>₹${n(r.dep/L)} lakh cr</em></span>`}});
+ const show=m=>{const from=m?+new Date(D(z.d).getFullYear(),D(z.d).getMonth()-m,D(z.d).getDate()-3):0,V=R.filter(r=>T0(r.d)>=from);c1([{l:"RBI's ratio",c:'ink',area:'var(--soft)',p:V.map(r=>[T0(r.d),r.r])}],[{t:T0('2023-07-01'),l:'HDFC merger'}]);[...$('r').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===m))};
+ $('r').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.m)});show(0);
+ /* money in, money out */
+ const IN=[['dep','Deposits'],['rbi','Borrowed from RBI'],['bor','Other borrowings'],['oth','Other liabilities','Interest due, bills, and tax money on its way to the government'],['els','Everything else']],OUT=[['cr','Loans'],['inv','Government bonds'],['cash','Cash and balances with RBI']],none={};
+ const money=k=>{const a=N[k],b=N[k+'p']||none,V=[...IN,...OUT].map(i=>a[i[0]]),mx=Math.max(0,...V),mn=Math.min(0,...V),zz=-mn/(mx-mn)*100,tot=(o,s)=>o===none?null:s.reduce((q,i)=>q+o[i[0]],0),d=k==='f'?2:1,lab=k==='f'?dl(N.pd)+' '+N.pd.slice(0,4):'Year before';
+  const row=i=>{const v=a[i[0]],w=Math.abs(v)/(mx-mn)*100;return`<div class="fl"><span>${i[1]}${i[2]?`<small>${i[2]}</small>`:''}</span><div style="--z:${zz}%"><i class="${v<0?'n':''}" style="width:${w}%;left:${v<0?zz-w:zz}%"></i></div><b class="${neg(v/L,d)}">${n(v/L,d)}</b><u class="${neg(b[i[0]]/L,d)}">${n(b[i[0]]/L,d)}</u></div>`},box=(id,s)=>$(id).innerHTML=`<div class="fl h"><span></span><div></div><b>Now</b><u>${lab}</u></div>`+s.map(row).join('')+`<div class="fl sum"><span>Total</span><div></div><b>${n(tot(a,s)/L,d)}</b><u>${n(tot(b,s)/L,d)}</u></div>`;box('in',IN);box('out',OUT);
+  const O=tot(a,OUT),O2=tot(b,OUT);$('fs').textContent=k==='y'?`Loans, bonds and cash took ${lc(O)} in 12 months. New deposits covered ${Math.round(a.dep/O*100)}% of that, against ${Math.round(b.dep/O2*100)}% in the year before.`:`In the fortnight to ${dL(z.d)}, deposits ${a.dep<0?'fell':'rose'} by ${lc(Math.abs(a.dep),2)} while loans ${a.cr<0?'fell':'rose'} by ${lc(Math.abs(a.cr),2)}.`;[...$('p').children].forEach(q=>q.setAttribute('aria-pressed',q.dataset.p===k))};
+ $('p').addEventListener('click',e=>{const b=e.target.closest('button');if(b)money(b.dataset.p)});money('y');
+ /* growth and bonds */
+ const gap=z.gc-z.gd;$('gs').textContent=`Loans grew ${n(z.gc)}% in 12 months and deposits ${n(z.gd)}%, ${Math.abs(gap)<.05?'the same pace':gap>0?`a gap of ${n(gap)} points`:`so deposits grew ${n(-gap)} points faster`}.`;
+ const G=[['Deposits grew faster',-99,0],['0 to 3 points',0,3],['3 to 6 points',3,6],['Over 6 points',6,99]],gp=r=>Math.round((r.gc-r.gd)*10)/10;const avs=[];$('gt').tBodies[0].innerHTML=G.map(g=>{const V=R.filter(r=>r.tb!=null&&gp(r)>=g[1]&&gp(r)<g[2]),m=V.reduce((q,r)=>q+r.tb,0)/V.length;if(V.length)avs.push(m);const me_=gp(z)>=g[1]&&gp(z)<g[2];return V.length?`<tr><td class="name">${g[0]}${me_?' <b>(now)</b>':''}</td><td class="${neg(m,0)}"><b>${n(m,0)} bp</b></td><td>${V.length}</td></tr>`:''}).join('');
+ $('g2').textContent=avs.every((m,i)=>!i||m>avs[i-1])?'Since 2021, the faster loans grew than deposits, the higher the 1-year T-bill yield stood above the repo rate on average.':'Average since 2021, by how much faster loans grew than deposits.';
+ chart('c6',280,{zero:1,d:0,tip:(t,v)=>{const r=byT[t];return`<b>${dy(r.d)}</b><span>T-bill above repo<em>${n(v[0][1],0)} bp</em></span><span>Growth gap<em>${n(r.gc-r.gd)} points</em></span>`}})([{l:'Spread',c:'red',p:R.filter(r=>r.tb!=null).map(r=>[T0(r.d),r.tb])}]);
+ chart('c2',280,{tip:(t,v)=>`<b>${dy(byT[t].d)}</b>`+v.map(q=>`<span>${q[0]}<em>${n(q[1])}%</em></span>`).join('')})([{l:'Loans',c:'red',p:R.map(r=>[T0(r.d),r.gc])},{l:'Deposits',c:'ink',p:R.map(r=>[T0(r.d),r.gd])}]);
+ const ya=(z.inv-z.yi)/(z.dep-z.yd)*100;$('bs').textContent=`Banks hold ${lc(z.inv)} of government bonds, equal to ${n(z.inv/z.dep*100)}% of deposits, against ${n(ya)}% a year ago. The total ${N.y.inv<0?'fell':'rose'} by ${lc(Math.abs(N.y.inv))} in 12 months, and ${N.yp.inv<0?'fell':'rose'} by ${lc(Math.abs(N.yp.inv))} in the 12 months before that.`;
+ chart('c3',280,{zero:1,tip:(t,v)=>{const r=byT[t];return`<b>${dy(r.d)}</b><span>Added over 12 months<em>${n(v[0][1])}</em></span><span>Held<em>₹${n(r.inv/L)} lakh cr</em></span><span>Share of deposits<em>${n(r.inv/r.dep*100)}%</em></span>`}})([{l:'Added',c:'ink',area:'var(--soft)',p:R.map(r=>[T0(r.d),r.yi/L])}]);
+ /* certificates of deposit */
+ const mat=C.map((q,i)=>i&&(T0(q[0])-T0(C[i-1][0]))/864e5<20?C[i-1][1]+q[2]-q[1]:null),mz=mat[mat.length-1],ch=c[1]-cp[1];
+ $('cs').textContent=`Banks sold ${cr(c[2])} of new certificates in the fortnight to ${dL(c[0])}, while ${cr(mz)} matured. The total ${ch<0?'fell':ch>0?'rose':'stayed'} ${ch?'to':'at'} ${lc(c[1],2)}.`;
+ const cT=Object.fromEntries(C.map((q,i)=>[T0(q[0]),[q,mat[i]]]));chart('c4',280,{zero:1,d:2,tip:(t,v)=>{const[q,m]=cT[t];return`<b>${dy(q[0])}</b><span>Outstanding<em>${n(q[1]/L,2)}</em></span><span>Sold in the fortnight<em>${n(q[2]/L,2)}</em></span><span>Rates paid<em>${n(q[3],2)} to ${n(q[4],2)}%</em></span>`}})([{l:'Outstanding',c:'ink',area:'var(--soft)',p:C.map(q=>[T0(q[0]),q[1]/L])}]);
+ const f0=v=>v==null?'–':Math.round(v).toLocaleString('en-IN');$('ct').tBodies[0].innerHTML=C.map((q,i)=>`<tr><td class="name">${dl(q[0])}</td><td>${n(q[3],2)}–${n(q[4],2)}</td><td>${f0(q[2])}</td><td>${f0(mat[i])}</td><td>${f0(q[1])}</td></tr>`).slice(-8).reverse().join('');
+ /* rates */
+ const M=Q.rates,m=M[M.length-1],mk=Object.keys(Q.mc).sort().pop(),me=s=>+new Date(+s.slice(0,4),+s.slice(5,7),0),mn=s=>`${ML[+s.slice(5,7)-1]} ${s.slice(0,4)}`,mT=Object.fromEntries(M.map(q=>[me(q.m),q]));
+ $('rs').textContent=`In ${mn(m.m)} banks charged ${n(m.nl,2)}% on new loans and paid ${n(m.nd,2)}% on new term deposits, on average. The 1-year MCLR of the middle bank was ${n(Q.mc[mk],2)}% in ${mn(mk)}.`;
+ chart('c5',280,{d:2,tip:(t,v)=>`<b>${mn(mT[t].m)}</b>`+v.map(q=>`<span>${q[0]}<em>${n(q[1],2)}%</em></span>`).join('')})([{l:'New loans',c:'red',p:M.map(q=>[me(q.m),q.nl])},{l:'New term deposits',c:'ink',p:M.filter(q=>q.nd!=null).map(q=>[me(q.m),q.nd])},{l:'Repo rate',c:'mute',p:M.filter(q=>q.repo!=null).map(q=>[me(q.m),q.repo])}]);
+ /* table */
+ const Y=[...new Set(R.map(r=>r.d.slice(0,4)))].reverse();$('y').innerHTML=Y.map(q=>`<option>${q}</option>`).join('');let copy=[];
+ const table=()=>{const V=R.filter(r=>r.d.startsWith($('y').value)).reverse();copy=[['Date','Credit-deposit ratio %','Deposits (Rs crore)','Loans','Government bonds','Change in deposits','Change in loans','Change in bonds','Deposit growth %','Loan growth %','Published'],...V.map(r=>[r.d,r.r.toFixed(2),r.dep,r.cr,r.inv,r.fd,r.fc,r.fi,r.gd,r.gc,r.pub])];$('t').tBodies[0].innerHTML=V.map(r=>`<tr><td class="name"><a href="https://www.rbi.org.in/Scripts/WSSView.aspx?Id=${encodeURIComponent(r.id)}">${dl(r.d)}</a></td><td><b>${n(r.r,2)}</b></td><td>${n(r.dep/L)}</td><td>${n(r.cr/L)}</td><td>${n(r.inv/L)}</td>${[r.fd,r.fc,r.fi].map(v=>`<td class="${neg(v/L,2)}">${sg(v/L,2)}</td>`).join('')}<td>${n(r.gd)}</td><td>${n(r.gc)}</td></tr>`).join('');$('co').textContent=''};
+ $('y').addEventListener('change',table);table();$('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(copy.map(r=>r.join('\t')).join('\n'));$('co').textContent='Copied. Paste into Excel.'}catch{$('co').textContent='Copying is blocked here. Select the table and copy it.'}});
+}
+fetch('banks.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(run).catch(e=>{console.error(e);$('on').textContent='The bank data did not load. Reload the page to try again.'});
 }
 </script>
 </body></html>
