@@ -1,0 +1,13 @@
+name: MoSPI test
+on: { push: { branches: [mospi-test] } }
+permissions: { contents: read }
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 t/probe.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: cpi, path: out }
