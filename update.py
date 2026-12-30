@@ -327,28 +327,6 @@ def estimate(T,rate=None,upto=None):
         d+=D1; core[d]=known[d] if d in known else core[d-D1]-(crr_on(d)-crr_on(d-D1))-cur[d]+ops[d]+other.get(d,0)
     rows=[dict(d=str(d),core=round(core[d]),gov=round(core[d]-days[d]['sys']),k='rbi' if d in known else 'mid' if d<K[-1] else 'est') for d in sorted(days)]
     p=K[-1]; return dict(rows=rows,last=str(p),steps=dict(start=known[p],crr=-(crr_on(last)-crr_on(p)),notes=-tot(cur,p,last),ops=tot(ops,p,last),other=run*len(wd(p,last)),end=core[last]),pace=round(run),notes_to=str(N[-1][0]),known=[str(k) for k in K],missing=missing)
-def half(d):
-    """first and last day of the CRR fortnight that d falls in: 1st to 15th, 16th to month-end"""
-    if d.day<16: return d.replace(day=1),d.replace(day=15)
-    return d.replace(day=16),(d.replace(day=28)+D1*4).replace(day=1)-D1
-CUSHION=1925      # average cash above CRR in three full fortnights before the reserve began: 1,871, 1,859 and 2,044
-def locked(T):
-    """FERR (Foreign Exchange Risk Reserve): cash banks must keep with RBI every day on top of CRR. RBI does not publish the total.
-    On one day, cash above CRR = FERR + cushion + CRR money held early or late. Over a full fortnight the last part averages out, so
-    FERR = fortnight average of (cash - CRR requirement) - cushion. An unfinished fortnight keeps the last finished one's figure.
-    It cannot exceed the lowest day's cash minus the daily CRR minimum (99% of the requirement, 90% since 1 December 2026)."""
-    days={dt.date.fromisoformat(x['d']):x for x in T['days']}; rows=[dict(x) for x in T['ferr_base']]; newmin=min((dt.date.fromisoformat(n['d']) for n in T['news'] if re.search('Daily Minimum Cash Reserve',n['t']) and n['d']>'2026-12-01'),default=None); a=min(days); last=max(days)
-    while a<=last:
-        a,b=half(a); D=[a+D1*i for i in range((b-a).days+1)]
-        if all(d in days for d in D):
-            ex=sum(days[d]['cash']-days[d]['crr'] for d in D)/len(D); cap=min(days[d]['cash']-(.99 if d<dt.date(2026,12,1) else .90)*days[d]['crr'] for d in D) if not newmin or b<newmin else ex      # RBI changed the daily minimum again: do without this limit
-            rows.append(dict(a=str(a),b=str(b),n=len(D),ex=round(ex),cap=round(cap),ferr=round(max(0,min(ex-CUSHION,cap)))))
-        a=b+D1
-    out={}
-    for d in sorted(days):
-        k=[x for x in rows if x['b']<=str(half(d)[1])]; out[str(d)]=k[-1]['ferr']
-    rule=[n for n in T['news'] if 'Risk Reserve' in n['t'] and n['d']>'2026-12-03']
-    return dict(cushion=CUSHION,rows=rows,days=out,open=str(half(last)[1]) if rows[-1]['b']!=str(half(last)[1]) else None,rule=rule[-1] if rule else None)
 def update_estimate(T):
     old=T.get('est'); rate=None
     try: rate=[x['rate'] for x in json.load(open('site/fpi.json'))['days'] if x.get('rate')][-1]
@@ -357,7 +335,7 @@ def update_estimate(T):
     for k in new['known']:                  # RBI has published a figure that was an estimate until now: keep score
         o=[r for r in (old or {}).get('rows',[]) if r['d']==k and r['k']=='est']
         if o and k not in [x['d'] for x in T['score']]: T['score'].append(dict(d=k,est=o[0]['core'],act=T['core'][k],how='live')); print(f"estimate for {k} was {o[0]['core']:,.0f}, RBI says {T['core'][k]:,.0f}: replaced")
-    T['est']=new; T['ferr']=locked(T)
+    T['est']=new; T.pop('ferr',None); T.pop('ferr_base',None)
     if new['missing']: raise ValueError('dollar rate not available, so a swap is not in the core estimate')
     if (dt.date.fromisoformat(T['days'][-1]['d'])-dt.date.fromisoformat(new['last'])).days>50: raise ValueError(f"no new core figure from RBI since {new['last']}")
 def main():

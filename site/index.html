@@ -104,12 +104,12 @@ header{border-top:1px solid #34343a}
 <div id="kpi"></div>
 <div id="rng" role="group" aria-label="Chart period"><button type="button" data-n="30" aria-pressed="false">1 month</button><button type="button" data-n="90" aria-pressed="false">3 months</button><button type="button" data-n="0" aria-pressed="true">All</button></div>
 <div class="chart"><svg id="c" height="340" role="img" aria-label="Banking system liquidity by day"></svg><div class="tip" id="t"></div></div>
-<p class="note">Optical liquidity after FERR*, ₹ lakh crore.</p>
+<p class="note">Optical liquidity, ₹ lakh crore.</p>
 </header>
 <nav id="nav" aria-label="Sections"><a href="#now">Today</a><a href="#core">Core and government cash</a><a href="#auctions">Auctions</a><a href="#rbi">OMOs and RBI news</a><a href="#daily">Daily table</a><a href="#method">Method</a></nav>
-<section class="two" id="now"><div><h2>Optical liquidity</h2><dl id="sum"></dl></div><div><h2>What RBI is doing</h2><dl id="ops"></dl></div></section>
+<section class="two" id="now"><div><h2>Optical liquidity</h2><dl id="ops"></dl></div><div><h2>FERR</h2><dl id="sum"></dl></div></section>
 <section class="two" id="core"><div><h2>Core liquidity and government cash</h2>
-<div class="scroll"><table id="ct"><thead><tr><th>As on</th><th>Optical liquidity</th><th>FERR*</th><th>Government cash</th><th>Core liquidity</th></tr></thead><tbody></tbody></table></div><p class="note">₹ crore. Core = optical + FERR + government cash. <b>*</b> Estimate, until RBI publishes its figure.</p></div>
+<div class="scroll"><table id="ct"><thead><tr><th>As on</th><th>Optical liquidity</th><th>FERR</th><th>Government cash</th><th>Core liquidity</th></tr></thead><tbody></tbody></table></div><p class="note">₹ crore. Core = optical + FERR + government cash. <b>*</b> Estimate, until RBI publishes its figure.</p></div>
 <div><h2>Repos falling due</h2><div class="scroll"><table id="rt"><thead><tr><th>Due</th><th class="t">Operation</th><th>Amount</th></tr></thead><tbody></tbody></table></div><p class="note" id="rp"></p></div></section>
 <section id="auctions"><h2>Bond, T-bill and state loan auctions</h2><p class="sub">Announced, result to come</p><div class="scroll"><table id="at"><thead><tr><th>Auction</th><th class="t">What</th><th>On offer</th><th>Settles</th></tr></thead><tbody></tbody></table></div>
 <p class="sub">Results</p><div class="scroll"><table id="ar"><thead><tr><th>Auction</th><th class="t">What</th><th>On offer</th><th>Sold in auction</th><th>Sold outside it</th><th>Settles</th><th class="t">Cut-off yields</th></tr></thead><tbody></tbody></table></div><button class="more" id="mr" type="button">Show all results</button>
@@ -119,22 +119,21 @@ header{border-top:1px solid #34343a}
 <div><h2>RBI announcements on liquidity</h2><div class="scroll"><table id="nw"><thead><tr><th>Date</th><th class="t">Title on RBI's website</th></tr></thead><tbody></tbody></table></div><p class="note">Policy, CRR, liquidity facility, OMO, swap and calendar notices since November 2026, picked by title.</p></div></section>
 <section id="daily"><h2>Every day since 1 November 2026</h2>
 <div id="ctl"><label for="sel">Show</label><select id="sel"><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="all">Everything</option></select><button id="cp" type="button">Copy table for Excel</button><small id="cm" role="status"></small></div>
-<div class="scroll"><table id="d"><thead><tr><th class="name">Date</th><th>Optical liquidity</th><th>Change in day</th><th>FERR*</th><th>Government cash</th><th>Core liquidity</th><th>Banks' cash with RBI</th><th>CRR requirement</th><th>RBI net lending</th><th>MSF</th><th>Call rate %</th></tr></thead><tbody></tbody></table></div>
-<p class="note">₹ crore. Optical = banks' cash − CRR − FERR − RBI net lending. <b>*</b> Estimate. RBI publishes core liquidity for the 15th and month-end only, about two weeks late; its figure then replaces the estimate.</p></section>
+<div class="scroll"><table id="d"><thead><tr><th class="name">Date</th><th>Optical liquidity</th><th>Change in day</th><th>FERR</th><th>Government cash</th><th>Core liquidity</th><th>Banks' cash with RBI</th><th>CRR requirement</th><th>MSF</th><th>Call rate %</th></tr></thead><tbody></tbody></table></div>
+<p class="note">₹ crore. FERR = banks' cash with RBI − CRR requirement. <b>*</b> Estimate. RBI publishes core liquidity for the 15th and month-end only, about two weeks late; its figure then replaces the estimate.</p></section>
 <section id="method"><h2>Method</h2>
-<details><summary>How FERR is worked out</summary><p>RBI does not publish the total. For each full fortnight: average cash above CRR, minus ₹1,925 crore, the cushion banks kept before FERR began in October 2026. The result is used for every day of that fortnight. Until a fortnight ends, the last one is used.</p><div class="scroll"><table id="fr"><thead><tr><th>Fortnight</th><th>Average cash above CRR</th><th>Minus cushion</th><th>FERR*</th></tr></thead><tbody></tbody></table></div><p class="note" id="fnn"></p></details>
 <details><summary>How core liquidity and government cash are worked out</summary><p id="ep"></p><dl id="es" class="plain"></dl><p class="note" id="en"></p></details>
 <details><summary>How close the core estimate has been</summary><p id="gp"></p><div class="scroll"><table id="gt"><thead><tr><th>Core liquidity for</th><th>Estimate</th><th>RBI figure</th><th>Miss</th></tr></thead><tbody></tbody></table></div><p class="note">₹ crore. "Test" rows were worked out afterwards. A new row is added each time RBI publishes a figure.</p></details></section>
 <section><h2>Terms</h2><div class="two"><div>
-<p><b>Optical liquidity:</b> banks' cash with RBI after CRR, FERR and what RBI has lent.</p>
-<p><b>FERR:</b> Foreign Exchange Risk Reserve, cash banks must keep with RBI against importers' dollar hedges.</p>
+<p><b>Optical liquidity:</b> what banks have parked with RBI minus what they have borrowed from it. A deficit means RBI is lending to banks on a net basis.</p>
+<p><b>FERR:</b> Foreign Exchange Risk Reserve, cash banks must keep with RBI against importers' dollar hedges. Shown here as banks' cash with RBI minus the CRR requirement.</p>
 <p><b>Government cash:</b> money the government holds at RBI. It returns to banks when spent.</p>
 <p><b>Core liquidity:</b> what RBI calls durable liquidity: the cash in the system as if the government had spent its balance.</p>
 <p><b>CRR requirement:</b> the cash reserve ratio, the cash banks must keep with RBI on average over a fortnight.</p>
 <p><b>Repo:</b> RBI lends to banks against bonds. <b>Reverse repo:</b> RBI takes cash from banks.</p></div><div>
 <p><b>MSF:</b> marginal standing facility, overnight loans from RBI at a higher rate. <b>SDF:</b> standing deposit facility, where banks park spare cash overnight. <b>SLF:</b> standing liquidity facility, RBI's lending to primary dealers.</p></div></div></section>
 <footer style="padding-bottom:48px"><h2>Source and use</h2>
-<p>Source: Reserve Bank of India, press releases, notifications and Weekly Statistical Supplement. Figures marked * are this page's estimates, not RBI's, and optical liquidity includes the FERR estimate. RBI normally publishes each day's figures on the next working day.</p>
+<p>Source: Reserve Bank of India, press releases, notifications and Weekly Statistical Supplement. Figures marked * are this page's estimates, not RBI's. RBI normally publishes each day's figures on the next working day.</p>
 <p>For education only. This is an independent page, not published or endorsed by RBI, and not investment advice.</p></footer>
 </div>
 <div id="tab-fpi" hidden>
@@ -279,15 +278,14 @@ const N=x=>x==null?'':(Math.round(x)<0?'−':'')+Math.abs(Math.round(x)).toLocal
 const D=s=>new Date(s+'T00:00:00'),MO='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '),WD='Sun Mon Tue Wed Thu Fri Sat'.split(' ');
 const day=s=>D(s).getDate()+' '+MO[D(s).getMonth()],full=s=>WD[D(s).getDay()]+' '+day(s)+' '+D(s).getFullYear();
 function run(T){
- let ct=0,cn=0;const F=T.ferr,R=T.days.map(r=>({...r,sys:r.sys-F.days[r.d]})).map((r,i,a)=>{const g=D(r.d).getDate();if(g===1||g===16||!i){ct=0;cn=0}ct+=r.cash;cn++;const sc=r.cash-r.net,p=a[i-1];return{...r,ch:p?r.sys-p.sys:null,cum:ct,avg:ct/cn,ex:ct/cn-r.crr,sc,ds:p?sc-(p.cash-p.net):null}}),z=R[R.length-1],up=new Date(T.updated),deficit=z.sys<0;
+ const R=T.days.map(r=>({...r,sys:-r.net,ferr:r.cash-r.crr})).map((r,i,a)=>({...r,ch:i?r.sys-a[i-1].sys:null})),z=R[R.length-1],up=new Date(T.updated),deficit=z.sys<0;
  const dyr=s=>day(s)+(s.slice(0,4)===z.d.slice(0,4)?'':' '+s.slice(0,4));       /* the year is shown on dates from another year */
  $('s1').innerHTML=`Latest RBI data <b>${full(z.d)}</b>`;
  $('s2').innerHTML=`Last checked <b>${esc(new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}).format(up))} IST</b>`;
  const h=(Date.now()-up)/36e5;if(h>30){$('warn').style.display='block';$('warn').textContent='This page has not been refreshed for more than a day. RBI may have published newer figures.'}
  $('h').textContent=`Optical liquidity is in a ₹${L(z.sys)} lakh crore ${deficit?'deficit':'surplus'}`;
  let k=R.length-1;while(k>0&&(R[k-1].sys<0)===deficit)k--;const w=R[Math.max(0,R.length-8)];
- const fd=F.days[z.d];
- $('lede').textContent=`As on ${day(z.d)}, after FERR*. ${z.ch==null||Math.round(z.ch)===0?'No change on the day.':`${z.ch<0?'Tighter':'Easier'} by ₹${N(Math.abs(z.ch))} crore on the day.`}`+(k>0?` In ${deficit?'deficit':'surplus'} since ${dyr(R[k].d)}.`:'');
+ $('lede').textContent=`As on ${day(z.d)}. ${z.ch==null||Math.round(z.ch)===0?'No change on the day.':`${z.ch<0?'Tighter':'Easier'} by ₹${N(Math.abs(z.ch))} crore on the day.`}`+(k>0?` In ${deficit?'deficit':'surplus'} since ${dyr(R[k].d)}.`:'');
  const y1=R[R.length-2],dn=z.net-y1.net,dc=z.cash-y1.cash,cr=z.crr-y1.crr,st=T.events.filter(e=>e.settle===z.d&&e.acc>0&&!e.u),up2=x=>x<0?'fell':'rose';
 
  const body=(id,a,n,none)=>$(id).tBodies[0].innerHTML=a.join('')||`<tr><td colspan="${n}" class="t">${none}</td></tr>`,row=a=>`<tr>${a.map(c=>Array.isArray(c)?`<td class="t">${c[1]?`<span class="k ${c[1]}">${esc(c[0])}</span>`:esc(c[0])}</td>`:`<td>${esc(c)}</td>`).join('')}</tr>`,by=Object.fromEntries(R.map(r=>[r.d,r]));
@@ -298,12 +296,9 @@ function run(T){
 
 
 
- const lf=F.rows[F.rows.length-1];$('fnn').textContent='₹ crore. The estimate is weaker when banks keep a bigger or smaller cushion than that.'+(F.rule?` RBI issued a new FERR circular on ${dyr(F.rule.d)}, so this method needs a review.`:'');
- body('fr',F.rows.slice().reverse().slice(0,8).map(r=>row([`${D(r.a).getDate()} to ${dyr(r.b)}`,N(r.ex),N(F.cushion),N(r.ferr)+'*'])),4,'None yet.');
-
- body('ct',cr3.slice(0,10).map(k=>row([day(k)+' '+D(k).getFullYear(),N(by[k].sys),N(F.days[k])+'*',N(E[k].gov)+mk(k),N(E[k].core)+mk(k)])),5,'None yet.');
+ body('ct',cr3.slice(0,10).map(k=>row([day(k)+' '+D(k).getFullYear(),N(by[k].sys),N(by[k].ferr),N(E[k].gov)+mk(k),N(E[k].core)+mk(k)])),5,'None yet.');
  const S=T.est.steps;$('ep').textContent=`From RBI's figure for ${day(T.est.last)} to ${day(z.d)}, in ₹ crore:`;
- $('es').innerHTML=[['RBI core liquidity, '+day(T.est.last),S.start],['CRR requirement rising or falling',S.crr],['Currency moving in or out of banks',S.notes],['OMOs and dollar swaps settled',S.ops],['Assumed: other flows, mostly RBI dollar trades',S.other],['Core liquidity, '+day(z.d)+(ez.k==='est'?'*':''),S.end,'sum'],['Minus optical liquidity',-z.sys],['Minus FERR*',-fd],['Government cash'+(ez.k==='est'?'*':''),ez.gov,'sum']].map(r=>`<div class="${r[2]||''}"><dt>${r[0]}</dt><dd>${N(r[1])}</dd></div>`).join('');
+ $('es').innerHTML=[['RBI core liquidity, '+day(T.est.last),S.start],['CRR requirement rising or falling',S.crr],['Currency moving in or out of banks',S.notes],['OMOs and dollar swaps settled',S.ops],['Assumed: other flows, mostly RBI dollar trades',S.other],['Core liquidity, '+day(z.d)+(ez.k==='est'?'*':''),S.end,'sum'],['Minus optical liquidity',-z.sys],['Minus FERR',-z.ferr],['Government cash'+(ez.k==='est'?'*':''),ez.gov,'sum']].map(r=>`<div class="${r[2]||''}"><dt>${r[0]}</dt><dd>${N(r[1])}</dd></div>`).join('');
  $('en').textContent=`Assumptions: other flows continue at ${T.est.pace<0?'−':'+'}₹${N(Math.abs(T.est.pace))} crore a weekday, the average between RBI's last three core figures. Currency is RBI's weekly figure up to ${day(T.est.notes_to)}, then the pace of the last four weeks. RBI publishes neither its daily dollar trades nor the government's daily balance.`;
  const sc=(T.score||[]).slice().reverse(),av=sc.length?sc.reduce((a,x)=>a+Math.abs(x.est-x.act),0)/sc.length:0;
  $('gp').textContent=sc.length?`Average miss so far: ₹${N(av)} crore over ${sc.length} figure${sc.length>1?'s':''}. Treat the estimate as a guide, not a precise number.`:'No RBI figure has replaced an estimate yet.';
@@ -322,10 +317,10 @@ function run(T){
  body('nw',T.news.slice().reverse().slice(0,20).map(n=>row([dyr(n.d),[n.t]])),2,'None since 1 November.');
  if(T.issues){$('warn').style.display='block';$('warn').textContent='The last update could not read every RBI page. The figures shown are the last ones that passed the checks.'}
  const pc=x=>Math.min(100,Math.max(0,x)).toFixed(2)+'%',dl=(id,a,mx)=>$(id).innerHTML=a.map(r=>`<div class="${r[2]||''}"><dt>${r[0]}</dt><dd>${N(r[1])}</dd>${/sum/.test(r[2])?'':`<i style="--w:${pc(Math.abs(r[1])/mx*100)}"></i>`}</div>`).join('');
- dl('sum',[["Banks' cash with RBI",z.cash],['Minus CRR requirement',z.crr,'minus'],['Minus FERR*',fd,'minus'],[z.net<0?'Plus cash RBI has absorbed':'Minus cash RBI has lent, net',Math.abs(z.net),z.net<0?'':'minus'],['Optical liquidity, ₹ crore',z.sys,'sum'+(deficit?' neg':'')]],Math.max(z.cash,z.crr,Math.abs(z.net)));
- dl('ops',[['Repo lending',z.repo],['MSF lending',z.msf],['SLF lending',z.slf],['Minus reverse repo',z.rev,'minus'],['Minus SDF deposits',z.sdf,'minus'],[z.net<0?'Net absorbed, ₹ crore':'Net lent, ₹ crore',Math.abs(z.net),'sum']],Math.max(1,z.repo,z.msf,z.slf,z.rev,z.sdf));
+ dl('sum',[["Banks' cash with RBI",z.cash],['Minus CRR requirement',z.crr,'minus'],['FERR, ₹ crore',z.ferr,'sum']],Math.max(z.cash,z.crr));
+ dl('ops',[['Reverse repo',z.rev],['SDF deposits',z.sdf],['Minus repo lending',z.repo,'minus'],['Minus MSF lending',z.msf,'minus'],['Minus SLF lending',z.slf,'minus'],['Optical liquidity, ₹ crore',z.sys,'sum'+(deficit?' neg':'')]],Math.max(1,z.repo,z.msf,z.slf,z.rev,z.sdf));
  const chg=(x,u='₹',d=0)=>`${x<0?'Down':x>0?'Up':'No change'}${x?` ${u}${d?Math.abs(x).toFixed(d):N(Math.abs(x))}${u==='₹'?' crore':''}`:''} on the day`,cl=R.filter(r=>r.call!=null).slice(-2);
- $('kpi').innerHTML=[['FERR',lc(fd).replace('crore','cr')+'*','Estimate'],['Government cash',lc(ez.gov).replace('crore','cr')+mk(z.d),mk(z.d)?'Estimate':'From RBI figures'],['Core liquidity',lc(ez.core).replace('crore','cr')+mk(z.d),mk(z.d)?`Estimate. RBI: ${lc(T.core[T.est.last]).replace('crore','cr')}, ${day(T.est.last)}`:'RBI figure'],[z.net<0?'RBI is absorbing':'RBI is lending',lc(Math.abs(z.net)).replace('crore','cr'),'Net']].map(k=>`<div><span>${k[0]}</span><b>${k[1]}</b><span>${k[2]}</span></div>`).join('');
+ $('kpi').innerHTML=[['FERR',lc(z.ferr).replace('crore','cr'),"Banks' cash minus CRR"],['Government cash',lc(ez.gov).replace('crore','cr')+mk(z.d),mk(z.d)?'Estimate':'From RBI figures'],['Core liquidity',lc(ez.core).replace('crore','cr')+mk(z.d),mk(z.d)?`Estimate. RBI: ${lc(T.core[T.est.last]).replace('crore','cr')}, ${day(T.est.last)}`:'RBI figure'],["Banks' cash with RBI",lc(z.cash).replace('crore','cr'),`CRR requirement: ${lc(z.crr).replace('crore','cr')}`]].map(k=>`<div><span>${k[0]}</span><b>${k[1]}</b><span>${k[2]}</span></div>`).join('');
  const svg=$('c'),tip=$('t'),H=340,P={l:36,r:16,t:16,b:26};let V=R,x,y,W;
  const draw=()=>{W=svg.clientWidth;if(!W)return;const n=V.length,v=V.map(r=>r.sys),lo=Math.floor(Math.min(0,...v)/1e5)*1e5,hi=Math.ceil(Math.max(1,...v)/1e5)*1e5,st=hi-lo>8e5?2e5:1e5;
   x=i=>P.l+i/(n-1)*(W-P.l-P.r);y=a=>P.t+(hi-a)/(hi-lo)*(H-P.t-P.b);let s='';
@@ -338,7 +333,7 @@ function run(T){
  const mv=e=>{const b=svg.getBoundingClientRect(),i=Math.max(0,Math.min(V.length-1,Math.round((e.clientX-b.left-P.l)/(W-P.l-P.r)*(V.length-1)))),r=V[i],c=$('cx');c.setAttribute('x1',x(i));c.setAttribute('x2',x(i));c.setAttribute('visibility','visible');tip.innerHTML=`<b>${full(r.d)}</b><br>₹${N(r.sys)} crore`;tip.style.display='block';tip.style.left=Math.max(0,Math.min(W-tip.offsetWidth,x(i)+(x(i)>W/2?-tip.offsetWidth-12:12)))+'px';tip.style.top='20px'};
  document.querySelectorAll('#rng button').forEach(b=>{const n=+b.dataset.n;b.hidden=n>0&&n>=R.length;b.addEventListener('click',()=>{V=n?R.slice(-n):R;document.querySelectorAll('#rng button').forEach(o=>o.setAttribute('aria-pressed',o===b));draw()})});
  svg.addEventListener('pointermove',mv);svg.addEventListener('pointerdown',mv);svg.addEventListener('pointerleave',()=>{tip.style.display='none';$('cx')?.setAttribute('visibility','hidden')});
- const C=['sys','ch','ferr','gov','core','cash','crr','net','msf'],val=(r,c)=>c==='ferr'?F.days[r.d]:c==='gov'||c==='core'?E[r.d]?.[c]:r[c],sm=(r,c)=>c==='ferr'?'*':c==='gov'||c==='core'?mk(r.d):'',pick=()=>{const v=$('sel').value;return(v==='all'?R:R.slice(-v)).slice().reverse()};
+ const C=['sys','ch','ferr','gov','core','cash','crr','msf'],val=(r,c)=>c==='gov'||c==='core'?E[r.d]?.[c]:r[c],sm=(r,c)=>c==='gov'||c==='core'?mk(r.d):'',pick=()=>{const v=$('sel').value;return(v==='all'?R:R.slice(-v)).slice().reverse()};
  const tb=()=>{$('d').tBodies[0].innerHTML=pick().map(r=>`<tr><td class="name">${WD[D(r.d).getDay()]} ${dyr(r.d)}</td>${C.map((c,i)=>`<td class="${i<2&&r[c]<0?'neg':''}${sm(r,c)?' est':''}">${i?N(val(r,c))+sm(r,c):`<b>${N(r[c])}</b>`}</td>`).join('')}<td>${r.call==null?'':Number(r.call).toFixed(2)}</td></tr>`).join('')};
  $('sel').addEventListener('change',tb);tb();
  $('cp').addEventListener('click',async()=>{const t=[[...$('d').tHead.rows[0].cells].map(c=>c.textContent).concat('Core and government cash basis'),...pick().map(r=>[r.d,...C.map(c=>val(r,c)==null?'':Math.round(val(r,c)*100)/100),r.call??'',{rbi:'RBI figure',est:'Estimate',mid:'Estimate'}[E[r.d]?.k]||''])].map(a=>a.join('\t')).join('\n');try{await navigator.clipboard.writeText(t);$('cm').textContent='Copied. Paste into Excel.'}catch{$('cm').textContent='Copying is blocked here. Select the table and copy it.'}});
