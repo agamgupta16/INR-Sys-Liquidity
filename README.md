@@ -18,7 +18,7 @@ GitHub Pages is free for a public repository and is not meant for paid or busine
 
 ## After that
 - It runs three times a day: set for 9:07 AM, 10:07 AM and 6:07 PM IST, and again at 8:07 PM on Fridays for RBI's weekly report. GitHub usually starts 40 to 60 minutes late.
-- When RBI publishes a core liquidity figure (for the 15th or month-end, about two weeks later), it replaces the estimate and later days are worked out again. FERR is shown as banks' cash with RBI minus the CRR requirement, and optical liquidity as cash parked with RBI minus RBI's lending.
+- When RBI publishes a core liquidity figure (for the 15th or month-end, about two weeks later), it replaces the estimate and later days are worked out again. FERR is the average of banks' cash with RBI minus the CRR requirement from the start of the fortnight (1st or 16th) to that day, worked out by the page. Optical liquidity = banks' cash - CRR - FERR - RBI net lending.
 - Daily figures must add up to RBI's own total before they are saved. State loan and OMO results are checked against RBI's total where the page gives one. The last 15 days are re-read once a day to catch corrections.
 - Bank figures are saved only if loans divided by deposits matches the ratio RBI prints, the parts add up to the totals, and the change fits the last saved figure. If one report cannot be read, the next one fills the gap. RBI's later corrections to old dates are taken from the reports one and two years after them.
 - RBI sometimes refuses pages when asked too often. The updater then stops and the next run carries on.
