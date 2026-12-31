@@ -42,7 +42,7 @@ def read_template(h):
         elif 'long position' in l: side='l'
         elif l.startswith('3. other'): break
         k='t' if 'position' in l or l.startswith('total') else '1' if l.startswith('up to 1 m') else '3' if 'up to 3 m' in l else '12' if 'up to 1 y' in l else None
-        if side and k and v is not None: o[side+k]=v
+        if side and k and v is not None: o[side+k]=-abs(v) if side=='s' else abs(v)       # sign from RBI's heading: its November 2026 page left out the minus on short positions
     y=next((num(r[-1]) for r in rs if r[0].lower().startswith('(f) derivatives') and len(r)>1),None); m=re.search(r'\(approximate market value\)[ \d]*([A-Z][a-z]+) ?,? ?(\d{4})',' '.join(' '.join(r) for r in rs[:14]))
     if y is None or not m: raise ValueError('over-one-year line or month not found')
     S=[o.get('s'+k,0.0) for k in('1','3','12')]; G=[o.get('l'+k,0.0) for k in('1','3','12')]
@@ -140,6 +140,8 @@ def new_books(T,today):
             if a and str(ref)>last:
                 f=re.search(r'pg=([^&]+)',a['href'],re.I)[1]; b=read_template(get(TPL+f))
                 if b['d']!=str(ref): raise ValueError(f"RBI's page for {ref} shows {b['d']}")
+                y0=T['book'][-1]['y']
+                if b['y']*y0<0 and min(abs(b['y']),abs(y0))>20000: raise ValueError(f"the over-one-year line for {ref} changed sign, {y0:,.0f} to {b['y']:,.0f}")
                 T['book'].append(dict(b,on=str(on),pg=f)); T['book'].sort(key=lambda x:x['d']); have.add(b['d']); print(f"added RBI's book for {ref}: net short {b['net']:.1f}")
     if not plan: raise ValueError("RBI's release calendar could not be read")
     nx=min((p for p in plan if str(p[0])>max(have)),default=None); T['next']=dict(d=str(nx[0]),on=str(nx[1])) if nx else None
