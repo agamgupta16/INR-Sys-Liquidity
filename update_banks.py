@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Banks' credit-deposit ratio and funding: updater. Reads official pages on rbi.org.in only:
+"""Banks' credit-deposit ratio and funding: updater. Reads official RBI pages only (rbi_site.py says where they are):
   1. Weekly Statistical Supplement, table 4: deposits, loans, investments, borrowings and cash of scheduled commercial banks
   2. the same report, table 5: repo rate, 364-day T-bill yield, and RBI's own credit-deposit ratio (used as a check)
   3. the same report, table 10: certificates of deposit
@@ -11,16 +11,17 @@ two years ago; past() takes them where RBI has corrected them. A report is saved
 Saved in site/banks.json. Rupees crore. Run: python3 update_banks.py"""
 import os,re,sys,json,time,copy,subprocess,calendar,datetime as dt
 from bs4 import BeautifulSoup
-FILE='site/banks.json'; R='https://www.rbi.org.in/Scripts/'; WSS=R+'WSSView.aspx?Id='; LIST=R+'WSSViewDetail.aspx?TYPE=Section&PARAM1=3'
+from rbi_site import SCRIPTS,WHERE,page
+FILE='site/banks.json'; R=SCRIPTS; WSS=R+'WSSView.aspx?Id='; LIST=R+'WSSViewDetail.aspx?TYPE=Section&PARAM1=3'
 LDR=R+'Pr_DataRelease.aspx?SectionID=369&DateFilter=Year'; PR=R+'BS_PressReleaseDisplay.aspx?prid='; CAL=R+'PublicationsView.aspx?Id=8326'
 UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/126 Safari/537.36"; IST=dt.timezone(dt.timedelta(hours=5,minutes=30)); D=dt.date; iso=D.fromisoformat; day=lambda n:dt.timedelta(n)
 clock=lambda: dt.datetime.now(IST)
 class Refused(RuntimeError): pass
 def get(url):
-    time.sleep(4); r=subprocess.run(['curl','-sSfL','-m','90','--retry','2','--retry-delay','5','-A',UA,url],capture_output=True); e=r.stderr.decode()
+    time.sleep(4); r=subprocess.run(['curl','-sSfL','-m','90','--retry','2','--retry-delay','5','-A',UA,*WHERE,url],capture_output=True); e=r.stderr.decode()
     if r.returncode==22 and re.search(r'error: (403|418|429)',e): raise Refused(f'RBI refused {url}. The next run carries on')
     if r.returncode: raise RuntimeError(f'could not fetch {url}: {e[:160]}')
-    h=r.stdout.decode('utf-8','ignore')
+    h=page(r.stdout.decode('utf-8','ignore'),url)
     if 'Unauthorised Access' in h: raise Refused(f'RBI refused {url}. The next run carries on')
     return h
 txt=lambda x: re.sub(r'\s+',' ',x.get_text(' ',strip=True))

@@ -1,0 +1,21 @@
+name: "Test: RBI classic website"
+on: { push: { branches: [classic-test] } }
+permissions: { contents: write }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt && mkdir -p /tmp/before && cp site/*.json /tmp/before/
+      - name: Normal daily run, all five tabs
+        run: for f in update update_fpi update_book update_banks update_cpi; do echo "===== $f"; python $f.py || echo "$f FAILED"; done; cat problems*.txt 2>/dev/null || echo NO PROBLEMS
+      - name: Save what the run produced to the test branch
+        run: |
+          git config user.name tracker-bot; git config user.email tracker-bot@users.noreply.github.com
+          git add site/*.json cpi_index.json state.json; git commit -qm "Test run result [skip ci]" || true; git push
+      - name: Read old figures again and compare
+        if: always()
+        run: python classic_check.py

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""RBI's net short forward book: updater. Reads official pages on rbi.org.in only:
+"""RBI's net short forward book: updater. Reads official RBI pages only (rbi_site.py says where they are):
   1. reserves template, monthly: the forward book by maturity (actual figures), and RBI's release calendar
   2. foreign exchange turnover, one page a week: the forwards banks' customers bought, sold and cancelled
   3. Weekly Statistical Supplement: foreign currency assets, and the euro against the dollar
@@ -11,15 +11,16 @@ Weeks whose turnover RBI has not published yet use the average of the last FILL 
 Saved in site/book.json. US$ billion unless said. Run: python3 update_book.py"""
 import os,re,sys,json,time,subprocess,calendar,datetime as dt
 from bs4 import BeautifulSoup
-FILE='site/book.json'; FPI='site/fpi.json'; R='https://www.rbi.org.in/Scripts/'; SHARE=.40; FILL=8; D7=dt.timedelta(7); D=dt.date
-CAL=R+'SDDS_ViewDetails.aspx?'; TPL='https://rbi.org.in/scripts/Bs_sddsviewhtmldetails.aspx?pg='; FXL=R+'BS_ForeignExchangeDisplay.aspx'; WSL=R+'WSSViewDetail.aspx?TYPE=Section&PARAM1=2'; WSS=R+'WSSView.aspx?Id='
+from rbi_site import SCRIPTS,WHERE,page
+FILE='site/book.json'; FPI='site/fpi.json'; R=SCRIPTS; SHARE=.40; FILL=8; D7=dt.timedelta(7); D=dt.date
+CAL=R+'SDDS_ViewDetails.aspx?'; TPL=R+'Bs_sddsviewhtmldetails.aspx?pg='; FXL=R+'BS_ForeignExchangeDisplay.aspx'; WSL=R+'WSSViewDetail.aspx?TYPE=Section&PARAM1=2'; WSS=R+'WSSView.aspx?Id='
 UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/126 Safari/537.36"; IST=dt.timezone(dt.timedelta(hours=5,minutes=30)); iso=D.fromisoformat
 class Refused(RuntimeError): pass
 def get(url):
-    time.sleep(4); r=subprocess.run(['curl','-sSfL','-m','90','--retry','2','--retry-delay','5','-A',UA,url],capture_output=True); e=r.stderr.decode()
+    time.sleep(4); r=subprocess.run(['curl','-sSfL','-m','90','--retry','2','--retry-delay','5','-A',UA,*WHERE,url],capture_output=True); e=r.stderr.decode()
     if r.returncode==22 and re.search(r'error: (403|418|429)',e): raise Refused(f'RBI refused {url}. The next run carries on')
     if r.returncode: raise RuntimeError(f'could not fetch {url}: {e[:160]}')
-    h=r.stdout.decode('utf-8','ignore')
+    h=page(r.stdout.decode('utf-8','ignore'),url)
     if 'Unauthorised Access' in h: raise Refused(f'RBI refused {url}. The next run carries on')
     return h
 txt=lambda x: re.sub(r'\s+',' ',x.get_text(' ',strip=True))
