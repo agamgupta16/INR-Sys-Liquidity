@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """INR banking system liquidity: daily updater.
-Reads official pages on www.rbi.org.in only:
+Reads official RBI pages only (rbi_site.py says where they are):
   1. "Money Market Operations", daily: liquidity, operations, CRR, durable (core) liquidity
   2. press releases: bond, T-bill and state loan auctions, OMOs, buybacks, dollar swaps, announcements
   3. notifications about CRR and liquidity rules
@@ -11,20 +11,21 @@ All amounts are in rupees crore. Run: python3 update.py"""
 import os,sys,re,json,time,subprocess,datetime as dt,tempfile
 from collections import defaultdict
 from bs4 import BeautifulSoup
-FILE='site/data.json'; MM='https://www.rbi.org.in/Scripts/BS_ViewMMO.aspx'; START=dt.date(2026,11,1); RECHECK=15
-BASE='https://www.rbi.org.in/Scripts/'; PR=BASE+'BS_PressReleaseDisplay.aspx'; NO=BASE+'NotificationUser.aspx'; WS=BASE+'WSSViewDetail.aspx?TYPE=Section&PARAM1=1'
+from rbi_site import SCRIPTS,WHERE,page
+FILE='site/data.json'; MM=SCRIPTS+'BS_ViewMMO.aspx'; START=dt.date(2026,11,1); RECHECK=15
+BASE=SCRIPTS; PR=BASE+'BS_PressReleaseDisplay.aspx'; NO=BASE+'NotificationUser.aspx'; WS=BASE+'WSSViewDetail.aspx?TYPE=Section&PARAM1=1'
 UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/126 Safari/537.36"
 IST=dt.timezone(dt.timedelta(hours=5,minutes=30)); D1=dt.timedelta(1)
 class Refused(RuntimeError):
     hit=False      # once RBI refuses a page, ask for nothing more in this run
 def curl(url,data=None,cj=None):
-    c=["curl","-sSf","-m","90","--retry","3","--retry-delay","3","-A",UA]+(["-b",cj,"-c",cj] if cj else [])+[url]
+    c=["curl","-sSf","-m","90","--retry","3","--retry-delay","3","-A",UA]+WHERE+(["-b",cj,"-c",cj] if cj else [])+[url]
     for k,v in (data or {}).items(): c+=["--data-urlencode",f"{k}={v}"]
     if Refused.hit: raise Refused('skipped: RBI asked us to slow down earlier in this run')
     time.sleep(3); r=subprocess.run(c,capture_output=True); e=r.stderr.decode()
     if r.returncode==22 and re.search(r'error: (403|418|429)',e): Refused.hit=True; raise Refused(f'RBI refused {url}. Stopping here; the next run carries on')
     if r.returncode: raise RuntimeError(f'could not fetch {url}: {r.stderr.decode()[:200]}')
-    return r.stdout.decode('utf-8','ignore')
+    return page(r.stdout.decode('utf-8','ignore'),url)
 def month_index(base,y,m,pat):
     cj=tempfile.mktemp(); s=BeautifulSoup(curl(base,cj=cj),'lxml')
     d={i.get('name'):i.get('value') or '' for i in s.find_all('input',type='hidden') if i.get('name')}

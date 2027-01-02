@@ -6,6 +6,8 @@ A third tab shows RBI's net short forward book: RBI's published month-ends, and 
 A fourth tab shows banks' credit-deposit ratio and funding since January 2021: deposits, loans, government bonds, certificates of deposit, and rates on new loans and deposits. All figures are RBI's. `update_banks.py` reads RBI's weekly report (tables 4, 5 and 10), the monthly release on lending and deposit rates and RBI's release calendar, and saves `site/banks.json`. It opens RBI's pages only when something new is due.
 A fifth tab shows CPI inflation (base 2024): headline, food, core and other categories built from MoSPI's 358 item indices with its weights, what moved it, the real repo rate, and RBI's inflation projections with the date of the policy they come from. `update_cpi.py` reads MoSPI's open data service (api.mospi.gov.in) once a day at 4:30 PM from the 10th until the month's data is in (`cpi.yml`). `cpi_items.json` holds the weights and categories, `cpi_index.json` every index read so far. Do not delete them.
 
+RBI's pages are read from its classic website, web.rbi.org.in. On 1 January 2027 RBI put a new website on www.rbi.org.in and the old addresses there stopped working. `rbi_site.py` holds the address for all the updaters, so it is the only file to change if RBI moves the pages again and keeps their layout.
+
 It runs without Claude and without a laptop: GitHub runs `update.py`, `update_fpi.py`, `update_book.py`, `update_banks.py` and `update_cpi.py` on the schedule below, and the `site` folder is the website.
 
 ## Set it up (once)
