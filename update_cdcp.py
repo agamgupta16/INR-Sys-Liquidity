@@ -6,7 +6,8 @@ Rates are averages weighted by amount. Nothing is estimated.
   cdcp_deals.json   deals kept for working: new issues until they mature, trades for 45 days
   site/cdcp.json    what the page shows
 Run: python3 update_cdcp.py
-     python3 update_cdcp.py --from 2023-01-02    once, to load the history of new issues (about half an hour)"""
+     python3 update_cdcp.py --from 2023-01-02    once, to load the history of new issues (about 40 minutes)
+     python3 update_cdcp.py --weeks 2024-12-30 2025-01-03    read some past weeks again (Monday to Friday)"""
 import re,sys,json,time,subprocess,html,os,datetime as dt
 from cdcp_names import group,nice
 STORE='cdcp_deals.json'; FILE='site/cdcp.json'; ISS='cdcp_issuers.json'; BASE='https://www.ftrac.co.in/'; JAR='/tmp/ftrac.jar'; CT='ctl00$SuperMainContent$'
@@ -34,6 +35,15 @@ def cells(h):
     R=[[html.unescape(re.sub(r'<[^>]+>','',c)).replace('\xa0',' ').strip() for c in re.findall(r'<t[hd][^>]*>(.*?)</t[hd]>',r,re.S|re.I)] for r in re.findall(r'<tr[^>]*>(.*?)</tr>',h,re.S|re.I)]; return [r for r in R if r]
 FORM={}
 def export(kind,seg,a,b):
+    """One report for some days. F-TRAC can answer "nothing" for a week that has deals, so an empty week is read again day by day"""
+    rows=attempt(kind,seg,a,b)
+    if not rows and a<b:
+        for n in range((b-a).days+1):
+            d=a+n*D1
+            if d.weekday()<5: rows+=attempt(kind,seg,d,d)
+        if rows: print(f'{kind} {seg} {a}: empty as a week, {len(rows)} rows day by day')
+    return rows
+def attempt(kind,seg,a,b):
     """up to three tries, as F-TRAC is sometimes slow"""
     for n in range(3):
         try: return export_once(kind,seg,a,b)
@@ -118,6 +128,13 @@ def bills(T):
 def save(f,x):
     """one row a line, so a day's change stays small"""
     s=json.dumps(x,separators=(',',':'),ensure_ascii=False); s=s.replace('],[','],\n['); open(f+'.tmp','w').write(s); os.replace(f+'.tmp',f)
+def fill(a,b):
+    """read the new issues of some past weeks again and put them in the weekly figures"""
+    T=json.load(open(FILE)); L=json.load(open(ISS)); names={}; rows=[]; a=iso(a); b=iso(b)
+    while a<=b:
+        for kind in('CD','CP'): rows+=tidy(export(kind,'PRI',a,min(a+6*D1,b)),kind,'PRI',names)
+        a+=7*D1
+    new=weeks(rows,dict(iss=history_types(rows,T,L,names)),'2000-01-01'); print({w:(len(T['wk'].get(w,[])),len(v)) for w,v in new.items()}); T['wk']=dict(sorted({**T['wk'],**new}.items())); save(FILE,T)
 def main():
     S=json.load(open(STORE)); T=json.load(open(FILE)); L=json.load(open(ISS)); now=dt.datetime.now(IST); today=now.date(); problems=[]; names={}; since=sys.argv[2] if sys.argv[1:2]==['--from'] else None
     for kind,k in(('CD','C'),('CP','P')):
@@ -146,4 +163,4 @@ def main():
     else: T=json.load(open(FILE))
     T['updated']=now.isoformat(timespec='minutes'); T['issues']=len(problems); save(FILE,T); print(f"CD and CP deals to {T['asof']}: {sum(r[0]==T['asof'] for r in T['new'])} new issues that day; {len(T['iss'])} issuers; {len(problems)} problems")
     if problems: open('problems_cdcp.txt','w').write('\n'.join(problems)+'\n'); print('\n'.join(problems))
-if __name__=='__main__': main()
+if __name__=='__main__': fill(*sys.argv[2:4]) if sys.argv[1:2]==['--weeks'] else main()

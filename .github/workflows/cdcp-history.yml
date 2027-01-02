@@ -1,7 +1,9 @@
 name: Load CD and CP history
-on:                      # run by hand, once. The daily update adds new deals after that
+on:                      # run by hand. The daily update adds new deals after that
   workflow_dispatch:
-    inputs: { from: { description: First date, default: "2023-01-02" } }
+    inputs:
+      from: { description: First date (a Monday), default: "2023-01-02" }
+      to: { description: "Last date, to read only some past weeks again. Leave empty to load everything", default: "" }
 permissions: { contents: write }
 concurrency: daily-update
 jobs:
@@ -13,8 +15,8 @@ jobs:
         with: { ref: main }
       - uses: actions/setup-python@v6
         with: { python-version: "3.12" }
-      - env: { FROM: "${{ inputs.from }}" }
-        run: python -u update_cdcp.py --from "$FROM"
+      - env: { FROM: "${{ inputs.from }}", TO: "${{ inputs.to }}" }
+        run: if [ -n "$TO" ]; then python -u update_cdcp.py --weeks "$FROM" "$TO"; else python -u update_cdcp.py --from "$FROM"; fi
       - run: |
           git config user.name "tracker-bot"
           git config user.email "tracker-bot@users.noreply.github.com"
