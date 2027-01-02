@@ -123,7 +123,7 @@ def main():
             except Exception as x: problems.append(str(x))
     if since and problems: sys.exit('History not loaded, nothing saved: '+'; '.join(problems))
     everything=S['new']
-    S['new']=[r for r in S['new'] if r[3]>str(today) or r[0]>str(today-dt.timedelta(SHOW_NEW+20))]; S['tr']=[r for r in S['tr'] if r[0]>str(today-dt.timedelta(KEEP_TR))]
+    S['new']=[r for r in S['new'] if r[3]>str(today-dt.timedelta(10)) or r[0]>str(today-dt.timedelta(SHOW_NEW+20))]; S['tr']=[r for r in S['tr'] if r[0]>str(today-dt.timedelta(KEEP_TR))]
     try:
         if since: T.update(wk=weeks(everything,dict(iss=history_types(everything,T,L,names)),since)); T['from']=min(r[0] for r in everything)
         build(S,T,L,names,today); check_rbi(T,S,problems); bills(T)
