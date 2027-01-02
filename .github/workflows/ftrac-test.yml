@@ -1,0 +1,15 @@
+name: "Test: F-TRAC"
+on: { push: { branches: [classic-test] } }
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - run: python -u ftrac_probe.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: out, path: out, if-no-files-found: ignore, retention-days: 3 }
