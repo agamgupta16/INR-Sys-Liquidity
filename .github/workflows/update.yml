@@ -42,6 +42,11 @@ jobs:
         timeout-minutes: 12
         continue-on-error: true      # nor does a problem here
         run: python update_banks.py || echo 'Bank figures update stopped early, see the log' >> problems_banks.txt
+      - name: Read new CD and CP deals
+        if: success() || failure()
+        timeout-minutes: 12
+        continue-on-error: true      # nor does a problem here
+        run: python update_cdcp.py || echo 'CD and CP update stopped early, see the log' >> problems_cdcp.txt
       - name: Bring the inflation tab up to date
         if: success() || failure()
         timeout-minutes: 12
@@ -51,7 +56,7 @@ jobs:
         run: |
           git config user.name "tracker-bot"
           git config user.email "tracker-bot@users.noreply.github.com"
-          git add site/data.json site/fpi.json site/reserves.json site/banks.json site/cpi.json cpi_index.json state.json
+          git add site/data.json site/fpi.json site/reserves.json site/banks.json site/cpi.json site/cdcp.json cdcp_deals.json cpi_index.json state.json
           git diff --cached --quiet || git commit -m "Update $(date -u +%F)"
           git pull --rebase -q origin main && git push
       - uses: actions/configure-pages@v6
