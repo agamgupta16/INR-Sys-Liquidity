@@ -34,6 +34,13 @@ def cells(h):
     R=[[html.unescape(re.sub(r'<[^>]+>','',c)).replace('\xa0',' ').strip() for c in re.findall(r'<t[hd][^>]*>(.*?)</t[hd]>',r,re.S|re.I)] for r in re.findall(r'<tr[^>]*>(.*?)</tr>',h,re.S|re.I)]; return [r for r in R if r]
 FORM={}
 def export(kind,seg,a,b):
+    """up to three tries, as F-TRAC is sometimes slow"""
+    for n in range(3):
+        try: return export_once(kind,seg,a,b)
+        except RuntimeError as x:
+            if n==2: raise
+            print(f'{kind} {seg} {a}: {x}; trying again'); FORM.clear(); time.sleep(20*(n+1))
+def export_once(kind,seg,a,b):
     """rows of one report for at most 7 days; an empty list if F-TRAC has none"""
     u=f'{BASE}{kind}_{seg}_MEM_TRAD_MARK_WATC_VIEW.aspx'
     if u not in FORM:
@@ -54,7 +61,7 @@ def num(x):
     try: return float(x.replace(',',''))
     except ValueError: return None
 def day(x): return str(dt.datetime.strptime(x,'%d-%b-%Y').date())
-def tidy(rows,kind,seg,names):
+def tidy(rows,kind,seg,names,old=False):
     """new issues: [date, kind, ISIN, maturity, Rs crore, rate, low, high, deals]. Trades of one paper in a day are joined into one such row"""
     k='C' if kind=='CD' else 'P'; out={}; bad=0
     for r in rows:
@@ -66,7 +73,8 @@ def tidy(rows,kind,seg,names):
             if not(re.fullmatch(r'IN[A-Z0-9]{10}',i) and cr>0 and 1<y<25 and 1<lo<=hi<25 and 0<days(d,m)<1100): raise ValueError
         except (ValueError,TypeError,KeyError): bad+=1; continue
         names.setdefault(i[:7],(r.get('Issuer') or re.sub(r'\s+(\d+D\s+)?C[DP]\s+\S+\s*$','',r['ISIN Description']),k)); q=out.setdefault((d,i,m),[0,0,lo,hi,0]); q[0]+=cr; q[1]+=cr*y; q[2]=min(q[2],lo); q[3]=max(q[3],hi); q[4]+=n
-    if bad>max(3,.05*len(rows)): raise RuntimeError(f'{bad} of {len(rows)} {kind} {seg} rows did not pass the checks')
+    if bad: print(f'{bad} of {len(rows)} {kind} {seg} rows left out, e.g. {[x for x in rows if x][0].get("Deal Date")}')
+    if bad>max(3,.05*len(rows)) and not old: raise RuntimeError(f'{bad} of {len(rows)} {kind} {seg} rows did not pass the checks')
     return [[d,k,i,m,round(q[0],2),round(q[1]/q[0],4),q[2],q[3],q[4]] for (d,i,m),q in sorted(out.items())]
 # ------------------------------------------------------------------ putting it together
 def merge(old,new,k,a,b,today,what):
@@ -118,14 +126,19 @@ def main():
                 a=min(today-6*D1,max(iso(S['to'][key+k])-6*D1,today-dt.timedelta(40))); keep=S[key]
                 if since and key=='new': a=iso(since); keep=[r for r in keep if r[1]!=k]
                 while a<=today:
-                    b=min(a+6*D1,today); rows=export(kind,seg,a,b); keep=merge(keep,tidy(rows,kind,seg,names),k,str(a),str(b),str(today),f'{kind} {seg}'); a=b+D1
+                    b=min(a+6*D1,today); rows=export(kind,seg,a,b); keep=merge(keep,tidy(rows,kind,seg,names,bool(since)),k,str(a),str(b),str(today),f'{kind} {seg}'); a=b+D1
                 S[key]=keep; S['to'][key+k]=str(today)
             except Exception as x: problems.append(str(x))
     if since and problems: sys.exit('History not loaded, nothing saved: '+'; '.join(problems))
     everything=S['new']
     S['new']=[r for r in S['new'] if r[3]>str(today-dt.timedelta(10)) or r[0]>str(today-dt.timedelta(SHOW_NEW+20))]; S['tr']=[r for r in S['tr'] if r[0]>str(today-dt.timedelta(KEEP_TR))]
     try:
-        if since: T.update(wk=weeks(everything,dict(iss=history_types(everything,T,L,names)),since)); T['from']=min(r[0] for r in everything)
+        if since:
+            A={}
+            for x in everything: A[x[2][:7]]=A.get(x[2][:7],0)+x[4]
+            for c,v in sorted(history_types(everything,T,L,names).items(),key=lambda z:-A[z[0]]):
+                if c not in L: print('not on the list:',c,round(A[c]),*v,sep=' | ')
+            T.update(wk=weeks(everything,dict(iss=history_types(everything,T,L,names)),since)); T['from']=min(r[0] for r in everything)
         build(S,T,L,names,today); check_rbi(T,S,problems); bills(T)
     except Exception as x: problems.append(f'CD and CP tab: {type(x).__name__} {x}'); S=None
     if S and (today-iso(T['asof'])).days>6: problems.append(f"no new CD or CP deals since {T['asof']}")
