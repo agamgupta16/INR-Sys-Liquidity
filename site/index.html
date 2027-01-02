@@ -120,13 +120,13 @@ header{border-top:1px solid #34343a}
 <section id="daily"><h2>Every day since 1 November 2026</h2>
 <div id="ctl"><label for="sel">Show</label><select id="sel"><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="all">Everything</option></select><button id="cp" type="button">Copy table for Excel</button><small id="cm" role="status"></small></div>
 <div class="scroll"><table id="d"><thead><tr><th class="name">Date</th><th>Optical liquidity</th><th>Change in day</th><th>FERR</th><th>Government cash*</th><th>Core liquidity*</th><th>Banks' cash with RBI</th><th>CRR requirement</th><th>MSF</th><th>Call rate %</th></tr></thead><tbody></tbody></table></div>
-<p class="note">₹ crore. <b>*</b> Our estimates, worked out again each time RBI publishes its core figure.</p></section>
+<p class="note">₹ crore. <b>*</b> Our estimates, worked out again each time RBI publishes its core figure, and when a fortnight ends and its FERR is final.</p></section>
 <section id="method"><h2>Method</h2>
 <details><summary>How core liquidity and government cash are worked out</summary><p id="ep"></p><dl id="es" class="plain"></dl><p class="note" id="en"></p></details>
 <details><summary>How close the core estimate has been</summary><p id="gp"></p><div class="scroll"><table id="gt"><thead><tr><th>Core liquidity for</th><th>Estimate</th><th>RBI figure</th><th>Miss</th></tr></thead><tbody></tbody></table></div><p class="note">₹ crore. Both columns include FERR, so they can be compared. "Test" rows were worked out afterwards. A new row is added each time RBI publishes a figure.</p></details></section>
 <section><h2>Terms</h2><div class="two"><div>
 <p><b>Optical liquidity:</b> what banks have parked with RBI (SDF, reverse repo) minus what they have borrowed from it (repo, MSF, SLF).</p>
-<p><b>FERR:</b> Foreign Exchange Risk Reserve, cash banks must keep with RBI against importers' dollar hedges. RBI does not publish it. We take the average of banks' cash minus the CRR requirement over the last full fortnight.</p>
+<p><b>FERR:</b> Foreign Exchange Risk Reserve, cash banks must keep with RBI against importers' dollar hedges. RBI does not publish it. We take the average of banks' cash minus the CRR requirement over the fortnight. In a fortnight still running, we use its average so far, from the 8th day. Before that we keep the last fortnight's average, because banks often hold extra cash in the first days.</p>
 <p><b>Extra cash:</b> banks' cash with RBI above CRR and FERR. It is negative on days when banks hold less than that.</p>
 <p><b>Government cash:</b> money the government holds at RBI. It returns to banks when spent.</p>
 <p><b>Core liquidity:</b> what RBI calls durable liquidity: the cash in the system as if the government had spent its balance. Cash locked in CRR and FERR is not counted.</p>
@@ -279,9 +279,11 @@ const N=x=>x==null?'':(Math.round(x)<0?'−':'')+Math.abs(Math.round(x)).toLocal
 const D=s=>new Date(s+'T00:00:00'),MO='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '),WD='Sun Mon Tue Wed Thu Fri Sat'.split(' ');
 const day=s=>D(s).getDate()+' '+MO[D(s).getMonth()],full=s=>WD[D(s).getDay()]+' '+day(s)+' '+D(s).getFullYear();
 function run(T){
- /* FERR = average of banks' cash minus CRR over the last full fortnight (1st to 15th, or 16th to month-end) that ended on or before the day */
- const b0=T.base[T.base.length-1];let fk='',ft=0,fn=0,f0='',f1='',ferr=b0.ferr,fa=b0.d.slice(0,8)+'16',fb=b0.d;const shut=()=>{if(fn){ferr=ft/fn;fa=f0;fb=f1;ft=fn=0}};
- const R=T.days.map(r=>{const d=+r.d.slice(8),k=r.d.slice(0,8)+(d<16?'01':'16'),end=d===15||new Date(+r.d.slice(0,4),+r.d.slice(5,7),0).getDate()===d;if(k!==fk){shut();fk=k;f0=r.d}ft+=r.cash-r.crr;fn++;f1=r.d;if(end)shut();return{...r,ferr,fa,fb,extra:r.cash-r.crr-ferr,sys:-r.net}}).map((r,i,a)=>({...r,ch:i?r.sys-a[i-1].sys:null})),z=R[R.length-1],up=new Date(T.updated),deficit=z.sys<0;
+ /* FERR = average of banks' cash minus CRR over a fortnight (1st to 15th, or 16th to month-end).
+    Finished fortnight: its own average on every day. Running fortnight: its average so far from day 8, and the last fortnight's average before that */
+ const b0=T.base[T.base.length-1],F={},fkey=s=>s.slice(0,8)+(+s.slice(8)<16?'01':'16');for(const r of T.days){const q=F[fkey(r.d)]??={t:0,n:0,a:r.d};q.t+=r.cash-r.crr;q.n++;q.b=r.d}
+ const fks=Object.keys(F).sort(),shut=q=>{const d=+q.b.slice(8);return d===15||new Date(+q.b.slice(0,4),+q.b.slice(5,7),0).getDate()===d};
+ const R=T.days.map(r=>{const k=fkey(r.d),i=fks.indexOf(k),d=+r.d.slice(8),n=d<16?d:d-15,done=i<fks.length-1||shut(F[k]);let q=F[k],mode=done?'own':'run';if(!done&&n<8){mode='last';q=i?F[fks[i-1]]:{t:b0.ferr,n:1,a:b0.d.slice(0,8)+(+b0.d.slice(8)<16?'01':'16'),b:b0.d}}let t=q.t,m=q.n,fb=q.b;if(mode==='run'){t=m=0;for(const x of T.days)if(fkey(x.d)===k&&x.d<=r.d){t+=x.cash-x.crr;m++}fb=r.d}const ferr=t/m,fa=q.a;return{...r,ferr,fa,fb,mode,extra:r.cash-r.crr-ferr,sys:-r.net}}).map((r,i,a)=>({...r,ch:i?r.sys-a[i-1].sys:null})),z=R[R.length-1],up=new Date(T.updated),deficit=z.sys<0;
  const dyr=s=>day(s)+(s.slice(0,4)===z.d.slice(0,4)?'':' '+s.slice(0,4));       /* the year is shown on dates from another year */
  $('s1').innerHTML=`Latest RBI data <b>${full(z.d)}</b>`;
  $('s2').innerHTML=`Last checked <b>${esc(new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}).format(up))} IST</b>`;
@@ -322,7 +324,7 @@ function run(T){
  if(T.issues){$('warn').style.display='block';$('warn').textContent='The last update could not read every RBI page. The figures shown are the last ones that passed the checks.'}
  const pc=x=>Math.min(100,Math.max(0,x)).toFixed(2)+'%',dl=(id,a,mx)=>$(id).innerHTML=a.map(r=>`<div class="${r[2]||''}"><dt>${r[0]}</dt><dd>${N(r[1])}</dd>${/sum/.test(r[2])?'':`<i style="--w:${pc(Math.abs(r[1])/mx*100)}"></i>`}</div>`).join('');
  dl('sum',[["Banks' cash with RBI",z.cash],['Minus CRR requirement',z.crr,'minus'],['Minus FERR',z.ferr,'minus'],['Extra cash, ₹ crore',z.extra,'sum'+(z.extra<0?' neg':'')]],Math.max(z.cash,z.crr));
- $('fnn').textContent=`FERR is locked cash. It is the average of banks' cash minus CRR over the last full fortnight, ${fp}.`;
+ $('fnn').textContent=`FERR is locked cash. It is the average of banks' cash minus CRR over ${{own:'the fortnight',run:'this fortnight so far',last:'the last full fortnight'}[z.mode]}, ${fp}.${z.mode==='last'?' From the 8th day, it will use the current fortnight.':''}`;
  dl('ops',[['Reverse repo',z.rev],['SDF deposits',z.sdf],['Minus repo lending',z.repo,'minus'],['Minus MSF lending',z.msf,'minus'],['Minus SLF lending',z.slf,'minus'],['Optical liquidity, ₹ crore',z.sys,'sum'+(deficit?' neg':'')]],Math.max(1,z.repo,z.msf,z.slf,z.rev,z.sdf));
  const chg=(x,u='₹',d=0)=>`${x<0?'Down':x>0?'Up':'No change'}${x?` ${u}${d?Math.abs(x).toFixed(d):N(Math.abs(x))}${u==='₹'?' crore':''}`:''} on the day`,cl=R.filter(r=>r.call!=null).slice(-2);
  $('kpi').innerHTML=[['FERR',lc(z.ferr).replace('crore','cr'),`Average, ${fp}`],['Government cash',lc(ez.gov).replace('crore','cr')+'*','Estimate'],['Core liquidity',lc(ez.core).replace('crore','cr')+'*','Estimate'],["Banks' cash with RBI",lc(z.cash).replace('crore','cr'),`CRR requirement: ${lc(z.crr).replace('crore','cr')}`]].map(k=>`<div><span>${k[0]}</span><b>${k[1]}</b><span>${k[2]}</span></div>`).join('');
